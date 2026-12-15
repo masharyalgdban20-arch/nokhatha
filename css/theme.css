@@ -21,8 +21,9 @@ a{color:var(--tech)}
 .btn.ghost{background:transparent;color:var(--pearl)}
 .card .btn.ghost{color:var(--navy)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
-.munther{display:flex;gap:12px;align-items:flex-start;background:#0b1a2e;border:2px solid var(--tech);border-radius:var(--radius);padding:12px 14px;margin:12px 0;color:var(--pearl)}
+.munther{display:grid;grid-template-columns:54px 1fr;column-gap:12px;row-gap:2px;align-items:start;background:#0b1a2e;border:2px solid var(--tech);border-radius:var(--radius);padding:12px 14px;margin:12px 0;color:var(--pearl)}
 .munther b.who{color:var(--tech);white-space:nowrap}
+.munther::before{content:"";grid-row:1 / span 2;width:54px;height:54px;border-radius:50%;background:#F7F0E3 url(../assets/munther.png) center/cover no-repeat;border:2px solid var(--tech)}
 .choices{display:grid;gap:10px;margin:10px 0}
 .choice{display:flex;align-items:center;gap:10px;text-align:right;min-height:54px;padding:10px 14px;border-radius:14px;border:2px solid #c9bfa9;background:#fff;color:var(--navy);font:700 1em "Tajawal",sans-serif;cursor:pointer}
 .choice.ok{border-color:#1f8a4c;background:#e6f6ec}
