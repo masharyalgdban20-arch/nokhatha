@@ -147,9 +147,6 @@
   #endcard .card{max-width:520px;text-align:center}
   .stamp{display:inline-block;border:4px double #CE1126;color:#CE1126;border-radius:12px;padding:4px 14px;font-weight:800;transform:rotate(-6deg);margin:6px 0}
   /* سهم الإرشاد وتمييز النجم */
-  #arrow{position:fixed;z-index:21;display:none;align-items:center;gap:8px;pointer-events:none;color:#F7F0E3;font-weight:800;font-size:.95em;white-space:nowrap;background:rgba(11,26,46,.9);border:2px solid #F2C14E;border-radius:999px;padding:4px 14px;box-shadow:0 0 18px rgba(242,193,78,.55)}
-  #arrow .ar{display:inline-block;font-size:26px;color:#F2C14E;line-height:1;filter:drop-shadow(0 0 8px rgba(242,193,78,.9));animation:nudge 1s ease-in-out infinite alternate}
-  @keyframes nudge{to{transform:translateX(6px)}}
   .tg.steady{box-shadow:0 0 0 2px rgba(255,240,200,.55),0 0 26px 10px rgba(255,236,170,.35)}
   .twk{width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.8);pointer-events:none;animation:twk 1.1s ease-in-out infinite alternate}
   @keyframes twk{0%{opacity:.15;transform:scale(.6)}40%{opacity:1;transform:scale(1.3)}60%{opacity:.4}100%{opacity:.9;transform:scale(.8)}}
@@ -182,7 +179,6 @@
 <div class="task" id="task" aria-live="polite"></div>
 <div class="menu" id="menu"></div>
 <div class="namechip" id="namechip"></div>
-<div id="arrow" aria-hidden="true"><span class="ar">➤</span><span id="arrowTxt">التفت من هنا</span></div>
 
 <div class="talk" id="talk" role="status" aria-live="polite">
   <div class="av" id="talkAv"></div>
@@ -383,23 +379,8 @@ function setTarget(id, taskText, cb) {
   hintTimer = setTimeout(function () { glow(id, true); }, FAST ? 50 : 8000);
   clearTimeout(setTarget._t2); setTarget._t2 = setTimeout(function () { if (target === id) showMe(); }, FAST ? 6000 : 15000);
 }
-function clearTarget() { if (target) glow(target, false); clearTimeout(setTarget._t2); document.getElementById("arrow").style.display = "none"; target = null; onTarget = null; clearTimeout(hintTimer); document.getElementById("task").classList.remove("show"); }
-/* سهم على طرف الشاشة يشير إلى جهة الهدف إن لم يكن ظاهرًا */
+function clearTarget() { if (target) glow(target, false); clearTimeout(setTarget._t2); target = null; onTarget = null; clearTimeout(hintTimer); document.getElementById("task").classList.remove("show"); }
 function targetPos() { return DECK_BODIES[target] || ROOF_SPOTS[target] || (target === "chest" ? CHEST_SPOT : null); }
-setInterval(function () {
-  var A = document.getElementById("arrow"), b = target && targetPos();
-  if (!b || !PV || !PV.getYaw || PV.getScene() !== "roof" || panel.classList.contains("show") || document.getElementById("kamal").style.display === "block") { A.style.display = "none"; return; }
-  var W = innerWidth, H = innerHeight, hf = PV.getHfov(), vf = hf * H / W;
-  var dy = ((b.yaw - PV.getYaw()) % 360 + 540) % 360 - 180, dp = b.pitch - PV.getPitch();
-  if (Math.abs(dy) < hf * 0.42 && Math.abs(dp) < vf * 0.42) { A.style.display = "none"; return; }
-  var ang = Math.atan2(-dp, dy), cx = W / 2, cy = H / 2, m = 70;
-  var k = Math.min((W / 2 - m) / Math.max(1e-3, Math.abs(Math.cos(ang))), (H / 2 - m) / Math.max(1e-3, Math.abs(Math.sin(ang))));
-  var c = Math.cos(ang), sn = Math.sin(ang);
-  A.style.display = "flex"; A.style.left = (cx + c * k) + "px"; A.style.top = (cy + sn * k) + "px";
-  A.style.transform = "translate(" + (c > 0.3 ? "-100%" : c < -0.3 ? "0" : "-50%") + "," + (sn > 0.3 ? "-100%" : sn < -0.3 ? "0" : "-50%") + ")";
-  A.querySelector(".ar").style.transform = "rotate(" + (ang * 180 / Math.PI) + "deg)";
-  A.style.flexDirection = c < 0 ? "row-reverse" : "row";
-}, 250);
 function glow(id, on) { document.querySelectorAll('.tg[data-id="' + id + '"]').forEach(function (d) { d.classList.toggle("glow", on); }); }
 function showMe() {
   if (!target) return;
