@@ -292,7 +292,7 @@ var CHEST_SPOT = { yaw: 0, pitch: -44 };
 var target = null, onTarget = null, hintTimer = null;
 function spot(cls, id, onClick) {
   return function (div) {
-    div.className = cls; div.dataset.id = id; div.setAttribute("tabindex", "0"); div.setAttribute("role", "button");
+    cls.split(" ").forEach(function (c) { if (c) div.classList.add(c); }); div.dataset.id = id; div.setAttribute("tabindex", "0"); div.setAttribute("role", "button");
     div.setAttribute("aria-label", (DECK_BODIES[id] && DECK_BODIES[id].n) || id);
     div.onclick = function (e) { e.stopPropagation(); onClick(id); };
     div.onkeydown = function (e) { if (e.key === "Enter") onClick(id); };
@@ -334,10 +334,10 @@ function drawLanterns(n, show) {
 
 var deckSpots = Object.keys(DECK_BODIES).map(function (id) { var b = DECK_BODIES[id]; return { pitch: b.pitch, yaw: b.yaw, cssClass: "x", createTooltipFunc: spot("tg", id, tapBody) }; });
 deckSpots.push({ pitch: CHEST_SPOT.pitch, yaw: CHEST_SPOT.yaw, cssClass: "x", createTooltipFunc: function (div) {
-  div.className = "chesths"; div.id = "chestHs"; div.dataset.id = "chest"; div.setAttribute("role", "button"); div.setAttribute("tabindex", "0"); div.setAttribute("aria-label", "صندوق مختوم");
+  div.classList.add("chesths"); div.id = "chestHs"; div.dataset.id = "chest"; div.setAttribute("role", "button"); div.setAttribute("tabindex", "0"); div.setAttribute("aria-label", "صندوق مختوم");
   div.innerHTML = '<img src="../assets/n7/chest.png" alt="">'; div.onclick = function (e) { e.stopPropagation(); tapBody("chest"); };
 } });
-SCENE_LANS.forEach(function (l) { deckSpots.push({ pitch: l.pitch, yaw: l.yaw, cssClass: "x", createTooltipFunc: function (d) { d.className = "scenelan"; } }); });
+SCENE_LANS.forEach(function (l) { deckSpots.push({ pitch: l.pitch, yaw: l.yaw, cssClass: "x", createTooltipFunc: function (d) { d.classList.add("scenelan"); } }); });
 var roofSpots = Object.keys(ROOF_SPOTS).map(function (id) { var b = ROOF_SPOTS[id]; return { pitch: b.pitch, yaw: b.yaw, cssClass: "x", createTooltipFunc: spot("tg", id, tapBody) }; });
 
 var PV = pannellum.viewer("pano", {
