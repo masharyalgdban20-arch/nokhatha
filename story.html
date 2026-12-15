@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"مشاري وسرّ لؤلؤة السماء" – "سرّ صندوق النوخذة" | نوخذة الفضاء</title>
+<link rel="stylesheet" href="css/theme.css">
+<script src="js/progress.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/nav.js"></script>
+<style>
+  body{background:linear-gradient(#3b2a1e,#10243D)}
+  .scene img{width:100%;border-radius:16px;border:3px solid var(--gold);display:block}
+  .lbl{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.8em;font-weight:700;margin:6px 0}
+  .real{background:#D9BB94;color:#10243D}
+  .fic{background:#65529B;color:#fff}
+  .say{background:#F7F0E3;color:#10243D;border-radius:16px;padding:10px 14px;margin:8px 0;border-right:6px solid var(--wood)}
+  .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .item{min-height:88px;border-radius:14px;border:3px solid var(--wood);background:linear-gradient(#916344,#6d4a33);color:#F7F0E3;font:700 1em Tajawal;cursor:pointer}
+  .item.on{background:linear-gradient(#168C93,#0e5c68);border-color:var(--gold)}
+</style>
+</head>
+<body>
+<nav class="topnav" id="nav"></nav>
+<div class="wrap">
+  <span class="tag">القصة المحورية والنشاط الاستهلالي</span>
+  <h1>"مشاري وسرّ لؤلؤة السماء"</h1>
+
+  <section class="scene">
+    <span class="lbl real">من الواقع: المحرّق</span>
+    <img src="assets/scene_coast.jpg" alt="مشاري وجدّه النوخذة على ساحل المحرّق قرب قلعة بو ماهر عند الغروب، والجد يفتح صندوقًا خشبيًّا">
+    <p>في أمسية جميلة، يتجوّل <b>مشاري</b> مع جدّه <b>النوخذة</b> بين فرجان المحرّق القديمة، حتى يصلا إلى ساحل <b>قلعة بو ماهر</b>. يُخرج الجد صندوقًا خشبيًّا فيه محارة ولؤلؤة وخريطة بحرية وبوصلة.</p>
+    <div class="say"><b>الجد:</b> "يا مشاري، كان أجدادنا يُبحرون بحثًا عن اللؤلؤ، ويستعينون بالنجوم ليعرفوا طريقهم في البحر. ولكنّ السماء أيضًا تخفي أسرارًا كثيرة تنتظر من يكتشفها."</div>
+    <div class="say"><b>مشاري:</b> "جدّي، انظر! ذلك الجسم اللامع قرب القمر... هل هو لؤلؤة في السماء؟ أم أنه نجم؟"</div>
+    <div class="say"><b>الجد:</b> "ليس كلّ ما يلمع في السماء نجمًا يا مشاري! وأبناء البحرين اليوم يواصلون الاستكشاف بالعلم؛ ففي ١٥ مارس ٢٠٢٥ أُطلق "المنذر"، أول قمر صناعي صمّمته وطوّرته كفاءات بحرينية، ليدور حول الأرض."</div>
+    <button class="btn" data-speak="1">🔊 اسمع المشهد</button>
+  </section>
+
+  <section class="scene" style="margin-top:18px">
+    <span class="lbl fic">من هنا تبدأ المغامرة الخيالية</span>
+    <img src="assets/scene_transform.jpg" alt="الصندوق يتوهج، والسفينة الخشبية تتحول إلى سفينة فضائية، ومشاري ببدلة الفضاء، ويظهر الروبوت الصغير مُنذِر">
+    <p>فجأة يتوهّج الصندوق! تتحول الخريطة البحرية إلى خريطة للفضاء، ويظهر روبوت صغير ودود اسمه <b>"مُنذِر"</b>. (مُنذِر شخصية خيالية مستوحاة من القمر الصناعي الحقيقي "المنذر"، والتحوّل جزء من الخيال وليس حدثًا حقيقيًّا.)</p>
+    <div class="say"><b>"مُنذِر":</b> "مرحبًا بك يا نوخذة الفضاء الصغير! لن نبحث هذه المرة عن اللؤلؤ في أعماق البحر، بل عن لآلئ المعرفة بين الكواكب. هل أنت مستعدّ للإبحار؟"</div>
+    <button class="btn" data-speak="2">🔊 اسمع المشهد</button>
+  </section>
+
+  <section class="card" style="margin-top:18px">
+    <h2>"سرّ صندوق النوخذة"</h2>
+    <p>افتح الأدوات الأربع في صندوق الجد لتعرف كيف ستساعدك في رحلتك:</p>
+    <div class="items" id="items"></div>
+    <div id="itemfb" aria-live="polite"></div>
+    <div id="ready" style="text-align:center"></div>
+  </section>
+</div>
+<script>
+buildNav("home");
+var ITEMS = [
+  ["🧭", "البوصلة", "مثلما تدلّ البوصلة البحّار على طريقه، ستدلّك \"بوصلة المستكشف\" (اختبار قصير) على المسار المناسب لك."],
+  ["🗺️", "الخريطة", "هذه \"خريطة النوخذة الفضائي\": ترى فيها محطات رحلتك، وما أنجزته، وما ينتظرك."],
+  ["⚪", "اللؤلؤة", "في رحلتك ستجمع أربع لآلئ في \"صندوق كنوز المعرفة\": الاستعداد، والاستكشاف، والمعرفة، والإنجاز."],
+  ["🦪", "المحارة", "داخل كل محارة سرّ ينتظر الصبر والمحاولة؛ وفي نهاية الرحلة تنتظرك \"لؤلؤة المعرفة\" و\"وسام نوخذة الفضاء\"."]
+];
+var opened = (NokhathaProgress.get().boxItems) || {};
+function draw() {
+  document.getElementById("items").innerHTML = ITEMS.map(function (it, i) { return '<button class="item' + (opened[i] ? " on" : "") + '" data-i="' + i + '"><span style="font-size:1.8em">' + it[0] + "</span><br>" + it[1] + "</button>"; }).join("");
+  document.querySelectorAll(".item").forEach(function (b) { b.onclick = function () {
+    var i = +b.dataset.i; opened[i] = true; NokhathaProgress.set("boxItems", opened); draw();
+    document.getElementById("itemfb").innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>' + ITEMS[i][2] + "</span></div>";
+  }; });
+  if (Object.keys(opened).length === ITEMS.length) {
+    NokhathaProgress.set("storyDone", true);
+    document.getElementById("ready").innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>أنت مستعد! أجب عن أسئلة "بوصلة المستكشف" وحدك ومن غير مساعدة، فهي تحدد من أين تبدأ رحلتك. وفي النهاية اكتب درجتك في صفحة "إلى أين نبحر؟".</span></div><a class="btn gold" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSco6jE20KRr3Vk7rzoqc7GkyGfocQYYgn2XCP19YJJbj8fDzA/viewform">ابدأ "بوصلة المستكشف" (الاختبار التشخيصي) ←</a><a class="btn" href="route.html">"إلى أين نبحر؟"</a>';
+  }
+}
+document.querySelectorAll("[data-speak]").forEach(function (b) { b.onclick = function () {
+  var sec = b.closest("section"); var t = Array.prototype.map.call(sec.querySelectorAll("p,.say"), function (x) { return x.textContent; }).join(" ");
+  if (!speakAr(t)) alert("القراءة الصوتية غير متاحة في هذا المتصفح.");
+}; });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"العودة إلى الديرة" – "وسام نوخذة الفضاء" | نوخذة الفضاء</title>
+<link rel="stylesheet" href="css/theme.css">
+<script src="js/progress.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/nav.js"></script>
+<style>
+  body{background:linear-gradient(#10243D,#2b2140)}
+  .scene img{width:100%;border-radius:16px;border:3px solid var(--gold)}
+  .cert{background:#F7F0E3;color:#10243D;border:6px double #D4B36A;border-radius:18px;padding:20px;text-align:center}
+  .cert img{width:180px;max-width:50%}
+  @media print{.topnav,.noprint{display:none!important} body{background:#fff}}
+</style>
+</head>
+<body>
+<nav class="topnav" id="nav"></nav>
+<div class="wrap">
+  <h1>"العودة إلى الديرة"</h1>
+  <div id="content"></div>
+</div>
+<script>
+buildNav("home");
+var P = NokhathaProgress.get();
+var el = document.getElementById("content");
+if (P.medal) {
+  el.innerHTML = '<div class="scene noprint"><img src="assets/scene_return.jpg" alt="مشاري يعود إلى ساحل المحرّق ليلًا، والجد يستقبله بفخر وصندوق اللآلئ يتوهج"></div>' +
+    '<div class="munther noprint" style="border-color:#D4B36A"><b class="who" style="color:#D4B36A">الجد:</b><span>"كما عاد أجدادنا من البحر حاملين اللؤلؤ، عدتَ اليوم حاملًا كنزًا أثمن، هو العلم والمعرفة."</span></div>' +
+    '<div class="cert"><img src="assets/medal.png" alt="وسام نوخذة الفضاء: لؤلؤة ذهبية في محارة يحيط بها مدار كوكبي وشريط أحمر وأبيض"><h2>"وسام نوخذة الفضاء"</h2><p>يُمنح للمستكشف <b>' + (P.nick || "نوخذة الفضاء") + '</b></p><p>لأنه استنتج سرًّا من أسرار السماء: <b>كلما ابتعد الكوكب عن الشمس، احتاج زمنًا أطول ليكمل دورة واحدة حولها.</b></p><p class="note">شهادة إنجاز تعليمية داخل نشاط "نوخذة الفضاء"، وليست شهادة رسمية.</p></div>' +
+    '<p class="noprint" style="text-align:center"><button class="btn gold" onclick="print()">اطبع شهادتي</button><a class="btn" href="logbook.html">"دفتر الطواش الصغير"</a></p>' +
+    '<p class="noprint">"مُنذِر": أحسنت يا نوخذة الفضاء! واصل استكشاف السماء؛ فربما تكون أنت من يصمم قمرًا صناعيًّا بحرينيًّا جديدًا يومًا ما.</p>';
+} else {
+  el.innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>لم تصل الديرة بعد! يُمنح "وسام نوخذة الفضاء" عندما تجتاز "رحلة البحث عن لؤلؤة المعرفة" بثلاث إجابات صحيحة على الأقل من أربع.</span></div><a class="btn gold" href="ar/assessment.html">إلى "رحلة البحث عن لؤلؤة المعرفة" ←</a><a class="btn" href="index.html">عد إلى خريطة الرحلة</a>';
+}
+</script>
+</body>
+</html>

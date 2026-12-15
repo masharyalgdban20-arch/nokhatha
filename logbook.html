@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"دفتر الطواش الصغير" – سجل الإنجازات | نوخذة الفضاء</title>
+<link rel="stylesheet" href="css/theme.css">
+<script src="js/progress.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/nav.js"></script>
+<style>
+  body{background:linear-gradient(#4a3524,#10243D)}
+  .book{background:#F7F0E3;color:#10243D;border-radius:10px 22px 22px 10px;border:3px solid #916344;border-right:14px solid #916344;padding:18px}
+  .book h2{color:#916344}
+  .row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #c9bfa9;padding:8px 0}
+  @media print{.topnav,.noprint{display:none!important} body{background:#fff}}
+</style>
+</head>
+<body>
+<nav class="topnav" id="nav"></nav>
+<div class="wrap">
+  <h1>"دفتر الطواش الصغير"</h1>
+  <p class="note noprint">"الطواش" في تراث البحرين هو تاجر اللؤلؤ الذي يحفظ لآلئه بعناية؛ وفي هذا الدفتر تحفظ أنت لآلئ معرفتك.</p>
+  <div class="book">
+    <div class="row noprint"><label for="nick"><b>اسمك الرمزي كمستكشف:</b></label><input id="nick" maxlength="20" placeholder="مثل: نجم الخليج" style="font:inherit;padding:6px;border-radius:8px;border:2px solid #D4B36A"></div>
+    <div class="row"><b>المستكشف:</b><span id="nickv">—</span></div>
+    <div class="row"><b>درجة "بوصلة المستكشف":</b><span id="score">—</span></div>
+    <div class="row"><b>المسار:</b><span id="path">—</span></div>
+    <div class="row"><b>تقييم المسار:</b><span id="pathres">—</span></div>
+    <div class="row"><b>"كنوز السماء بين يديك":</b><span id="goal">—</span></div>
+    <div class="row"><b>"رحلة البحث عن لؤلؤة المعرفة":</b><span id="final">—</span></div>
+    <div class="row"><b>"وسام نوخذة الفضاء":</b><span id="medal">—</span></div>
+    <h2>"صندوق كنوز المعرفة"</h2>
+    <div class="pearls" id="pearls"></div>
+    <h2>المهام المتبقية</h2>
+    <ul id="todo"></ul>
+  </div>
+  <p class="note noprint">لا يطلب الدفتر أي بيانات شخصية، ويُحفظ على هذا الجهاز فقط. <button class="btn gold" onclick="print()">اطبع دفتري</button></p>
+</div>
+<script>
+buildNav("log");
+var P = NokhathaProgress.get(), pr = P.pearls || {};
+var names = { port: "ميناء اللؤلؤ", sail: "الإبحار بين الكواكب", station: "محطة المنذر الفضائية" };
+var nick = document.getElementById("nick"); nick.value = P.nick || "";
+nick.oninput = function () { NokhathaProgress.set("nick", nick.value.slice(0, 20)); document.getElementById("nickv").textContent = nick.value || "—"; };
+document.getElementById("nickv").textContent = P.nick || "—";
+document.getElementById("score").textContent = P.diagnosticScore != null ? arDigits(P.diagnosticScore) + " من ١٠٠" : "لم تُسجَّل بعد";
+document.getElementById("path").textContent = P.path ? '"' + names[P.path] + '"' : "لم يُحدَّد بعد";
+var ch = P.portChallenge || P.sailChallenge || P.stationChallenge;
+document.getElementById("pathres").textContent = ch ? arDigits(ch.score) + " من " + arDigits(ch.of) + (ch.pass ? " ✓" : " (أعد المحاولة)") : "لم يُنجز بعد";
+document.getElementById("goal").textContent = P.goalActivityDone ? "أنجزته ✓" : "لم يُنجز بعد";
+document.getElementById("final").textContent = P.finalScore != null ? arDigits(P.finalScore) + " من ٤ ✓" : (pr.achievement ? "✓" : "لم يُنجز بعد");
+document.getElementById("medal").textContent = P.medal ? "🏅 حصلت عليه" : "ينتظرك في نهاية الرحلة";
+NokhathaProgress.render(document.getElementById("pearls"));
+var todo = [];
+if (!pr.readiness) todo.push('أجب عن "بوصلة المستكشف" واكتب درجتك في "إلى أين نبحر؟".');
+if (!pr.exploration) todo.push("أنجز مهام مسارك.");
+if (!pr.knowledge) todo.push("اجتز تقييم مسارك (٤ من ٥).");
+if (!P.goalActivityDone) todo.push('نفّذ "كنوز السماء بين يديك".');
+if (!pr.achievement) todo.push('اجتز "رحلة البحث عن لؤلؤة المعرفة" (٣ من ٤).');
+document.getElementById("todo").innerHTML = todo.length ? todo.map(function (t) { return "<li>" + t + "</li>"; }).join("") : "<li>أنجزت الرحلة كلها! 🎉</li>";
+</script>
+</body>
+</html>

@@ -3,23 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>"نوخذة الفضاء" – من بحر اللؤلؤ إلى بحر النجوم</title>
+<title>"خريطة النوخذة الفضائي" – نوخذة الفضاء: من بحر اللؤلؤ إلى بحر النجوم</title>
 <link rel="stylesheet" href="css/theme.css">
 <script src="js/progress.js"></script>
+<script src="js/nav.js"></script>
+<style>
+  body{background:linear-gradient(#10243D 0%,#2a2f5e 55%,#0e5c68 100%)}
+  .hero{border-radius:18px;overflow:hidden;border:3px solid var(--gold);position:relative}
+  .hero img{width:100%;display:block}
+  .route{list-style:none;padding:0;margin:0;position:relative}
+  .route li{display:flex;gap:12px;align-items:center;margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(247,240,227,.08);border:2px solid #2c4a6d}
+  .route li.done{border-color:var(--teal);background:rgba(22,140,147,.18)}
+  .route li.next{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,179,106,.35)}
+  .route .ic{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:1.4em;background:#0b1a2e;border:2px solid var(--gold)}
+  .route .st{font-size:.8em;opacity:.85}
+  .route a.btn{margin-inline-start:auto;min-height:44px;padding:6px 14px}
+</style>
 </head>
 <body>
+<nav class="topnav" id="nav"></nav>
 <div class="wrap">
-  <h1>"نوخذة الفضاء"</h1>
-  <p>من بحر اللؤلؤ إلى بحر النجوم – درس "الكواكب"، علوم الصف الثالث</p>
+  <h1 style="margin-bottom:0">"نوخذة الفضاء"</h1>
+  <p style="margin-top:0">من بحر اللؤلؤ إلى بحر النجوم – "من إرث أجدادنا نستلهم، وبعلمنا نصل إلى آفاق جديدة."</p>
+  <div class="hero"><img src="ar/nokhatha_map_card.jpg" alt="خريطة النوخذة الفضائي: قلعة بو ماهر وسفينة بحرينية، وفوقها الكواكب على مداراتها"></div>
+  <h2>"خريطة النوخذة الفضائي"</h2>
   <div class="pearls" id="pearls" aria-label="صندوق كنوز المعرفة"></div>
-  <div class="card">
-    <h2>محطات الرحلة</h2>
-    <p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSco6jE20KRr3Vk7rzoqc7GkyGfocQYYgn2XCP19YJJbj8fDzA/viewform">"بوصلة المستكشف" – الاختبار التشخيصي</a></p>
-    <p><a class="btn gold" href="ar/index.html">"كنوز السماء بين يديك" – نشاط الواقع المعزز</a></p>
-    <p><a class="btn" href="ar/assessment.html">"رحلة البحث عن لؤلؤة المعرفة" – التقييم النهائي</a></p>
-  </div>
-  <p class="note">مشروع المقرر TCIT419 – إعداد الطالب: مشاري محروث اثويني.</p>
+  <ol class="route" id="route"></ol>
+  <p class="note">يُحفظ تقدمك على هذا الجهاز وهذا المتصفح فقط، ولا تُرسل أي بيانات شخصية. مشروع المقرر TCIT419 – إعداد الطالب: مشاري محروث اثويني.</p>
 </div>
-<script>NokhathaProgress.render(document.getElementById("pearls"));</script>
+<script>
+buildNav("home");
+var P = NokhathaProgress.get(), pr = P.pearls || {};
+var path = P.path; // port | sail | station
+var pathInfo = { port: ["⚓", "ميناء اللؤلؤ", "paths/port.html"], sail: ["🚀", "الإبحار بين الكواكب", "paths/sail.html"], station: ["🔭", "محطة المنذر الفضائية", "paths/station.html"] };
+var steps = [
+  { ic: "🏘️", t: 'فريج المحرّق وساحل بو ماهر: "سرّ صندوق النوخذة"', href: "story.html", done: !!P.storyDone },
+  { ic: "🧭", t: '"بوصلة المستكشف" – الاختبار التشخيصي', href: "https://docs.google.com/forms/d/e/1FAIpQLSco6jE20KRr3Vk7rzoqc7GkyGfocQYYgn2XCP19YJJbj8fDzA/viewform", done: !!pr.readiness, ext: true },
+  { ic: "🗺️", t: '"إلى أين نبحر؟" – اختيار مسارك حسب درجتك', href: "route.html", done: !!path },
+  { ic: path ? pathInfo[path][0] : "⛵", t: "مسارك: " + (path ? '"' + pathInfo[path][1] + '"' : "يُحدَّد بعد البوصلة"), href: path ? pathInfo[path][2] : "route.html", done: !!pr.knowledge },
+  { ic: "✨", t: '"ملتقى نواخذة الفضاء" – "كنوز السماء بين يديك" (واقع معزز)', href: "ar/index.html", done: !!P.goalActivityDone },
+  { ic: "💎", t: '"رحلة البحث عن لؤلؤة المعرفة" – التقييم النهائي', href: "ar/assessment.html", done: !!pr.achievement },
+  { ic: "🏅", t: '"العودة إلى الديرة" – "وسام نوخذة الفضاء"', href: "return.html", done: !!P.medal }
+];
+var nextShown = false;
+document.getElementById("route").innerHTML = steps.map(function (s) {
+  var cls = s.done ? "done" : (!nextShown ? (nextShown = true, "next") : "");
+  return '<li class="' + cls + '"><span class="ic" aria-hidden="true">' + s.ic + '</span><span><b>' + s.t + '</b><br><span class="st">' + (s.done ? "✓ أنجزتها" : cls === "next" ? "← محطتك التالية" : "لم تصلها بعد") + '</span></span><a class="btn' + (cls === "next" ? " gold" : " ghost") + '" href="' + s.href + '"' + (s.ext ? ' target="_blank" rel="noopener"' : "") + ">" + (s.done ? "اكتشف من جديد" : "أبحر الآن") + "</a></li>";
+}).join("");
+NokhathaProgress.render(document.getElementById("pearls"));
+</script>
 </body>
 </html>

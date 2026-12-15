@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"إلى أين نبحر؟" – تحديد المسار | نوخذة الفضاء</title>
+<link rel="stylesheet" href="css/theme.css">
+<script src="js/progress.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/nav.js"></script>
+<style>
+  body{background:linear-gradient(#10243D,#0e5c68)}
+  .score{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .score input{width:130px;min-height:56px;font:700 1.6em Tajawal;text-align:center;border-radius:14px;border:3px solid var(--gold)}
+  .paths{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .p{border-radius:16px;padding:12px;border:2px solid #2c4a6d;background:rgba(247,240,227,.06)}
+  .p.on{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,179,106,.35)}
+</style>
+</head>
+<body>
+<nav class="topnav" id="nav"></nav>
+<div class="wrap">
+  <span class="tag">واجهة تحديد المسار</span>
+  <h1>"إلى أين نبحر؟"</h1>
+  <div class="munther"><b class="who">"مُنذِر":</b><span>أنهيت "بوصلة المستكشف"؟ اكتب الدرجة التي ظهرت لك في نهاية الاختبار، وسأدلّك على المسار المناسب لتبدأ منه رحلتك.</span></div>
+  <div class="card">
+    <div class="score">
+      <label for="s"><b>درجتي في "بوصلة المستكشف":</b></label>
+      <input id="s" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="hint">
+      <span>من ١٠٠</span>
+      <button class="btn gold" id="go">أين أبحر؟</button>
+    </div>
+    <p class="note" id="hint" style="text-align:center">الدرجات تكون من مضاعفات ٥ (٠، ٥، ١٠، ...، ١٠٠).</p>
+    <div id="out" aria-live="polite"></div>
+  </div>
+  <div class="paths">
+    <div class="p" id="p-port"><h3>⚓ "ميناء اللؤلؤ"</h3><p>من ٠ إلى ٢٠ درجة</p><p class="note">نجهّز صناديق الاستعداد في ميناء المحرّق، ثم نُبحر.</p></div>
+    <div class="p" id="p-sail"><h3>🚀 "الإبحار بين الكواكب"</h3><p>من ٢٥ إلى ٧٥ درجة</p><p class="note">نفتح أبواب الملاحة في قمرة "سفينة اللؤلؤ الفضائية".</p></div>
+    <div class="p" id="p-station"><h3>🔭 "محطة المنذر الفضائية"</h3><p>من ٨٠ إلى ١٠٠ درجة</p><p class="note">نُجري مهمات علمية جديدة في المحطة.</p></div>
+  </div>
+  <p class="note">كل المسارات تلتقي في "ملتقى نواخذة الفضاء"، وكل مستكشف يستطيع جمع اللآلئ الأربع.</p>
+</div>
+<script>
+buildNav("home");
+function toEn(s) { return String(s).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }); }
+document.getElementById("go").onclick = function () {
+  var v = parseInt(toEn(document.getElementById("s").value), 10), out = document.getElementById("out");
+  if (isNaN(v) || v < 0 || v > 100 || v % 5 !== 0) { out.innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>اكتب درجتك كما ظهرت لك: عدد من ٠ إلى ١٠٠ من مضاعفات ٥.</span></div>'; return; }
+  var key = v <= 20 ? "port" : v <= 75 ? "sail" : "station";
+  var info = { port: ["ميناء اللؤلؤ", "paths/port.html"], sail: ["الإبحار بين الكواكب", "paths/sail.html"], station: ["محطة المنذر الفضائية", "paths/station.html"] }[key];
+  NokhathaProgress.award("readiness");
+  NokhathaProgress.set("diagnosticScore", v); NokhathaProgress.set("path", key);
+  ["port", "sail", "station"].forEach(function (k) { document.getElementById("p-" + k).classList.toggle("on", k === key); });
+  out.innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>حصلت على "لؤلؤة الاستعداد"! درجتك ' + arDigits(v) + '، ومسارك هو <b>"' + info[0] + '"</b>.</span></div><div style="text-align:center"><a class="btn gold" href="' + info[1] + '">أبحر الآن إلى "' + info[0] + '" ←</a></div>';
+};
+</script>
+</body>
+</html>
