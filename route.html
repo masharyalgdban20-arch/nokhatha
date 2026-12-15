@@ -22,7 +22,7 @@
 <div class="wrap">
   <span class="tag">واجهة تحديد المسار</span>
   <h1>"إلى أين نبحر؟"</h1>
-  <div class="munther"><b class="who">"مُنذِر":</b><span>أنهيت "بوصلة المستكشف"؟ اكتب الدرجة التي ظهرت لك في نهاية الاختبار، وسأدلّك على المسار المناسب لتبدأ منه رحلتك.</span></div>
+  <div class="munther"><b class="who">"مُنذِر":</b><span>أنهيت "بوصلة المستكشف"؟ اكتب الدرجة التي ظهرت لك في نهاية الاختبار، وسأدلّك على الوجهة التي تبدأ منها رحلتك.</span></div>
   <div class="card">
     <div class="score">
       <label for="s"><b>درجتي في "بوصلة المستكشف":</b></label>
@@ -33,12 +33,7 @@
     <p class="note" id="hint" style="text-align:center">الدرجات تكون من مضاعفات ٥ (٠، ٥، ١٠، ...، ١٠٠).</p>
     <div id="out" aria-live="polite"></div>
   </div>
-  <div class="paths">
-    <div class="p" id="p-port"><h3>⚓ "ميناء اللؤلؤ"</h3><p>من ٠ إلى ٢٠ درجة</p><p class="note">نجهّز صناديق الاستعداد في ميناء المحرّق، ثم نُبحر.</p></div>
-    <div class="p" id="p-sail"><h3>🚀 "الإبحار بين الكواكب"</h3><p>من ٢٥ إلى ٧٥ درجة</p><p class="note">نفتح أبواب الملاحة في قمرة "سفينة اللؤلؤ الفضائية".</p></div>
-    <div class="p" id="p-station"><h3>🔭 "محطة المنذر الفضائية"</h3><p>من ٨٠ إلى ١٠٠ درجة</p><p class="note">نُجري مهمات علمية جديدة في المحطة.</p></div>
-  </div>
-  <p class="note">كل المسارات تلتقي في "ملتقى نواخذة الفضاء"، وكل مستكشف يستطيع جمع اللآلئ الأربع.</p>
+  <p class="note">كل الرحلات تلتقي في "ملتقى نواخذة الفضاء"، وكل مستكشف يستطيع جمع اللآلئ الأربع.</p>
 </div>
 <script>
 buildNav("home");
@@ -50,8 +45,7 @@ document.getElementById("go").onclick = function () {
   var info = { port: ["ميناء اللؤلؤ", "paths/port.html"], sail: ["الإبحار بين الكواكب", "paths/sail.html"], station: ["محطة المنذر الفضائية", "paths/station.html"] }[key];
   NokhathaProgress.award("readiness");
   NokhathaProgress.set("diagnosticScore", v); NokhathaProgress.set("path", key);
-  ["port", "sail", "station"].forEach(function (k) { document.getElementById("p-" + k).classList.toggle("on", k === key); });
-  out.innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>حصلت على "لؤلؤة الاستعداد"! درجتك ' + arDigits(v) + '، ومسارك هو <b>"' + info[0] + '"</b>.</span></div><div style="text-align:center"><a class="btn gold" href="' + info[1] + '">أبحر الآن إلى "' + info[0] + '" ←</a></div>';
+  out.innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>حصلت على "لؤلؤة الاستعداد"! درجتك ' + arDigits(v) + '، ووجهتك هي <b>"' + info[0] + '"</b>.</span></div><div style="text-align:center"><a class="btn gold" href="' + info[1] + '">أبحر الآن إلى "' + info[0] + '" ←</a></div>';
 };
 </script>
 </body>
