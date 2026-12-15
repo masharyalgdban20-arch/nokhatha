@@ -6,8 +6,10 @@
 <title>"رحلة البحث عن لؤلؤة المعرفة" – التقييم النهائي | نوخذة الفضاء</title>
 <link rel="stylesheet" href="../css/theme.css">
 <script src="../js/progress.js"></script>
+<script src="../js/nav.js"></script>
 </head>
 <body>
+<nav class="topnav" id="nav"></nav>
 <div class="wrap">
   <span class="tag">التقييم النهائي للهدف التعليمي</span>
   <h1>"رحلة البحث عن لؤلؤة المعرفة"</h1>
@@ -63,11 +65,12 @@ function finish() {
   NokhathaProgress.render(document.getElementById("pearls"));
   res.innerHTML = '<div class="card" style="text-align:center"><h2>نتيجتك: ' + ar(score) + " من " + ar(Q.length) + "</h2>" +
     (pass
-      ? '<p><b>أحسنت يا نوخذة الفضاء!</b> حققت الهدف، وحصلت على "لؤلؤة الإنجاز" الذهبية و"وسام نوخذة الفضاء".</p><p>"كما عاد أجدادنا من البحر حاملين اللؤلؤ، عدتَ اليوم حاملًا كنزًا أثمن: العلم والمعرفة."</p>'
+      ? '<p><b>أحسنت يا نوخذة الفضاء!</b> حققت الهدف، وحصلت على "لؤلؤة الإنجاز" الذهبية و"وسام نوخذة الفضاء".</p><p>"كما عاد أجدادنا من البحر حاملين اللؤلؤ، عدتَ اليوم حاملًا كنزًا أثمن: العلم والمعرفة."</p><a class="btn gold" href="../return.html">"العودة إلى الديرة" واستلام الوسام ←</a>'
       : '<p>اقتربت من لؤلؤة المعرفة! تحتاج إلى ٣ إجابات صحيحة على الأقل.</p><p>"مُنذِر" يقترح: ارجع إلى "كنوز السماء بين يديك"، وشغّل الزمن مرة أخرى، وراقب عدد دورات كل كوكب، ثم أعد المحاولة.</p><a class="btn" href="index.html">ارجع إلى النشاط</a><button class="btn gold" onclick="location.reload()">أعد المحاولة</button>') +
     "</div>";
 }
 show();
 </script>
+<script>buildNav("meet");</script>
 </body>
 </html>

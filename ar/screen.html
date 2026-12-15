@@ -10,8 +10,10 @@
 <style>
   canvas{display:block;width:100%;max-width:640px;margin:0 auto;border-radius:18px;border:2px solid var(--gold);background:#0b1a2e}
 </style>
+<script src="../js/nav.js"></script>
 </head>
 <body>
+<nav class="topnav" id="nav"></nav>
 <div class="wrap">
   <span class="tag">بديل تعليمي عند تعذّر استخدام الكاميرا – محاكاة على الشاشة، وليست واقعًا معززًا</span>
   <h1>"كنوز السماء بين يديك"</h1>
@@ -39,5 +41,6 @@ POE.onFrame(function () {
 });
 POE.init(document.getElementById("sheet"), { observeHint: "راقب الكواكب وهي تدور حول الشمس في الصورة." });
 </script>
+<script>buildNav("meet");</script>
 </body>
 </html>
