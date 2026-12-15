@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"الإبحار بين الكواكب" – المسار الثاني | نوخذة الفضاء</title>
+<link rel="stylesheet" href="../css/theme.css">
+<script src="../js/progress.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/nav.js"></script>
+<style>
+  body{background:#0b1a2e url("../assets/cockpit.jpg") center/cover fixed}
+  .wrap{background:rgba(16,36,61,.86);border-radius:18px;margin-top:10px}
+  .doors{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+  .door{border:3px solid var(--gold);border-radius:14px 14px 6px 6px;background:linear-gradient(#916344,#6d4a33);color:#F7F0E3;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 .95em Tajawal;cursor:pointer;padding:6px;text-align:center}
+  .door.open{background:linear-gradient(#168C93,#0e5c68)}
+  .door.active{outline:4px solid var(--tech)}
+  .door big{font-size:1.6em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+  .chip{min-height:48px;padding:6px 14px;border-radius:999px;border:2px solid #c9bfa9;background:#fff;color:var(--navy);font:700 1em Tajawal;cursor:pointer}
+  .chip.sel{outline:3px solid var(--tech)}
+  .chip.used{opacity:.35;cursor:default}
+  .slots{display:grid;gap:8px;margin:8px 0}
+  .slot{display:flex;align-items:center;gap:10px;min-height:50px;border:2px dashed var(--gold);border-radius:12px;padding:6px 12px;background:#f9f4ea;color:var(--navy);cursor:pointer;font-weight:700}
+  .code{display:flex;gap:8px;justify-content:center;margin:6px 0}
+  .code span{width:44px;height:52px;border-radius:10px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font:700 1.4em Tajawal;background:#0b1a2e}
+</style>
+</head>
+<body>
+<nav class="topnav" id="nav"></nav>
+<div class="wrap">
+  <span class="tag">المسار الثاني</span>
+  <h1>"الإبحار بين الكواكب"</h1>
+  <div class="pearls" id="pearls"></div>
+  <div class="munther"><b class="who">"مُنذِر":</b><span>مرحبًا يا مساعد القائد! أنت الآن في قمرة "سفينة اللؤلؤ الفضائية". لنكمل الإبحار، افتح أبواب الملاحة الأربعة. كل باب يعطيك رقمًا من رمز الانطلاق. إذا احتجت مساعدة، اضغط "اطلب مساعدة مُنذِر".</span></div>
+  <div class="doors" id="doors"></div>
+  <div class="code" id="code" aria-label="رمز الانطلاق"></div>
+  <div class="card" id="task" aria-live="polite"></div>
+  <div id="done" style="text-align:center"></div>
+  <p class="note">الأزمنة والأرقام في هذه المهمات تخص رحلات مركبات خيالية؛ للتدرب على المقارنة.</p>
+</div>
+<script>
+buildNav("sail");
+var KEY = "sailDoors";
+var DOORS = [
+  { n: "باب المدارات", digit: "٣", skill: "١-٣ و٣-١" },
+  { n: "باب الرحلات", digit: "٦", skill: "٣-٢" },
+  { n: "باب محوّل الزمن", digit: "٥", skill: "٣-٣" },
+  { n: "باب اليوم والسنة", digit: "١", skill: "٢-١" }
+];
+function state() { return NokhathaProgress.get()[KEY] || {}; }
+function setDone(i) { var s = state(); s[i] = true; NokhathaProgress.set(KEY, s); }
+function hint() { return '<button class="btn ghost hintbtn" style="min-height:42px">💡 اطلب مساعدة مُنذِر</button><div class="hintbox"></div>'; }
+function bindHint(el, msgs) {
+  var k = 0, b = el.querySelector(".hintbtn"), box = el.querySelector(".hintbox");
+  if (b) b.onclick = function () { box.innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>' + msgs[Math.min(k, msgs.length - 1)] + "</span></div>"; k++; };
+}
+function fb(el, ok, msg) { el.querySelector(".fb").innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>' + msg + "</span></div>"; }
+function render() {
+  var s = state(), all = true;
+  document.getElementById("doors").innerHTML = DOORS.map(function (d, i) {
+    if (!s[i]) all = false;
+    return '<button class="door' + (s[i] ? " open" : "") + '" data-i="' + i + '"><big>' + (s[i] ? "🔓" : "🚪") + "</big>" + d.n + "</button>";
+  }).join("");
+  document.getElementById("code").innerHTML = DOORS.map(function (d, i) { return "<span>" + (s[i] ? d.digit : "؟") + "</span>"; }).join("");
+  document.querySelectorAll(".door").forEach(function (b) { b.onclick = function () { openDoor(+b.dataset.i); }; });
+  NokhathaProgress.render(document.getElementById("pearls"));
+  if (all) {
+    NokhathaProgress.award("exploration");
+    NokhathaProgress.render(document.getElementById("pearls"));
+    document.getElementById("done").innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>رمز الانطلاق ٣٦٥١ مكتمل! هل لاحظت؟ إنه عدد أيام السنة وبعده رقم ١: سنة واحدة. حصلت على "لؤلؤة الاستكشاف".</span></div><a class="btn gold" href="sail-challenge.html">ابدأ التقييم: "تحدّي الملاحة الفضائية" ←</a>';
+  }
+}
+function openDoor(i) {
+  document.querySelectorAll(".door").forEach(function (b) { b.classList.toggle("active", +b.dataset.i === i); });
+  var t = document.getElementById("task");
+  ({ 0: door0, 1: door1, 2: door2, 3: door3 })[i](t, i);
+  t.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+// الباب ١: ترتيب الكواكب الأربعة الأولى في مداراتها، ثم مقارنة البُعد
+function door0(t, i) {
+  var planets = ["المريخ", "عطارد", "الأرض", "الزهرة"], right = ["عطارد", "الزهرة", "الأرض", "المريخ"], placed = [null, null, null, null], sel = null;
+  t.innerHTML = '<h3>باب المدارات</h3><p>اختر كوكبًا، ثم اضغط على مداره الصحيح. المدار ١ هو الأقرب إلى الشمس.</p><div class="chips" id="ch"></div><div class="slots" id="sl"></div>' + hint("") + '<div class="fb"></div><div id="part2"></div>';
+  function draw() {
+    t.querySelector("#ch").innerHTML = planets.map(function (p) { var used = placed.indexOf(p) > -1; return '<button class="chip' + (used ? " used" : "") + (sel === p ? " sel" : "") + '" data-p="' + p + '"' + (used ? " disabled" : "") + ">" + p + "</button>"; }).join("");
+    t.querySelector("#sl").innerHTML = placed.map(function (p, k) { return '<div class="slot" role="button" tabindex="0" data-k="' + k + '">☀️ المدار ' + arDigits(k + 1) + " ← " + (p || "اضغط هنا لوضع الكوكب") + "</div>"; }).join("");
+    t.querySelectorAll(".chip").forEach(function (c) { c.onclick = function () { sel = c.dataset.p; draw(); }; });
+    t.querySelectorAll(".slot").forEach(function (s) { s.onclick = function () { var k = +s.dataset.k; if (placed[k]) { placed[k] = null; } else if (sel) { placed[k] = sel; sel = null; } draw(); check(); }; });
+  }
+  function check() {
+    if (placed.indexOf(null) > -1) return;
+    if (placed.join() === right.join()) {
+      fb(t, true, "أحسنت! الترتيب صحيح: عطارد، الزهرة، الأرض، المريخ.");
+      t.querySelector("#part2").innerHTML = '<h3>سؤال الملاح</h3><p>أيّ الكوكبين أبعد عن الشمس: الزهرة أم المريخ؟</p><div class="choices"><button class="choice" data-a="0">الزهرة</button><button class="choice" data-a="1">المريخ</button></div><div class="fb2"></div>';
+      t.querySelectorAll("#part2 .choice").forEach(function (b) { b.onclick = function () {
+        var ok = b.dataset.a === "1"; b.classList.add(ok ? "ok" : "no");
+        t.querySelector(".fb2").innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>' + (ok ? "صحيح! مدار المريخ أوسع، فهو أبعد عن الشمس. حصلت على الرقم ٣." : "انظر إلى المدارات: المدار الأوسع (الأبعد عن الشمس) هو مدار المريخ.") + "</span></div>";
+        if (ok) { setDone(i); render(); }
+      }; });
+    } else { fb(t, false, "بعض الكواكب في غير مدارها. اضغط على المدار لإفراغه، وأعد المحاولة."); }
+  }
+  draw(); bindHint(t, ["تذكّر: عطارد هو الأقرب إلى الشمس.", "بعد عطارد يأتي كوكب لامع يُرى بعد الغروب: الزهرة.", "الترتيب: عطارد، الزهرة، الأرض، المريخ."]);
+}
+// الباب ٢: ترتيب مدد بالوحدة نفسها
+function door1(t, i) {
+  var items = ["٩٠ يومًا", "١٥ يومًا", "٤٠ يومًا"], right = ["١٥ يومًا", "٤٠ يومًا", "٩٠ يومًا"], chosen = [];
+  t.innerHTML = '<h3>باب الرحلات</h3><p>ثلاث مركبات في أسطولنا قطعت رحلات مختلفة. اضغط على المدد <b>من الأقصر إلى الأطول</b>.</p><div class="chips" id="ch"></div><p id="seq" style="text-align:center;font-weight:700"></p>' + hint("") + '<div class="fb"></div>';
+  function draw() {
+    t.querySelector("#ch").innerHTML = items.map(function (x) { var u = chosen.indexOf(x) > -1; return '<button class="chip' + (u ? " used" : "") + '"' + (u ? " disabled" : "") + ">" + x + "</button>"; }).join("");
+    t.querySelector("#seq").textContent = chosen.join(" ← ");
+    t.querySelectorAll(".chip").forEach(function (c) { c.onclick = function () { chosen.push(c.textContent); draw(); if (chosen.length === 3) done(); }; });
+  }
+  function done() {
+    if (chosen.join() === right.join()) { fb(t, true, "ممتاز! ١٥ ثم ٤٠ ثم ٩٠ يومًا. حصلت على الرقم ٦."); setDone(i); render(); }
+    else { fb(t, false, "الترتيب غير صحيح. ابدأ بأصغر عدد من الأيام. سأعيد المهمة لك."); chosen = []; setTimeout(draw, 1400); }
+  }
+  draw(); bindHint(t, ["قارن الأعداد فقط؛ فكلها بالأيام.", "أصغر عدد هو ١٥."]);
+}
+// الباب ٣: محوّل الزمن – السنة نحو ٣٦٥ يومًا، ثم مقارنة يوم/سنة
+function door2(t, i) {
+  t.innerHTML = '<h3>باب محوّل الزمن</h3><p>لكي تقارن بين مدة بالأيام ومدة بالسنوات، حوّل السنة إلى أيام أولًا. <b>السنة الواحدة تساوي تقريبًا:</b></p><div class="choices" id="a"><button class="choice" data-v="30">٣٠ يومًا</button><button class="choice" data-v="365">٣٦٥ يومًا</button><button class="choice" data-v="7">٧ أيام</button></div><div class="fb"></div><div id="b"></div>' + hint("");
+  t.querySelectorAll("#a .choice").forEach(function (b) { b.onclick = function () {
+    if (b.dataset.v !== "365") { b.classList.add("no"); fb(t, false, "هذه مدة أقصر بكثير من سنة. تذكّر زمن دورة الأرض حول الشمس."); return; }
+    b.classList.add("ok"); fb(t, true, "صحيح! السنة نحو ٣٦٥ يومًا.");
+    var Q = [["أيهما أطول: ٤٠٠ يوم أم سنة واحدة؟", ["٤٠٠ يوم", "سنة واحدة"], 0], ["أيهما أطول: سنتان أم ٥٠٠ يوم؟", ["سنتان", "٥٠٠ يوم"], 0]], k = 0;
+    function ask() {
+      var q = Q[k];
+      t.querySelector("#b").innerHTML = "<p><b>" + q[0] + '</b></p><div class="choices">' + q[1].map(function (c, j) { return '<button class="choice" data-j="' + j + '">' + c + "</button>"; }).join("") + '</div><div class="fb3"></div>';
+      t.querySelectorAll("#b .choice").forEach(function (c) { c.onclick = function () {
+        var ok = +c.dataset.j === q[2]; c.classList.add(ok ? "ok" : "no");
+        var m = ok ? (k === 0 ? "صحيح: ٤٠٠ أكبر من ٣٦٥." : "صحيح: السنتان نحو ٧٣٠ يومًا، وهي أكثر من ٥٠٠ يوم. حصلت على الرقم ٥.") : (k === 0 ? "حوّل السنة إلى ٣٦٥ يومًا، ثم قارن ٤٠٠ مع ٣٦٥." : "السنتان = ٣٦٥ + ٣٦٥ = نحو ٧٣٠ يومًا. قارنها مع ٥٠٠.");
+        t.querySelector(".fb3").innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>' + m + "</span></div>";
+        if (ok) { k++; if (k < Q.length) setTimeout(ask, 1200); else { setDone(i); render(); } }
+      }; });
+    }
+    ask();
+  }; });
+  bindHint(t, ["فكّر في زمن دورة الأرض حول الشمس.", "حوّل السنوات إلى أيام، ثم قارن الأعداد."]);
+}
+// الباب ٤: التمييز بين الدوران حول المحور والدورة حول الشمس
+function door3(t, i) {
+  var pairs = [["دوران الأرض حول نفسها", "يوم واحد"], ["دورة الأرض حول الشمس", "سنة واحدة"], ["حدوث الليل والنهار", "دوران الأرض حول نفسها"]], k = 0;
+  t.innerHTML = '<h3>باب اليوم والسنة</h3><p>اختر الإجابة المناسبة لكل بطاقة.</p><div id="m"></div><div class="fb"></div>' + hint("");
+  function ask() {
+    var opts = k === 2 ? ["دوران الأرض حول نفسها", "دورة الأرض حول الشمس"] : ["يوم واحد", "سنة واحدة", "شهر واحد"];
+    t.querySelector("#m").innerHTML = '<div class="slot" style="cursor:default">🃏 ' + pairs[k][0] + ' ← ؟</div><div class="choices">' + opts.map(function (o) { return '<button class="choice">' + o + "</button>"; }).join("") + "</div>";
+    t.querySelectorAll("#m .choice").forEach(function (c) { c.onclick = function () {
+      var ok = c.textContent === pairs[k][1]; c.classList.add(ok ? "ok" : "no");
+      if (!ok) { fb(t, false, k === 2 ? "الليل والنهار يتعاقبان كل يوم. أيّ الحركتين تستغرق يومًا؟" : "تذكّر: الدوران حول النفس قصير (يوم)، والدورة حول الشمس طويلة (سنة)."); return; }
+      k++; if (k < pairs.length) { fb(t, true, "صحيح!"); setTimeout(ask, 900); } else { fb(t, true, "أحسنت! ميّزت بين الحركتين. حصلت على الرقم ١."); setDone(i); render(); }
+    }; });
+  }
+  ask(); bindHint(t, ["للأرض حركتان: حول نفسها، وحول الشمس.", "الحركة التي تسبب الليل والنهار تستغرق يومًا."]);
+}
+render();
+</script>
+</body>
+</html>

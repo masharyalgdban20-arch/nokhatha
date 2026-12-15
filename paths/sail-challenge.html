@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"تحدّي الملاحة الفضائية" – تقييم المسار الثاني | نوخذة الفضاء</title>
+<link rel="stylesheet" href="../css/theme.css">
+<script src="../js/progress.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/nav.js"></script>
+</head>
+<body>
+<nav class="topnav" id="nav"></nav>
+<div class="wrap">
+  <span class="tag">تقييم المسار الثاني "الإبحار بين الكواكب"</span>
+  <h1>"تحدّي الملاحة الفضائية"</h1>
+  <div class="pearls" id="pearls"></div>
+  <div class="munther"><b class="who">"مُنذِر":</b><span>خمسة أسئلة ملاحة. أجب عن ٤ منها على الأقل إجابة صحيحة لتحصل على "لؤلؤة المعرفة" وتصل إلى "ملتقى نواخذة الفضاء".</span></div>
+  <div class="card" id="q" aria-live="polite"></div>
+  <div id="result"></div>
+</div>
+<script>
+buildNav("sail");
+NokhathaProgress.render(document.getElementById("pearls"));
+runQuiz({
+  el: document.getElementById("q"), resultEl: document.getElementById("result"), pearlsEl: document.getElementById("pearls"),
+  pass: 4, pearl: "knowledge", saveKey: "sailChallenge",
+  questions: [
+    { skill: "باب المدارات", t: "أيّ الكواكب الآتية أقرب إلى الشمس؟", c: ["الأرض", "المريخ", "الزهرة"], k: 2,
+      ok: "صحيح! الزهرة هو الكوكب الثاني بعد عطارد، فهو أقرب من الأرض والمريخ.", no: "تذكّر ترتيب المدارات: عطارد، الزهرة، الأرض، المريخ." },
+    { skill: "باب المدارات", t: "كوكب مداره أوسع من مدار كوكب آخر. ماذا تستنتج عن بُعده عن الشمس؟", c: ["أقرب إلى الشمس", "أبعد عن الشمس", "على البُعد نفسه"], k: 1,
+      ok: "أحسنت! المدار الأوسع يعني أن الكوكب أبعد عن الشمس.", no: "انظر إلى المدارات في \"باب المدارات\": أوسعها كان للمريخ، وهو أبعدها." },
+    { skill: "باب الرحلات", t: "رتّب مدد هذه الرحلات من الأقصر إلى الأطول: (٦٠ يومًا، ٢٥ يومًا، ١٢٠ يومًا)", c: ["٦٠ ← ٢٥ ← ١٢٠", "٢٥ ← ٦٠ ← ١٢٠", "١٢٠ ← ٦٠ ← ٢٥"], k: 1,
+      ok: "ممتاز! ابدأت بأصغر عدد.", no: "كل المدد بالأيام؛ قارن الأعداد وابدأ بأصغرها." },
+    { skill: "باب محوّل الزمن", t: "أيهما أطول: ٣٠٠ يوم أم سنة واحدة؟", c: ["٣٠٠ يوم", "سنة واحدة", "متساويان"], k: 1,
+      ok: "صحيح! السنة نحو ٣٦٥ يومًا، وهي أطول من ٣٠٠ يوم.", no: "حوّل السنة إلى أيام (نحو ٣٦٥ يومًا)، ثم قارنها مع ٣٠٠." },
+    { skill: "باب اليوم والسنة", t: "ما الحركة التي تستغرق سنة كاملة؟", c: ["دوران الأرض حول نفسها", "دورة الأرض حول الشمس", "حدوث الليل والنهار"], k: 1,
+      ok: "أحسنت! دورة الأرض حول الشمس تستغرق سنة.", no: "الدوران حول النفس يستغرق يومًا، ويسبب الليل والنهار. فأيّ الحركتين تستغرق سنة؟" }
+  ],
+  onPass: '<p><b>أحسنت يا مساعد القائد!</b> حصلت على "لؤلؤة المعرفة". حان وقت الالتقاء بباقي المستكشفين.</p><a class="btn gold" href="../ar/index.html">انطلق إلى "ملتقى نواخذة الفضاء" ←</a>',
+  onFail: function (missed) { return '<p>اقتربت! تحتاج إلى ٤ إجابات صحيحة على الأقل.</p><p>"مُنذِر" يقترح أن تعود إلى: <b>' + missed.join("، ") + '</b>.</p><a class="btn" href="sail.html">ارجع إلى القمرة</a><button class="btn gold" onclick="location.reload()">أعد المحاولة</button>'; }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"محطة المنذر الفضائية" – المسار الثالث | نوخذة الفضاء</title>
+<link rel="stylesheet" href="../css/theme.css">
+<script src="../js/progress.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/nav.js"></script>
+<script src="../lib/model-viewer-umd.min.js"></script>
+<style>
+  body{background:#1b1636 url("../assets/station.jpg") center/cover fixed}
+  .wrap{background:rgba(27,22,54,.88);border-radius:18px;margin-top:10px}
+  model-viewer{width:100%;height:56vh;min-height:300px;background:radial-gradient(#2c2560,#10243D);border-radius:16px;border:2px solid var(--purple)}
+  .mission{border:2px solid var(--purple);border-radius:16px;padding:12px;margin:12px 0;background:rgba(16,36,61,.7)}
+  .mission.locked{opacity:.45;pointer-events:none}
+  .mission h3{color:var(--tech)}
+  model-viewer .arbtn{position:absolute;bottom:12px;left:50%;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<nav class="topnav" id="nav"></nav>
+<div class="wrap">
+  <span class="tag">المسار الثالث – محتوى إثرائي</span>
+  <h1>"محطة المنذر الفضائية"</h1>
+  <div class="pearls" id="pearls"></div>
+  <div class="munther"><b class="who">"مُنذِر":</b><span>مرحبًا يا عالِم الفضاء الصغير! هذه محطة خيالية للعلوم. أمامك أربع مهمات علمية جديدة. في كل مهمة: توقّع أولًا، ثم اجمع الدليل، ثم احكم. ستستخدم الواقع المعزز لتضع كوكبين حقيقيين بأحجامهما النسبية في غرفتك.</span></div>
+
+  <section class="mission" id="m1">
+    <h3>المهمة ١: كم مرة يتسع المشتري للأرض؟</h3>
+    <p><b>توقّع أولًا:</b> قطر المشتري (أكبر الكواكب) يساوي تقريبًا قطر الأرض مضروبًا في:</p>
+    <div class="choices" id="pred1"><button class="choice" data-v="2">٢</button><button class="choice" data-v="11">١١</button><button class="choice" data-v="100">١٠٠</button></div>
+    <div id="m1b" style="display:none">
+      <p><b>اجمع الدليل:</b> حرّك المجسم بإصبعك. اضغط زر الواقع المعزز لتضع الكوكبين في غرفتك، ثم عُدّ: كم كرة أرضية تصطف على عرض المشتري؟</p>
+      <model-viewer id="mv" src="../assets/earth_jupiter.glb" alt="مجسم ثلاثي الأبعاد للأرض والمشتري بحجميهما النسبيين" camera-controls touch-action="pan-y" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" shadow-intensity="0.6" exposure="1.1" camera-orbit="0deg 80deg auto">
+        <button slot="ar-button" class="btn gold arbtn">📱 ضعهما في غرفتي (واقع معزز)</button>
+      </model-viewer>
+      <p class="note">في الواقع المعزز: قطر الأرض ١٠ سم، وقطر المشتري نحو ١١٢ سم. الأحجام نسبية صحيحة، أما المسافة بينهما فليست حقيقية.</p>
+      <p><b>احكم:</b> بعد المشاهدة، قطر المشتري يساوي تقريبًا:</p>
+      <div class="choices" id="judge1"><button class="choice" data-v="2">قطر الأرض مرتين</button><button class="choice" data-v="11">قطر الأرض ١١ مرة</button><button class="choice" data-v="100">قطر الأرض ١٠٠ مرة</button></div>
+      <div class="fb1"></div>
+    </div>
+  </section>
+
+  <section class="mission locked" id="m2">
+    <h3>المهمة ٢: لماذا نرى الكواكب الضخمة صغيرة؟</h3>
+    <p><b>جرّب:</b> في الواقع المعزز، ابتعد عن المشتري خطوات كثيرة إلى الخلف. ماذا يحدث لحجمه الذي تراه؟ (إن لم تستطع، صغّر المجسم بإصبعين.)</p>
+    <div class="choices" id="m2c"><button class="choice" data-v="0">يبدو أكبر</button><button class="choice" data-v="1">يبدو أصغر</button><button class="choice" data-v="2">لا يتغير</button></div>
+    <div class="fb2"></div>
+  </section>
+
+  <section class="mission locked" id="m3">
+    <h3>المهمة ٣: اختر أداة الرصد المناسبة</h3>
+    <p>من كتابك (ص٣٨): <b>المقراب</b> يجعل الأجسام البعيدة تبدو قريبة وكبيرة، ونستخدمه من الأرض. و<b>مسبار الفضاء</b> آلة تُطلق من الأرض لتكتشف الفضاء، وبعضها يهبط على الكواكب.</p>
+    <div id="m3q"></div>
+    <div class="fb3"></div>
+  </section>
+
+  <section class="mission locked" id="m4">
+    <h3>المهمة ٤: العلم يتجدد</h3>
+    <p>يقول كتابك في ص٣٧: "اكتشف العلماء أكثر من ١٠٠ كوكب تدور حول نجوم أخرى". وفي سبتمبر ٢٠٢٥ أعلنت وكالة الفضاء الأمريكية (ناسا) أن عدد هذه الكواكب المؤكدة تجاوز <b>٦٠٠٠ كوكب</b>.</p>
+    <p><b>فسّر:</b> لماذا تغيّر الرقم؟</p>
+    <div class="choices" id="m4c"><button class="choice" data-v="0">لأن الكتاب أخطأ في العدّ</button><button class="choice" data-v="1">لأن العلماء استخدموا أدوات رصد أحدث فاكتشفوا كواكب جديدة</button><button class="choice" data-v="2">لأن كواكب جديدة وُلدت فجأة</button></div>
+    <div class="fb4"></div>
+  </section>
+
+  <div id="done" style="text-align:center"></div>
+</div>
+<script>
+buildNav("station");
+var KEY = "stationMissions";
+function st() { return NokhathaProgress.get()[KEY] || {}; }
+function mark(n) { var s = st(); s[n] = true; NokhathaProgress.set(KEY, s); unlock(); }
+function say(sel, msg) { document.querySelector(sel).innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>' + msg + "</span></div>"; }
+function unlock() {
+  var s = st();
+  if (s[1]) { document.getElementById("m1b").style.display = "block"; document.getElementById("m2").classList.remove("locked"); }
+  if (s[2]) document.getElementById("m3").classList.remove("locked");
+  if (s[3]) document.getElementById("m4").classList.remove("locked");
+  if (s[4]) {
+    NokhathaProgress.award("exploration");
+    document.getElementById("done").innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>أنجزت المهمات العلمية الأربع، وحصلت على "لؤلؤة الاستكشاف". أنت الآن جاهز لتحدي العلماء.</span></div><a class="btn gold" href="station-challenge.html">ابدأ التقييم: "تحدّي علماء الفضاء" ←</a>';
+  }
+  NokhathaProgress.render(document.getElementById("pearls"));
+}
+var predicted = null;
+document.querySelectorAll("#pred1 .choice").forEach(function (b) { b.onclick = function () {
+  predicted = b.dataset.v; document.querySelectorAll("#pred1 .choice").forEach(function (x) { x.classList.remove("ok"); }); b.classList.add("ok");
+  document.getElementById("m1b").style.display = "block";
+}; });
+document.querySelectorAll("#judge1 .choice").forEach(function (b) { b.onclick = function () {
+  var ok = b.dataset.v === "11"; b.classList.add(ok ? "ok" : "no");
+  if (ok) { say(".fb1", "دليل ممتاز! يصطف نحو ١١ كرة أرضية على عرض المشتري. " + (predicted === "11" ? "وتوقعك كان صحيحًا!" : "وتوقعك الأول كان مختلفًا؛ هكذا يعمل العلماء: يغيّرون رأيهم حين يرون الدليل.") + " (المعلومة من مصادر علمية إثرائية، لا من الكتاب المدرسي.)"); mark(1); }
+  else say(".fb1", "انظر إلى المجسم مرة أخرى، وتخيّل كرات أرضية متلاصقة على عرض المشتري. كم كرة تقريبًا؟");
+}; });
+document.querySelectorAll("#m2c .choice").forEach(function (b) { b.onclick = function () {
+  var ok = b.dataset.v === "1"; b.classList.add(ok ? "ok" : "no");
+  if (ok) { say(".fb2", "صحيح! كلما ابتعدنا عن الجسم بدا أصغر. والكواكب تقع على مسافات بعيدة جدًّا عنا، لذلك نراها صغيرة على الرغم من ضخامتها (كتابك ص٣٧)."); mark(2); }
+  else say(".fb2", "جرّب مرة أخرى، وراقب جيدًا: هل يكبر المجسم أم يصغر كلما ابتعدت عنه؟");
+}; });
+(function () {
+  var Q = [
+    ["تريد أن ترى حلقات زحل وأنت تقف على سطح الأرض.", ["مقراب", "مسبار فضاء"], 0, "صحيح! المقراب يجعل زحل البعيد يبدو أقرب ونحن على الأرض."],
+    ["تريد صورًا قريبة جدًّا لسطح المريخ، وصخورًا من أرضه.", ["مقراب", "مسبار فضاء"], 1, "أحسنت! المسبار يسافر إلى المريخ، وبعضه يهبط على سطحه."],
+    ["القمر الصناعي البحريني الحقيقي \"المنذر\" (أُطلق في ١٥ مارس ٢٠٢٥). ما الذي يفعله؟", ["يدور حول الأرض ويلتقط صورًا لها", "يسافر ليزور الكواكب البعيدة"], 0, "صحيح! \"المنذر\" قمر صناعي صغير يدور حول الأرض على ارتفاع نحو ٥٥٠ كم. أما \"مُنذِر\" صديقك في هذه الرحلة فشخصية خيالية مستوحاة منه."]
+  ], k = 0;
+  function ask() {
+    var q = Q[k];
+    document.getElementById("m3q").innerHTML = "<p><b>" + q[0] + '</b></p><div class="choices">' + q[1].map(function (c, j) { return '<button class="choice" data-j="' + j + '">' + c + "</button>"; }).join("") + "</div>";
+    document.querySelectorAll("#m3q .choice").forEach(function (b) { b.onclick = function () {
+      var ok = +b.dataset.j === q[2]; b.classList.add(ok ? "ok" : "no");
+      if (!ok) { say(".fb3", "فكّر: هل نحتاج أن نبقى على الأرض، أم أن نسافر إلى هناك؟"); return; }
+      say(".fb3", q[3]); k++;
+      if (k < Q.length) setTimeout(ask, 1500); else mark(3);
+    }; });
+  }
+  ask();
+})();
+document.querySelectorAll("#m4c .choice").forEach(function (b) { b.onclick = function () {
+  var ok = b.dataset.v === "1"; b.classList.add(ok ? "ok" : "no");
+  if (ok) { say(".fb4", "تفسير عالِم حقيقي! المعرفة العلمية تتجدد كلما تطورت أدوات الرصد مثل المقاريب الفضائية."); mark(4); }
+  else say(".fb4", "كتابك كُتب قبل سنوات. ماذا حدث لأدوات العلماء منذ ذلك الوقت؟");
+}; });
+unlock();
+</script>
+</body>
+</html>
