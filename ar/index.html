@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>"كنوز السماء بين يديك" – نشاط الواقع المعزز | نوخذة الفضاء</title>
+<link rel="stylesheet" href="../css/theme.css">
+<script src="../lib/aframe-v1.5.0.min.js"></script>
+<script src="../lib/mindar-image-aframe.prod.js"></script>
+<script src="../js/progress.js"></script>
+<script src="poe.js"></script>
+<style>
+  body{overflow:hidden;background:#000}
+  #start{position:fixed;inset:0;z-index:30;overflow:auto;background:linear-gradient(#10243D,#1b2f55 60%,#0e5c68)}
+  #sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:42vh;overflow:auto;background:rgba(16,36,61,.94);font-size:16px;border-top:3px solid var(--gold);border-radius:18px 18px 0 0;padding:10px 12px 14px}
+  #sheet.min{max-height:56px;overflow:hidden}
+  #toggle{position:fixed;z-index:21;left:12px;bottom:calc(42vh + 6px)}
+  #sheet.min ~ #toggle{bottom:62px}
+  #seen{position:fixed;top:10px;right:10px;left:10px;z-index:20;text-align:center;pointer-events:none}
+  #seen span{display:inline-block;background:rgba(16,36,61,.9);border:2px solid var(--gold);border-radius:999px;padding:6px 14px;font-weight:700}
+  .mindar-ui-overlay{z-index:10!important}
+  #sheet table.data td,#sheet table.data th{padding:2px 6px}
+  #sheet .munther{padding:8px 10px;margin:6px 0}
+  #sheet .choice{min-height:44px;padding:6px 12px}
+</style>
+</head>
+<body>
+
+<section id="start" aria-labelledby="t">
+  <div class="wrap">
+    <span class="tag">واجهة الهدف التعليمي – "ملتقى نواخذة الفضاء"</span>
+    <h1 id="t">"كنوز السماء بين يديك"</h1>
+    <div class="munther"><b class="who">"مُنذِر":</b><span>مرحبًا يا نوخذة الفضاء! اجتمع هنا كل المستكشفين. في هذه المهمة سترى الكواكب تدور حول الشمس فوق بطاقة "خريطة النوخذة الفضائي"، وستكتشف سرًّا من أسرار السماء.</span></div>
+    <div class="card">
+      <h3>قبل أن تبدأ</h3>
+      <ol>
+        <li>جهّز بطاقة "خريطة النوخذة الفضائي" مطبوعة، أو اعرضها على شاشة أخرى.</li>
+        <li>اضغط "ابدأ الواقع المعزز"، ثم اسمح للمتصفح باستخدام الكاميرا.</li>
+        <li>وجّه الكاميرا إلى البطاقة كلها، وأبعد الجوال قليلًا حتى تظهر الكواكب.</li>
+        <li>نفّذ الخطوات الثلاث في اللوحة السفلية: تنبّأ، ثم لاحظ، ثم فسّر.</li>
+      </ol>
+      <p class="note">الكاميرا تُستخدم داخل جهازك فقط لرؤية البطاقة، ولا تُسجَّل أي صورة ولا تُرسل إلى أي مكان.</p>
+      <div style="text-align:center">
+        <button class="btn gold" id="go">ابدأ الواقع المعزز</button>
+        <a class="btn ghost" href="card.html">بطاقة الطباعة</a>
+        <a class="btn ghost" href="screen.html">لا تعمل الكاميرا؟ النسخة البديلة</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a-scene id="scene" mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: yes; uiLoading: yes; filterMinCF: 0.0001; filterBeta: 0.001"
+  color-space="sRGB" renderer="colorManagement: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+  <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+  <a-light type="ambient" intensity="0.8"></a-light>
+  <a-light type="point" intensity="1.6" position="0 0 0.3"></a-light>
+  <a-entity id="target" mindar-image-target="targetIndex: 0">
+    <a-plane width="1" height="0.667" color="#10243D" opacity="0.35" position="0 0 0.001"></a-plane>
+    <a-entity solar-sim position="0 0 0.05"></a-entity>
+  </a-entity>
+</a-scene>
+
+<div id="seen" aria-live="polite"><span id="seenTxt">وجّه الكاميرا إلى بطاقة "خريطة النوخذة الفضائي"</span></div>
+<section id="sheet" aria-label="لوحة المهمة: تنبّأ، لاحظ، فسّر"></section>
+<button class="btn" id="toggle" aria-controls="sheet">⇵ اللوحة</button>
+
+<script>
+AFRAME.registerComponent("solar-sim", {
+  init: function () {
+    var root = this.el; this.planets = [];
+    var sun = document.createElement("a-sphere");
+    sun.setAttribute("radius", 0.05);
+    sun.setAttribute("material", "color:#FFC83D; emissive:#FF9F1C; emissiveIntensity:0.9");
+    root.appendChild(sun);
+    var self = this;
+    POE.PLANETS.forEach(function (p) {
+      var ring = document.createElement("a-ring");
+      ring.setAttribute("radius-inner", p.r - 0.0025);
+      ring.setAttribute("radius-outer", p.r + 0.0025);
+      ring.setAttribute("segments-theta", 96);
+      ring.setAttribute("material", "color:#CFE9FF; opacity:0.75; transparent:true; side:double");
+      root.appendChild(ring);
+      var s = document.createElement("a-sphere");
+      s.setAttribute("radius", p.size);
+      s.setAttribute("material", "color:" + p.color + "; roughness:0.8");
+      root.appendChild(s);
+      self.planets.push({ p: p, el: s });
+    });
+  },
+  tick: function () {
+    this.planets.forEach(function (o) {
+      var a = POE.angleOf(o.p);
+      o.el.object3D.position.set(o.p.r * Math.cos(a), o.p.r * Math.sin(a), 0.01);
+    });
+  }
+});
+
+var sheet = document.getElementById("sheet");
+document.getElementById("toggle").onclick = function () { sheet.classList.toggle("min"); };
+POE.init(sheet, { observeHint: "وجّه الكاميرا إلى البطاقة حتى ترى الكواكب فوقها." });
+
+document.getElementById("go").onclick = function () {
+  document.getElementById("start").style.display = "none";
+  var scene = document.getElementById("scene");
+  var startAR = function () { scene.systems["mindar-image-system"].start(); };
+  if (scene.hasLoaded) startAR(); else scene.addEventListener("loaded", startAR);
+};
+var tgt = document.getElementById("target"), seen = document.getElementById("seenTxt");
+tgt.addEventListener("targetFound", function () { seen.textContent = "رائع! ظهرت الكواكب فوق البطاقة."; });
+tgt.addEventListener("targetLost", function () { seen.textContent = "وجّه الكاميرا إلى بطاقة \"خريطة النوخذة الفضائي\""; });
+</script>
+</body>
+</html>

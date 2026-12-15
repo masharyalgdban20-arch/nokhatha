@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقة "خريطة النوخذة الفضائي" للطباعة | نوخذة الفضاء</title>
+<link rel="stylesheet" href="../css/theme.css">
+<style>
+  img.cardimg{width:100%;border-radius:12px;border:2px solid var(--gold)}
+  @media print{
+    @page{size:A4 landscape;margin:8mm}
+    body{background:#fff;color:#000}
+    .noprint{display:none!important}
+    img.cardimg{border:none;border-radius:0;width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="noprint">
+    <span class="tag">بطاقة الواقع المعزز</span>
+    <h1>بطاقة "خريطة النوخذة الفضائي"</h1>
+    <div class="card">
+      <h3>إرشادات الطباعة والاستخدام</h3>
+      <ol>
+        <li>اطبع البطاقة بالألوان على ورق A4 بالعرض، أو اعرضها على شاشة حاسوب أو جهاز لوحي.</li>
+        <li>ضع البطاقة على سطح مستوٍ في مكان جيد الإضاءة، وتجنّب انعكاس الضوء عليها.</li>
+        <li>افتح نشاط "كنوز السماء بين يديك" في الجوال، ووجّه الكاميرا حتى تظهر البطاقة كاملة في الشاشة.</li>
+      </ol>
+      <div style="text-align:center"><button class="btn gold" onclick="print()">اطبع البطاقة</button><a class="btn ghost" href="index.html">إلى النشاط</a></div>
+    </div>
+  </div>
+  <img class="cardimg" src="nokhatha_map_card.jpg" alt="بطاقة خريطة النوخذة الفضائي: قلعة بو ماهر وسفينة بحرينية على ساحل المحرّق، وفوقها الشمس والكواكب الثمانية على مداراتها، وبوصلة ذهبية وقمر صناعي صغير">
+  <p class="note noprint">الصورة أُنتجت بأداة Gemini للذكاء الاصطناعي، وأضيف العنوان العربي برمجيًّا.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"رحلة البحث عن لؤلؤة المعرفة" – التقييم النهائي | نوخذة الفضاء</title>
+<link rel="stylesheet" href="../css/theme.css">
+<script src="../js/progress.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">التقييم النهائي للهدف التعليمي</span>
+  <h1>"رحلة البحث عن لؤلؤة المعرفة"</h1>
+  <div class="pearls" id="pearls" aria-label="صندوق كنوز المعرفة"></div>
+  <div class="munther"><b class="who">"مُنذِر":</b><span>استخدم ما اكتشفته في "كنوز السماء بين يديك" لتحل أربعة مواقف جديدة. إذا أجبت إجابة صحيحة عن ثلاثة مواقف على الأقل، تحصل على "لؤلؤة الإنجاز" و"وسام نوخذة الفضاء".</span></div>
+  <div id="q" class="card" aria-live="polite"></div>
+  <div id="result"></div>
+</div>
+<script>
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(+d);});}
+var Q = [
+  { t: "الموقف ١: يقع كوكب زحل أبعد عن الشمس من كوكب المشتري. أيّ الكوكبين يحتاج زمنًا أطول ليكمل دورة واحدة حول الشمس؟",
+    c: ["المشتري", "زحل", "يحتاجان الزمن نفسه"], k: 1,
+    ok: "صحيح! زحل أبعد من المشتري، لذلك يحتاج زمنًا أطول ليكمل دورته.",
+    no: "تذكّر ما شاهدته: الكوكب الأبعد عن الشمس أكمل دورات أقل، أي إن دورته الواحدة تحتاج زمنًا أطول." },
+  { t: "الموقف ٢: كوكب أورانوس أقرب إلى الشمس من كوكب نبتون. أيّهما يكمل دورة واحدة حول الشمس في زمن أقصر؟",
+    c: ["أورانوس", "نبتون", "لا يمكن معرفة ذلك"], k: 0,
+    ok: "أحسنت! أورانوس أقرب إلى الشمس، فيكمل دورته في زمن أقصر من نبتون.",
+    no: "في النموذج، الكوكب الأقرب إلى الشمس (عطارد) كان يكمل دورته أسرع من غيره. طبّق الفكرة نفسها على أورانوس ونبتون." },
+  { t: "الموقف ٣: تخيّل كوكبًا يقع بين المريخ والمشتري. ماذا تتوقع عن الزمن الذي يحتاجه ليكمل دورة واحدة حول الشمس؟",
+    c: ["أقصر من زمن دورة المريخ", "أطول من زمن دورة المشتري", "أطول من زمن دورة المريخ، وأقصر من زمن دورة المشتري"], k: 2,
+    ok: "توقع ذكي! هو أبعد من المريخ فيحتاج زمنًا أطول منه، وأقرب من المشتري فيحتاج زمنًا أقصر منه.",
+    no: "هذا الكوكب أبعد عن الشمس من المريخ، وأقرب إليها من المشتري. فكّر: كيف يكون زمن دورته مقارنة بكل منهما؟" },
+  { t: "الموقف ٤: أكمل العبارة: كلما ابتعد الكوكب عن الشمس، ...",
+    c: ["قلّ الزمن الذي يحتاجه ليكمل دورة واحدة حولها", "زاد الزمن الذي يحتاجه ليكمل دورة واحدة حولها", "بقي الزمن الذي يحتاجه ليكمل دورة واحدة حولها كما هو"], k: 1,
+    ok: "ممتاز! هذا هو سرّ لؤلؤة السماء الذي اكتشفته بنفسك.",
+    no: "ارجع إلى جدول الملاحظة: عطارد الأقرب أكمل أكثر الدورات، والمريخ الأبعد أكمل أقلها." }
+];
+var i = 0, score = 0, answered = false;
+var qEl = document.getElementById("q"), res = document.getElementById("result");
+NokhathaProgress.render(document.getElementById("pearls"));
+function show() {
+  answered = false;
+  var q = Q[i];
+  qEl.innerHTML = '<p class="note">' + ar(i + 1) + " من " + ar(Q.length) + "</p><h3>" + q.t + '</h3><div class="choices">' +
+    q.c.map(function (t, j) { return '<button class="choice" data-j="' + j + '">' + t + "</button>"; }).join("") + '</div><div id="fb"></div>';
+  qEl.querySelectorAll(".choice").forEach(function (b) {
+    b.onclick = function () {
+      if (answered) return; answered = true;
+      var j = +b.getAttribute("data-j"), good = j === q.k;
+      if (good) score++;
+      b.classList.add(good ? "ok" : "no");
+      if (!good) qEl.querySelector('[data-j="' + q.k + '"]').classList.add("ok");
+      document.getElementById("fb").innerHTML = '<div class="munther"><b class="who">"مُنذِر":</b><span>' + (good ? q.ok : q.no) + '</span></div><div style="text-align:center"><button class="btn gold" id="next">' + (i < Q.length - 1 ? "الموقف التالي ←" : "اعرض نتيجتي") + "</button></div>";
+      document.getElementById("next").onclick = function () { i++; if (i < Q.length) show(); else finish(); };
+    };
+  });
+}
+function finish() {
+  qEl.style.display = "none";
+  var pass = score >= 3;
+  if (pass) { NokhathaProgress.award("achievement"); NokhathaProgress.set("medal", true); NokhathaProgress.set("finalScore", score); }
+  NokhathaProgress.render(document.getElementById("pearls"));
+  res.innerHTML = '<div class="card" style="text-align:center"><h2>نتيجتك: ' + ar(score) + " من " + ar(Q.length) + "</h2>" +
+    (pass
+      ? '<p><b>أحسنت يا نوخذة الفضاء!</b> حققت الهدف، وحصلت على "لؤلؤة الإنجاز" الذهبية و"وسام نوخذة الفضاء".</p><p>"كما عاد أجدادنا من البحر حاملين اللؤلؤ، عدتَ اليوم حاملًا كنزًا أثمن: العلم والمعرفة."</p>'
+      : '<p>اقتربت من لؤلؤة المعرفة! تحتاج إلى ٣ إجابات صحيحة على الأقل.</p><p>"مُنذِر" يقترح: ارجع إلى "كنوز السماء بين يديك"، وشغّل الزمن مرة أخرى، وراقب عدد دورات كل كوكب، ثم أعد المحاولة.</p><a class="btn" href="index.html">ارجع إلى النشاط</a><button class="btn gold" onclick="location.reload()">أعد المحاولة</button>') +
+    "</div>";
+}
+show();
+</script>
+</body>
+</html>
