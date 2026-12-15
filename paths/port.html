@@ -388,7 +388,7 @@ function clearTarget() { if (target) glow(target, false); clearTimeout(setTarget
 function targetPos() { return DECK_BODIES[target] || ROOF_SPOTS[target] || (target === "chest" ? CHEST_SPOT : null); }
 setInterval(function () {
   var A = document.getElementById("arrow"), b = target && targetPos();
-  if (!b || !PV || !PV.getYaw || panel.classList.contains("show") || document.getElementById("kamal").style.display === "block") { A.style.display = "none"; return; }
+  if (!b || !PV || !PV.getYaw || PV.getScene() !== "roof" || panel.classList.contains("show") || document.getElementById("kamal").style.display === "block") { A.style.display = "none"; return; }
   var W = innerWidth, H = innerHeight, hf = PV.getHfov(), vf = hf * H / W;
   var dy = ((b.yaw - PV.getYaw()) % 360 + 540) % 360 - 180, dp = b.pitch - PV.getPitch();
   if (Math.abs(dy) < hf * 0.42 && Math.abs(dp) < vf * 0.42) { A.style.display = "none"; return; }
