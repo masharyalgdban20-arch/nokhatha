@@ -106,11 +106,27 @@
 
   /* طبقات سينمائية */
   .layer{position:fixed;inset:0;z-index:50;display:none}
-  #intro{background:#000;color:#F7F0E3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:opacity 1.4s}
-  #intro h1{color:#F2C14E;font-size:2em;margin:0 0 6px;opacity:0;transition:opacity 1.2s}
-  #intro p{max-width:520px;opacity:0;transition:opacity 1.2s}
-  #intro .show{opacity:1}
-  #intro .go{margin-top:14px}
+  #intro{background:#05080f;color:#F7F0E3;overflow:hidden;transition:opacity 1.4s}
+  #intro .wbg{position:absolute;inset:0;background:url(../assets/n7/welcome.jpg) 60% center/cover no-repeat;animation:wzoom 9s ease-out forwards}
+  @keyframes wzoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+  #intro .wshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,15,.82) 0,rgba(5,8,15,.45) 38%,transparent 60%)}
+  #intro .wbox{position:absolute;left:4vw;top:7vh;width:min(430px,46vw);display:flex;flex-direction:column;gap:12px;align-items:stretch}
+  #intro h1{color:#F2C14E;font-size:2.1em;margin:0;text-shadow:0 3px 12px #000;opacity:0;transform:translateY(-12px);transition:all 1.2s}
+  #intro h1.show{opacity:1;transform:none}
+  .bubble{position:relative;background:#F7F0E3;color:#10243D;border:3px solid var(--gold);border-radius:22px;padding:12px 16px;font-size:1.08em;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transform:scale(.85);transform-origin:right bottom;transition:all .6s cubic-bezier(.2,1.4,.5,1)}
+  .bubble.show{opacity:1;transform:none}
+  .bubble::after{content:"";position:absolute;right:-18px;bottom:26px;border:12px solid transparent;border-left:18px solid var(--gold)}
+  .bubble b{color:#916344}
+  .bubble input{width:100%;margin-top:10px;min-height:50px;border-radius:14px;border:2px solid #916344;padding:6px 14px;font:700 1.1em Tajawal,sans-serif;color:#10243D;background:#fff;text-align:center}
+  .bubble input.no{animation:no .4s;border-color:#CE1126}
+  .bubble .btn{width:100%;margin:8px 0 0}
+  #intro .btn.go{align-self:flex-start;font-size:1.1em}
+  @media (max-aspect-ratio:1/1){
+    #intro .wbg{background-position:68% center}
+    #intro .wshade{background:linear-gradient(0deg,rgba(5,8,15,.9) 0,rgba(5,8,15,.5) 45%,transparent 70%)}
+    #intro .wbox{left:4vw;right:4vw;width:auto;top:auto;bottom:4vh}
+    .bubble::after{right:40%;bottom:auto;top:-28px;border:14px solid transparent;border-bottom:16px solid var(--gold)}
+  }
   .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(1px 1px at 85% 60%,#fff,transparent),radial-gradient(1px 1px at 10% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 60% 45%,#ffe9b0,transparent);opacity:.7;pointer-events:none}
   #kamal{background:#000 center/cover no-repeat;transition:opacity 1s;opacity:0}
   #kamal.show{opacity:1}
@@ -158,12 +174,21 @@
 
 <div class="panel" id="panel" role="dialog" aria-modal="false"></div>
 
-<div id="intro" class="layer" style="display:flex">
-  <div class="stars"></div>
-  <h1 id="i1">ليلة الفوانيس السبعة</h1>
-  <p id="i2">رحلة الاستعداد مع مشاري وجدّه النوخذة. شغّل الصوت، واستعد لليلة لا تُنسى!</p>
-  <button class="btn gold go" id="startBtn">🌙 ابدأ الليلة</button>
-  <button class="btn ghost" id="resumeBtn" style="display:none">⏩ أكمل من حيث توقفت</button>
+<div id="intro" class="layer" style="display:block">
+  <div class="wbg" role="img" aria-label="مشاري ببدلة الفضاء يلوّح مرحّبًا على سطح بيت جده في المحرّق ليلًا"></div>
+  <div class="wshade"></div>
+  <div class="wbox">
+    <h1 id="i1">ليلة الفوانيس السبعة</h1>
+    <div class="bubble" id="wb" aria-live="polite">
+      <b>مشاري:</b> <span id="wbt">أهلًا! 👋 شغّل الصوت، واضغط الزر لنتعارف.</span>
+      <div id="nameRow" style="display:none">
+        <input id="nameIn" maxlength="20" placeholder="اكتب اسمك هنا" autocomplete="off" aria-label="اسمك">
+        <button class="btn gold" id="goBtn">هيّا يا مشاري! 🌙</button>
+      </div>
+    </div>
+    <button class="btn gold go" id="startBtn">👋 سلّم على مشاري</button>
+    <button class="btn ghost go" id="resumeBtn" style="display:none">⏩ أكمل من حيث توقفت</button>
+  </div>
 </div>
 <div id="kamal" class="layer" style="background-image:url(../assets/n7/kamal.jpg)"></div>
 <div id="lens" class="layer"><img src="../assets/n7/lens.jpg" alt="منظر من داخل عدسة منظار الجد النحاسي: ضوء لامع ثابت في السماء"></div>
@@ -183,6 +208,8 @@ var AV = {
 };
 /* نصوص الأصوات: المفتاح هو اسم الملف في مجلد audio */
 var VO = {
+  v00_hello: ["mishari", "أهلًا يا صديقي! أنا مشاري. جدّي كان نوخذة يهتدي بالنجوم… والليلة سنبحر معًا إلى بحر النجوم!"],
+  v00_name: ["mishari", "ما اسمك يا نوخذة؟ اكتبه هنا، لنبدأ رحلتنا!"],
   v01_open: ["mishari", "جدّي كان يعرف طريقه في البحر من النجوم… والليلة دوري!"],
   v02_grand1: ["grand", "يا ولدي، البحّار الشاطر يقرأ السماء قبل البحر. ابحث عن ذاك الضوء اللامع، وقِسه بالكمال."],
   g_decoy: ["grand", "هذا هلال القمر يا ولدي. ابحث عن الضوء اللامع الآخر."],
@@ -245,9 +272,26 @@ function fade(a, to, ms, done) {
 function sfx(name, vol) { if (muted || FAST) return; try { var a = new Audio("../audio/" + name + ".mp3"); a.volume = vol || 0.8; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
 
 /* يعرض جملة الشخصية ويشغّل صوتها؛ يكتمل عند انتهاء الصوت أو عند ضغط الشريط */
+function studentName() { try { return (NokhathaProgress.get().studentName || "").trim(); } catch (e) { return ""; } }
+function personal(t) { var n = studentName(); return n ? t.replace("يا نوخذة الفضاء", "يا نوخذة " + n) : t; }
+function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+/* يشغّل الصوت فقط (بلا شريط الحوار) */
+function voiceOnly(key) {
+  return new Promise(function (res) {
+    if (FAST) return setTimeout(res, 60);
+    var txt = VO[key][1], fallback = Math.max(2200, txt.length * 75), done = false;
+    function end() { if (!done) { done = true; res(); } }
+    if (curVoice) { try { curVoice.pause(); } catch (e) {} }
+    var a = curVoice = new Audio("../audio/" + key + ".mp3"); a.muted = muted;
+    var timer = setTimeout(end, fallback + 6000);
+    a.onended = function () { clearTimeout(timer); setTimeout(end, 300); };
+    a.onerror = function () { clearTimeout(timer); setTimeout(end, fallback); };
+    var p = a.play(); if (p && p.catch) p.catch(function () { clearTimeout(timer); setTimeout(end, fallback); });
+  });
+}
 var talkResolve = null;
 function say(key, keepOpen) {
-  var v = VO[key], who = AV[v[0]], txt = v[1];
+  var v = VO[key], who = AV[v[0]], txt = personal(v[1]);
   var t = document.getElementById("talk"), av = document.getElementById("talkAv");
   av.innerHTML = who.img ? '<img src="' + who.img + '" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">' : who.emoji;
   document.getElementById("talkWho").textContent = who.n;
@@ -561,19 +605,43 @@ function celebrate(i) {
 
 /* المشهد ٠: الافتتاح */
 function intro() {
-  var s = st();
-  setTimeout(function () { document.getElementById("i1").classList.add("show"); }, 200);
-  setTimeout(function () { document.getElementById("i2").classList.add("show"); }, 900);
-  if (s.stage === "deck" || s.stage === "finale" || s.stage === "done") { var r = document.getElementById("resumeBtn"); r.style.display = "inline-flex"; r.onclick = function () { begin(true); }; }
-  document.getElementById("startBtn").onclick = function () { begin(false); };
+  var s = st(), n = studentName(), wb = document.getElementById("wb"), wbt = document.getElementById("wbt");
+  setTimeout(function () { document.getElementById("i1").classList.add("show"); }, 300);
+  setTimeout(function () { wb.classList.add("show"); }, 1300);
+  if (n && (s.stage === "deck" || s.stage === "finale" || s.stage === "done")) {
+    wbt.innerHTML = "أهلًا بعودتك يا نوخذة " + esc(n) + "! 🌙 نكمل رحلتنا؟";
+    var r = document.getElementById("resumeBtn"); r.style.display = "inline-flex";
+    r.onclick = function () { ambient("amb_space", 0.3); begin(true); };
+    document.getElementById("startBtn").textContent = "🔁 ابدأ الليلة من جديد";
+  }
+  document.getElementById("startBtn").onclick = greet;
+}
+function greet() {
+  var wbt = document.getElementById("wbt"), row = document.getElementById("nameRow"), inp = document.getElementById("nameIn");
+  document.getElementById("startBtn").style.display = "none"; document.getElementById("resumeBtn").style.display = "none";
+  ambient("amb_waves", 0.28);
+  wbt.textContent = VO.v00_hello[1];
+  voiceOnly("v00_hello").then(function () {
+    wbt.textContent = VO.v00_name[1];
+    row.style.display = "block"; inp.value = studentName(); try { inp.focus(); } catch (e) {}
+    voiceOnly("v00_name");
+  });
+  function go() {
+    var n = inp.value.replace(/[<>"]/g, "").trim();
+    if (!n) { inp.classList.remove("no"); void inp.offsetWidth; inp.classList.add("no"); inp.placeholder = "اكتب اسمك أولًا 😊"; return; }
+    NokhathaProgress.set("studentName", n);
+    row.style.display = "none"; wbt.innerHTML = "رائع يا نوخذة " + esc(n) + "! هيّا إلى سطح جدّي… 🌙";
+    setTimeout(function () { begin(false); }, FAST ? 10 : 1400);
+  }
+  document.getElementById("goBtn").onclick = go;
+  inp.onkeydown = function (e) { if (e.key === "Enter") go(); };
 }
 function begin(resume) {
   var I = document.getElementById("intro");
   if (resume) { I.style.opacity = 0; setTimeout(function () { I.style.display = "none"; }, 1200); return deckStart(true); }
   var s = st(); s.done = {}; s.stage = "roof"; save(s);
-  ambient("amb_waves", 0.28);
-  document.getElementById("startBtn").style.display = "none"; document.getElementById("resumeBtn").style.display = "none";
-  say("v01_open").then(function () { I.style.opacity = 0; return wait(1300); }).then(function () { I.style.display = "none"; roof(); });
+  I.style.opacity = 0;
+  wait(1300).then(function () { I.style.display = "none"; roof(); });
 }
 
 /* المشهد ١: سطح الجد */
@@ -684,7 +752,7 @@ function sailAway(score) {
   }).then(function () {
     PV.stopAutoRotate(); ambient(null);
     var E = document.getElementById("endcard"); E.style.display = "flex";
-    E.innerHTML = '<div class="card"><div class="stamp">خُتمت الرحلة الأولى ✔</div><h2>أحسنت يا نوخذة الفضاء!</h2>' +
+    E.innerHTML = '<div class="card"><div class="stamp">خُتمت الرحلة الأولى ✔</div><h2>أحسنت يا نوخذة ' + (esc(studentName()) || "الفضاء") + '!</h2>' +
       '<p>أضأت الفوانيس السبعة، ونلت <b>' + AR(score) + ' لآلئ</b> من أسئلة النهّام، فحصلت على "لؤلؤة المعرفة".</p>' +
       '<p>السفينة جاهزة الآن للإبحار بين الكواكب.</p><a class="btn gold" href="sail.html">تابع الإبحار: "الإبحار بين الكواكب" ←</a><br><a class="btn ghost" href="../logbook.html">📖 دفتر النوخذة</a></div>';
     document.getElementById("flash").style.opacity = 0;
