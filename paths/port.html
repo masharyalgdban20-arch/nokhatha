@@ -9,29 +9,26 @@
 <script src="../lib/pannellum.js"></script>
 <script src="../js/progress.js"></script>
 <script src="../js/quiz.js"></script>
-<script src="../js/nav.js"></script>
 <style>
-  body{background:linear-gradient(#2b2a3f,#10243D)}
-  .stage{position:relative;border-radius:18px;border:3px solid var(--gold);overflow:hidden}
-  #pano{direction:ltr;width:100%;height:68vh;min-height:340px}
-  /* لوحة المهمة */
-  .mission{position:absolute;top:10px;right:10px;z-index:5;max-width:min(330px,62%);background:rgba(11,26,46,.88);border:2px solid var(--tech);border-radius:14px;padding:8px 10px;color:var(--pearl);font-size:.92em}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b1a2e}
+  #pano{direction:ltr;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh}
+  .top{position:fixed;top:10px;left:10px;right:10px;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+  .top > *{pointer-events:auto}
+  .icons{display:flex;gap:6px}
+  .ico{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:rgba(11,26,46,.85);color:#F7F0E3;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+  .ico.attn{animation:pulse 1.6s infinite}
+  .lanterns{display:flex;gap:4px;background:rgba(11,26,46,.75);border-radius:12px;padding:6px 8px;direction:rtl}
+  .lan{width:18px;height:26px;border-radius:6px 6px 9px 9px;border:2px solid #916344;background:#2a2a35;position:relative}
+  .lan::before{content:"";position:absolute;top:-5px;left:5px;width:4px;height:5px;background:#916344;border-radius:2px}
+  .lan.on{background:radial-gradient(circle at 50% 55%,#fff6c8,#F2C14E 45%,#b8861f);box-shadow:0 0 10px 3px rgba(242,193,78,.75)}
+  .mission{position:fixed;top:64px;right:10px;z-index:6;width:min(300px,80vw);background:rgba(11,26,46,.94);border:2px solid var(--tech);border-radius:14px;padding:10px 12px;color:var(--pearl);font-size:.95em;display:none}
   .mission b{color:var(--gold)}
-  .mission .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .mission .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
   .mission button{min-height:40px;padding:4px 10px;font-size:.9em}
-  /* الفوانيس */
-  .lanterns{position:absolute;top:10px;left:52px;z-index:5;display:flex;gap:4px;background:rgba(11,26,46,.8);border-radius:12px;padding:6px 8px;direction:rtl}
-  .lan{width:22px;height:30px;border-radius:6px 6px 10px 10px;border:2px solid #916344;background:#2a2a35;position:relative}
-  .lan::before{content:"";position:absolute;top:-6px;left:7px;width:4px;height:6px;background:#916344;border-radius:2px}
-  .lan.on{background:radial-gradient(circle at 50% 55%,#fff6c8,#F2C14E 45%,#b8861f);box-shadow:0 0 12px 3px rgba(242,193,78,.75)}
-  /* قلادة اللؤلؤ */
-  .necklace{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:6px;align-items:center;background:rgba(11,26,46,.8);border-radius:999px;padding:6px 14px;direction:rtl}
-  .necklace .cord{color:#D4B36A;font-size:.8em;margin-inline-end:4px}
-  .pearlb{width:20px;height:20px;border-radius:50%;border:2px dashed #D4B36A;opacity:.7}
-  .pearlb.on{border:none;opacity:1;background:radial-gradient(circle at 35% 30%,#fff,#efe9f5 45%,#c9bfd9);box-shadow:0 0 8px rgba(255,255,255,.8)}
-  /* شريط التعليمات */
-  .hint{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:4px 14px;font-size:.85em;transition:opacity .6s;white-space:nowrap}
-  .scale{position:absolute;bottom:52px;right:10px;z-index:5;font-size:.75em;color:#cfd8e3;background:rgba(0,0,0,.45);border-radius:8px;padding:2px 8px;display:none}
+  .mission .small{font-size:.78em;color:#cfd8e3;margin-top:6px}
+  .hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:6px 16px;font-size:.9em;transition:opacity .6s;text-align:center;max-width:90vw}
+  .finish{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:5;display:none}
+  .stlist{display:none;position:fixed;inset:64px 10px auto auto;z-index:7;width:min(300px,80vw);max-height:70vh;overflow:auto;background:rgba(11,26,46,.95);border-radius:14px;padding:8px}
   /* نقاط المشهد */
   .hs{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#F7F0E3 40%,#D4B36A);border:3px solid #916344;box-shadow:0 0 0 6px rgba(212,179,106,.45);cursor:pointer;display:flex;align-items:center;justify-content:center;font:700 18px Tajawal,sans-serif;color:#10243D;animation:pulse 1.6s infinite}
   .hs.done{background:radial-gradient(circle at 35% 30%,#fff,#9be7ea 45%,#168C93);animation:none}
@@ -54,27 +51,18 @@
 </style>
 </head>
 <body>
-<nav class="topnav" id="nav"></nav>
-<div class="wrap">
-  <span class="tag">⚓ رحلة الاستعداد</span>
-  <h1>"ميناء اللؤلؤ": من سطح الجد إلى سفينة اللؤلؤ</h1>
-  <div class="pearls" id="pearls" aria-label="صندوق كنوز المعرفة"></div>
-  <div class="stage">
-    <div id="pano" role="application" aria-label="جولة ٣٦٠ درجة: سطح بيت الجد ثم سطح سفينة اللؤلؤ الفضائية فوق المجموعة الشمسية"></div>
-    <div class="lanterns" id="lanterns" aria-label="فوانيس المحطات"></div>
-    <div class="mission" id="mission" aria-live="polite"></div>
-    <div class="necklace" id="necklace" aria-label="قلادة اللؤلؤ"></div>
-    <div class="hint" id="hint">اسحب الصورة بإصبعك لتلتفت حولك، واضغط على النقاط المضيئة</div>
-    <div class="scale" id="scale">المسافات والأحجام هنا ليست بمقياس رسم حقيقي</div>
+<div id="pano" role="application" aria-label="جولة ٣٦٠ درجة: سطح بيت الجد ثم سطح سفينة اللؤلؤ الفضائية فوق المجموعة الشمسية"></div>
+<div class="top">
+  <div class="icons">
+    <button class="ico attn" id="missionBtn" aria-label="مهمتي" title="مهمتي">🎯</button>
+    <a class="ico" href="../index.html" aria-label="خريطة الرحلة" title="خريطة الرحلة">🧭</a>
   </div>
-  <p class="note" style="text-align:center">الجولة رسم خيالي: سطح بيت تراثي في المحرّق، ثم سفينة فضائية خيالية. <button class="btn ghost" id="listMode" style="min-height:40px;padding:4px 12px">لا تظهر الجولة؟ اعرض المحطات قائمةً</button></p>
-  <div id="stlist" class="stlist choices"></div>
-  <div class="card" style="text-align:center">
-    <a class="btn gold" id="toChallenge" href="port-challenge.html" aria-disabled="true" style="pointer-events:none;opacity:.45">ابدأ التقييم: "تحدّي اللؤلؤة الأولى" ←</a>
-    <div class="note" id="lockNote">يُفتح التقييم بعد إضاءة الفوانيس السبعة.</div>
-  </div>
+  <div class="lanterns" id="lanterns" aria-label="فوانيس المحطات"></div>
 </div>
-
+<div class="mission" id="mission" aria-live="polite"></div>
+<div id="stlist" class="stlist choices"></div>
+<div class="hint" id="hint">اسحب الصورة لتلتفت حولك، واضغط على النقاط المضيئة 🎯</div>
+<a class="btn gold finish" id="toChallenge" href="port-challenge.html">ابدأ "تحدّي اللؤلؤة الأولى" ←</a>
 <div id="box" class="card" role="dialog" aria-modal="false" aria-labelledby="boxTitle">
   <h3 id="boxTitle" style="margin-top:0"></h3>
   <div id="boxBody"></div>
@@ -137,7 +125,6 @@ function nextIdx() { var d = st().done; for (var i = 0; i < STATIONS.length; i++
 function refreshUI() {
   var s = st(), n = doneCount(), ni = nextIdx();
   document.getElementById("lanterns").innerHTML = STATIONS.map(function (x, i) { return '<span class="lan' + (s.done[x.id] ? " on" : "") + '" title="' + x.t + '"></span>'; }).join("");
-  document.getElementById("necklace").innerHTML = '<span class="cord">قلادتي</span>' + STATIONS.map(function (x) { return '<span class="pearlb' + (s.done[x.id] ? " on" : "") + '"></span>'; }).join("");
   // حالة النقاط في المشهد
   document.querySelectorAll(".hs[data-st]").forEach(function (h) {
     var i = +h.dataset.idx, id = h.dataset.st;
@@ -156,18 +143,18 @@ function refreshUI() {
   } else {
     html = '<b>أضأت الفوانيس السبعة!</b> اكتملت قلادتك، وحصلت على "لؤلؤة الاستكشاف".';
   }
-  m.innerHTML = html + '<div class="row"><button class="btn" id="lookNext">👀 أرني المهمة</button>' +
-    (scene === "deck" ? '<button class="btn ghost" id="backRoof">↩ سطح الجد</button>' : (s.roofIntro ? '<button class="btn ghost" id="goDeck">🚀 السفينة</button>' : "")) + "</div>";
-  document.getElementById("lookNext").onclick = lookNext;
+  m.innerHTML = html + '<div class="row"><button class="btn" id="lookNext">👀 أرني</button>' +
+    (scene === "deck" ? '<button class="btn ghost" id="backRoof">↩ سطح الجد</button>' : (s.roofIntro ? '<button class="btn ghost" id="goDeck">🚀 السفينة</button>' : "")) +
+    '<button class="btn ghost" id="listMode">☰ قائمة</button></div>' +
+    (scene === "deck" ? '<div class="small">المسافات والأحجام في المشهد ليست بمقياس رسم حقيقي.</div>' : "");
+  document.getElementById("listMode").onclick = function () { var l = document.getElementById("stlist"); var on = l.style.display === "grid"; l.style.display = on ? "none" : "grid"; if (!on) { m.style.display = "none"; drawList(); } };
+  document.getElementById("lookNext").onclick = function () { m.style.display = "none"; lookNext(); };
   var br = document.getElementById("backRoof"); if (br) br.onclick = function () { PV.loadScene("roof", 5, -30, 100); };
   var gd = document.getElementById("goDeck"); if (gd) gd.onclick = toDeck;
-  document.getElementById("scale").style.display = scene === "deck" ? "block" : "none";
   if (n === STATIONS.length) {
     NokhathaProgress.award("exploration");
-    var a = document.getElementById("toChallenge"); a.style.pointerEvents = ""; a.style.opacity = ""; a.removeAttribute("aria-disabled");
-    document.getElementById("lockNote").textContent = 'أحسنت! حصلت على "لؤلؤة الاستكشاف". انطلق إلى التحدي.';
+    document.getElementById("toChallenge").style.display = "inline-flex"; document.getElementById("hint").style.display = "none";
   }
-  NokhathaProgress.render(document.getElementById("pearls"));
   if (document.getElementById("stlist").style.display === "grid") drawList();
 }
 function lookNext() {
@@ -187,7 +174,7 @@ function showBox(title, body, img, alt) {
   document.getElementById("boxTitle").textContent = title;
   document.getElementById("boxBody").innerHTML = "<p>" + body + "</p>" + (img ? '<img src="' + img + '" alt="' + alt + '" style="width:100%;border-radius:10px">' : "");
   document.getElementById("boxQ").innerHTML = "";
-  document.getElementById("box").style.display = "block";
+  document.getElementById("box").style.display = "block"; document.getElementById("mission").style.display = "none";
 }
 function speakCurrent() { if (!current) return; var d = document.createElement("div"); d.innerHTML = current.b; if (!speakAr(current.t + ". " + d.textContent)) alert("القراءة الصوتية غير متاحة في هذا المتصفح."); }
 function openRoof(key) {
@@ -239,7 +226,7 @@ function openStation(i) {
   }
 }
 function closeBox() { document.getElementById("box").style.display = "none"; if (window.speechSynthesis) speechSynthesis.cancel(); }
-function flash(msg) { var m = document.getElementById("mission"); m.insertAdjacentHTML("afterbegin", '<div style="color:#ffb4b4" id="fl">' + msg + "</div>"); setTimeout(function () { var f = document.getElementById("fl"); if (f) f.remove(); }, 2500); }
+function flash(msg) { var h = document.getElementById("hint"); h.textContent = msg; h.style.display = "block"; h.style.opacity = 1; clearTimeout(window._ft); window._ft = setTimeout(function () { h.style.opacity = 0; }, 2800); }
 document.getElementById("closeBox").onclick = closeBox;
 document.getElementById("speak").onclick = speakCurrent;
 
@@ -250,9 +237,12 @@ function drawList() {
     var lock = !s.done[x.id] && i !== ni;
     return '<button class="choice" data-i="' + i + '"' + (lock ? " disabled" : "") + ">" + (s.done[x.id] ? "🏮 " : lock ? "🔒 " : "✨ ") + x.t + "</button>";
   }).join("");
-  l.querySelectorAll("button").forEach(function (b) { b.onclick = function () { if (b.dataset.roof) openRoof("welcome"); else openStation(+b.dataset.i); }; });
+  l.querySelectorAll("button").forEach(function (b) { b.onclick = function () { l.style.display = "none"; if (b.dataset.roof) openRoof("welcome"); else openStation(+b.dataset.i); }; });
 }
-document.getElementById("listMode").onclick = function () { document.getElementById("stlist").style.display = "grid"; drawList(); };
+document.getElementById("missionBtn").onclick = function () {
+  var m = document.getElementById("mission"); this.classList.remove("attn");
+  m.style.display = m.style.display === "block" ? "none" : "block"; document.getElementById("stlist").style.display = "none";
+};
 
 /* ===== الجولة ===== */
 function mk(cls, label, txt, onClick, data) {
@@ -265,7 +255,7 @@ function mk(cls, label, txt, onClick, data) {
 }
 var PV = null;
 PV = pannellum.viewer("pano", {
-  default: { firstScene: "roof", sceneFadeDuration: 900, autoLoad: true, showControls: true, compass: false, hfov: 100,
+  default: { firstScene: "roof", sceneFadeDuration: 900, autoLoad: true, showControls: false, compass: false, hfov: 100,
              strings: { loadingLabel: "جارٍ التحميل..." } },
   scenes: {
     roof: { type: "equirectangular", panorama: "../assets/pano_roof.jpg", pitch: 3, yaw: -35,
@@ -291,7 +281,7 @@ var hidden = false;
 function hideHint() { if (hidden) return; hidden = true; setTimeout(function () { document.getElementById("hint").style.opacity = 0; }, 1500); }
 document.getElementById("pano").addEventListener("mousedown", hideHint);
 document.getElementById("pano").addEventListener("touchstart", hideHint, { passive: true });
-buildNav("port"); refreshUI();
+refreshUI();
 </script>
 </body>
 </html>
