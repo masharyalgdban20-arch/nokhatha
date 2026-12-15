@@ -146,6 +146,22 @@
   #endcard{background:rgba(5,8,15,.85);align-items:center;justify-content:center;padding:16px}
   #endcard .card{max-width:520px;text-align:center}
   .stamp{display:inline-block;border:4px double #CE1126;color:#CE1126;border-radius:12px;padding:4px 14px;font-weight:800;transform:rotate(-6deg);margin:6px 0}
+  /* سهم الإرشاد وتمييز النجم */
+  #arrow{position:fixed;z-index:21;display:none;align-items:center;gap:8px;pointer-events:none;color:#F7F0E3;font-weight:800;font-size:.95em;white-space:nowrap;background:rgba(11,26,46,.9);border:2px solid #F2C14E;border-radius:999px;padding:4px 14px;box-shadow:0 0 18px rgba(242,193,78,.55)}
+  #arrow .ar{display:inline-block;font-size:26px;color:#F2C14E;line-height:1;filter:drop-shadow(0 0 8px rgba(242,193,78,.9));animation:nudge 1s ease-in-out infinite alternate}
+  @keyframes nudge{to{transform:translateX(6px)}}
+  .tg.steady{box-shadow:0 0 0 2px rgba(255,240,200,.55),0 0 26px 10px rgba(255,236,170,.35)}
+  .twk{width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.8);pointer-events:none;animation:twk 1.1s ease-in-out infinite alternate}
+  @keyframes twk{0%{opacity:.15;transform:scale(.6)}40%{opacity:1;transform:scale(1.3)}60%{opacity:.4}100%{opacity:.9;transform:scale(.8)}}
+  #kring{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:3px solid #F2C14E;box-shadow:0 0 24px 6px rgba(242,193,78,.6);animation:pulse 1.4s infinite;opacity:0;transition:opacity .8s}
+  #kline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .8s}
+  #kamal.show #kring,#kamal.show #kline{opacity:1}
+  .spark{position:fixed;top:-10px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff,#F2C14E 60%,transparent 70%);box-shadow:0 0 8px 2px rgba(242,193,78,.8);pointer-events:none;z-index:16;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+  .reflect{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .reflect button{width:150px;min-height:140px;border-radius:16px;border:2px solid #916344;background:#fff;color:#10243D;font:700 .95em Tajawal,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px}
+  .reflect button img{width:70px;height:70px}
+  .reflect button.yes{border-color:#168C93;background:#dff6f4}
   @media (prefers-reduced-motion:reduce){.tg.glow,.chesths img,.orbitmoon,#pano.shake{animation:none}}
 </style>
 </head>
@@ -158,6 +174,7 @@
   <div class="icons">
     <button class="ico" id="menuBtn" aria-label="قائمة المهمة" title="المهمة">🎯</button>
     <button class="ico" id="muteBtn" aria-label="كتم الصوت" title="الصوت">🔊</button>
+    <button class="ico" id="gyroBtn" aria-label="حرّك جوالك لتنظر حولك" title="حرّك جوالك لتنظر حولك" style="display:none">📱</button>
     <a class="ico" href="../index.html" aria-label="خريطة الرحلة" title="خريطة الرحلة">🧭</a>
   </div>
   <div class="lanterns" id="lanterns" aria-label="فوانيس الملاحة"></div>
@@ -165,6 +182,7 @@
 <div class="task" id="task" aria-live="polite"></div>
 <div class="menu" id="menu"></div>
 <div class="namechip" id="namechip"></div>
+<div id="arrow" aria-hidden="true"><span class="ar">➤</span><span id="arrowTxt">التفت من هنا</span></div>
 
 <div class="talk" id="talk" role="status" aria-live="polite">
   <div class="av" id="talkAv"></div>
@@ -190,7 +208,7 @@
     <button class="btn ghost go" id="resumeBtn" style="display:none">⏩ أكمل من حيث توقفت</button>
   </div>
 </div>
-<div id="kamal" class="layer" style="background-image:url(../assets/n7/kamal.jpg)"></div>
+<div id="kamal" class="layer" style="background-image:url(../assets/n7/kamal.jpg)"><svg id="kline"><line id="kl" stroke="#F2C14E" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/></svg><div id="kring"></div></div>
 <div id="lens" class="layer"><img src="../assets/n7/lens.jpg" alt="منظر من داخل عدسة منظار الجد النحاسي: ضوء لامع ثابت في السماء"></div>
 <div id="flash" class="layer"></div>
 <div id="endcard" class="layer"></div>
@@ -210,6 +228,13 @@ var AV = {
 var VO = {
   v00_hello: ["mishari", "أهلًا يا صديقي! أنا مشاري. جدّي كان نوخذة يهتدي بالنجوم… والليلة سنبحر معًا إلى بحر النجوم!"],
   v00_name: ["mishari", "ما اسمك يا نوخذة؟ اكتبه هنا، لنبدأ رحلتنا!"],
+  m_deck: ["mishari", "واااو! جدّي… نحن فوق الكواكب!"],
+  m_venus: ["mishari", "أظلمت! إذن الضوء الذي رأيته فوق السطح ليس نجمًا… إنه كوكب!"],
+  m_moon: ["mishari", "القمر صاحب الأرض… يرافقها دائمًا!"],
+  m_year: ["mishari", "أنا عمري ثماني سنوات… يعني دُرت مع الأرض حول الشمس ثماني مرات!"],
+  m_chest: ["mishari", "سرّ؟! لا أستطيع الانتظار حتى الملتقى!"],
+  m_reflect: ["mishari", "ما أكثر شيء أدهشك الليلة يا نوخذة؟"],
+  m_reflect_ok: ["mishari", "وأنا أيضًا! كانت ليلة رائعة!"],
   v01_open: ["mishari", "جدّي كان يعرف طريقه في البحر من النجوم… والليلة دوري!"],
   v02_grand1: ["grand", "يا ولدي، البحّار الشاطر يقرأ السماء قبل البحر. ابحث عن ذاك الضوء اللامع، وقِسه بالكمال."],
   g_decoy: ["grand", "هذا هلال القمر يا ولدي. ابحث عن الضوء اللامع الآخر."],
@@ -355,9 +380,26 @@ function setTarget(id, taskText, cb) {
   target = id; onTarget = cb;
   var tk = document.getElementById("task"); tk.textContent = "🎯 " + taskText; tk.classList.add("show");
   clearTimeout(hintTimer);
-  hintTimer = setTimeout(function () { glow(id, true); }, FAST ? 50 : 15000);
+  hintTimer = setTimeout(function () { glow(id, true); }, FAST ? 50 : 8000);
+  clearTimeout(setTarget._t2); setTarget._t2 = setTimeout(function () { if (target === id) showMe(); }, FAST ? 6000 : 15000);
 }
-function clearTarget() { if (target) glow(target, false); target = null; onTarget = null; clearTimeout(hintTimer); document.getElementById("task").classList.remove("show"); }
+function clearTarget() { if (target) glow(target, false); clearTimeout(setTarget._t2); document.getElementById("arrow").style.display = "none"; target = null; onTarget = null; clearTimeout(hintTimer); document.getElementById("task").classList.remove("show"); }
+/* سهم على طرف الشاشة يشير إلى جهة الهدف إن لم يكن ظاهرًا */
+function targetPos() { return DECK_BODIES[target] || ROOF_SPOTS[target] || (target === "chest" ? CHEST_SPOT : null); }
+setInterval(function () {
+  var A = document.getElementById("arrow"), b = target && targetPos();
+  if (!b || !PV || !PV.getYaw || panel.classList.contains("show") || document.getElementById("kamal").style.display === "block") { A.style.display = "none"; return; }
+  var W = innerWidth, H = innerHeight, hf = PV.getHfov(), vf = hf * H / W;
+  var dy = ((b.yaw - PV.getYaw()) % 360 + 540) % 360 - 180, dp = b.pitch - PV.getPitch();
+  if (Math.abs(dy) < hf * 0.42 && Math.abs(dp) < vf * 0.42) { A.style.display = "none"; return; }
+  var ang = Math.atan2(-dp, dy), cx = W / 2, cy = H / 2, m = 70;
+  var k = Math.min((W / 2 - m) / Math.max(1e-3, Math.abs(Math.cos(ang))), (H / 2 - m) / Math.max(1e-3, Math.abs(Math.sin(ang))));
+  var c = Math.cos(ang), sn = Math.sin(ang);
+  A.style.display = "flex"; A.style.left = (cx + c * k) + "px"; A.style.top = (cy + sn * k) + "px";
+  A.style.transform = "translate(" + (c > 0.3 ? "-100%" : c < -0.3 ? "0" : "-50%") + "," + (sn > 0.3 ? "-100%" : sn < -0.3 ? "0" : "-50%") + ")";
+  A.querySelector(".ar").style.transform = "rotate(" + (ang * 180 / Math.PI) + "deg)";
+  A.style.flexDirection = c < 0 ? "row-reverse" : "row";
+}, 250);
 function glow(id, on) { document.querySelectorAll('.tg[data-id="' + id + '"]').forEach(function (d) { d.classList.toggle("glow", on); }); }
 function showMe() {
   if (!target) return;
@@ -382,7 +424,10 @@ deckSpots.push({ pitch: CHEST_SPOT.pitch, yaw: CHEST_SPOT.yaw, cssClass: "x", cr
   div.innerHTML = '<img src="../assets/n7/chest.png" alt="">'; div.onclick = function (e) { e.stopPropagation(); tapBody("chest"); };
 } });
 SCENE_LANS.forEach(function (l) { deckSpots.push({ pitch: l.pitch, yaw: l.yaw, cssClass: "x", createTooltipFunc: function (d) { d.classList.add("scenelan"); } }); });
-var roofSpots = Object.keys(ROOF_SPOTS).map(function (id) { var b = ROOF_SPOTS[id]; return { pitch: b.pitch, yaw: b.yaw, cssClass: "x", createTooltipFunc: spot("tg", id, tapBody) }; });
+var roofSpots = Object.keys(ROOF_SPOTS).map(function (id) { var b = ROOF_SPOTS[id]; return { pitch: b.pitch, yaw: b.yaw, cssClass: "x", createTooltipFunc: spot(id === "star" ? "tg steady" : "tg", id, tapBody) }; });
+[[66, 39], [86, 50], [71, 53], [91, 38], [81, 31], [62, 47], [96, 46], [75, 35]].forEach(function (t, i) {
+  roofSpots.push({ yaw: t[0], pitch: t[1], cssClass: "x", createTooltipFunc: function (d) { d.classList.add("twk"); d.style.animationDelay = (i * 0.37 % 1.1) + "s"; d.style.animationDuration = (0.8 + (i % 3) * 0.25) + "s"; } });
+});
 
 var PV = pannellum.viewer("pano", {
   default: { firstScene: "roof", sceneFadeDuration: 900, autoLoad: true, showControls: false, compass: false, hfov: 100, minHfov: 40, maxHfov: 115, keyboardZoom: true },
@@ -472,7 +517,7 @@ var STATIONS = [
       document.getElementById("tgl").onclick = function () {
         this.disabled = true; document.getElementById("shield").style.opacity = 1; document.getElementById("beam").style.opacity = 0;
         document.getElementById("vn").style.filter = "brightness(.18) grayscale(.6)";
-        say("i2b").then(function () {
+        say("i2b").then(function () { return say("m_venus"); }).then(function () {
           document.getElementById("step2").innerHTML = '<p style="text-align:center;margin:6px 0 2px;font-weight:700">صنِّف: اسحب كل جسم إلى صندوقه</p><div class="bins"><div class="bin" id="b1"><span class="lbl">💡 يضيء بنفسه (نجم)</span><div class="in"></div></div><div class="bin" id="b2"><span class="lbl">🪞 يعكس الضوء (كوكب)</span><div class="in"></div></div></div><div class="tray" id="tr2"></div>';
           var a = sticker("sun", 52), b = sticker("venus", 52), tr = document.getElementById("tr2"); tr.appendChild(a.el); tr.appendChild(b.el);
           var b1 = { el: document.getElementById("b1"), accept: "sun" }, b2 = { el: document.getElementById("b2"), accept: "venus" };
@@ -490,7 +535,7 @@ var STATIONS = [
         '<div class="choices3" id="c1"></div><div id="q2"></div>');
       say("i3");
       choices(document.getElementById("c1"), [{ t: "الشمس", img: "sun" }, { t: "الأرض", img: "earth" }, { t: "المريخ", img: "mars" }], 1, function () {
-        say("i3b").then(function () {
+        say("i3b").then(function () { return say("m_moon"); }).then(function () {
           document.getElementById("q2").innerHTML = '<p style="text-align:center;font-weight:700;margin:8px 0 0">إذن، القمر…</p><div class="choices3" id="c2"></div>';
           choices(document.getElementById("c2"), [{ t: "كوكب" }, { t: "ليس كوكبًا" }], 1, function () { hint("✔ القمر يدور حول الأرض، فهو ليس كوكبًا"); done(); }, "الكوكب يدور حول الشمس، أما القمر فيدور حول الأرض.");
         });
@@ -547,7 +592,7 @@ var STATIONS = [
       function upd(da) { if (fin) return; ang += da; acc += da; var p = Math.min(1, Math.abs(acc) / 360); document.getElementById("dc").textContent = AR(Math.round(p * 365)); document.getElementById("mt").style.width = p * 100 + "%"; place(); if (p >= 1) finish(); }
       function finish() {
         fin = true;
-        say("i6b").then(function () {
+        say("i6b").then(function () { return say("m_year"); }).then(function () {
           document.getElementById("q").innerHTML = '<p style="text-align:center;font-weight:700;margin:6px 0 0">كم يومًا تحتاج الأرض لتدور حول الشمس دورة كاملة؟</p><div class="choices3" id="c1"></div>';
           choices(document.getElementById("c1"), [{ t: "٣٦٥ يومًا" }, { t: "يومًا واحدًا" }, { t: "٣٠ يومًا" }], 0, function () { hint("✔ دورة الأرض حول الشمس = سنة: نحو ٣٦٥ يومًا"); done(); }, "انظر إلى العدّاد عندما أكملت الأرض دورتها.");
         });
@@ -569,7 +614,7 @@ var STATIONS = [
           document.getElementById("nt").innerHTML = '<div class="note">📜 ورقة تخرج من شقّ الصندوق:<br>"كل الكواكب تدور حول الشمس… لكن لكل كوكب زمن مختلف ليكمل دورته!"</div>';
           say("i7b").then(function () {
             document.getElementById("q").innerHTML = '<p style="text-align:center;font-weight:700;margin:6px 0 0">هل تحتاج كل الكواكب الزمن نفسه لتدور حول الشمس؟</p><div class="choices3" id="c1"></div>';
-            choices(document.getElementById("c1"), [{ t: "نعم، كلها سنة" }, { t: "لا، يختلف الزمن" }, { t: "نعم، كلها يوم" }], 1, function () { hint("🔒 ولماذا يختلف؟ هذا ما ستكتشفه في الملتقى!"); done(); }, "اقرأ الورقة التي خرجت من الصندوق مرة أخرى.");
+            choices(document.getElementById("c1"), [{ t: "نعم، كلها سنة" }, { t: "لا، يختلف الزمن" }, { t: "نعم، كلها يوم" }], 1, function () { hint("🔒 ولماذا يختلف؟ هذا ما ستكتشفه في الملتقى!"); say("m_chest").then(done); }, "اقرأ الورقة التي خرجت من الصندوق مرة أخرى.");
           });
         } else hint("الصندوق مقفل… حاول مرة أخرى!");
       };
@@ -595,7 +640,7 @@ function celebrate(i) {
   var s = st(); s.done[STATIONS[i].id] = true; save(s);
   var n = doneCount();
   say(["f_ok1", "f_ok2"][i % 2]);
-  sfx("fx_lantern", .6);
+  if (!muted && !FAST) { try { var la = new Audio("../audio/fx_lantern.mp3"); la.preservesPitch = false; la.mozPreservesPitch = false; la.playbackRate = [0.8, 0.9, 1, 1.12, 1.26, 1.34, 1.5][Math.min(6, n - 1)]; la.volume = .6; la.play().catch(function () {}); } catch (e) {} }
   var from = panel.getBoundingClientRect(), lan = document.querySelectorAll("#lanterns img")[n - 1];
   var f = document.createElement("div"); f.className = "flyer"; f.style.left = (from.left + from.width / 2) + "px"; f.style.top = (from.top + from.height / 2) + "px"; document.body.appendChild(f);
   setTimeout(function () { closePanel(); if (lan) { var r = lan.getBoundingClientRect(); f.style.left = (r.left + 4) + "px"; f.style.top = (r.top + 8) + "px"; } }, FAST ? 10 : 900);
@@ -644,14 +689,25 @@ function begin(resume) {
   wait(1300).then(function () { I.style.display = "none"; roof(); });
 }
 
+/* يضع حلقة حول الضوء اللامع وخطًّا من الكمال إليه فوق صورة الجد (الصورة بوضع cover) */
+function placeKamalMarks() {
+  var W = innerWidth, H = innerHeight, iw = 1280, ih = 720, sc = Math.max(W / iw, H / ih), ox = (W - iw * sc) / 2, oy = (H - ih * sc) / 2;
+  function pt(u, v) { return [ox + u * iw * sc, oy + v * ih * sc]; }
+  var s = pt(0.357, 0.168), k = pt(0.456, 0.19), R = document.getElementById("kring"), L = document.getElementById("kl");
+  R.style.left = s[0] + "px"; R.style.top = s[1] + "px";
+  var dx = k[0] - s[0], dy = k[1] - s[1], d = Math.max(1, Math.hypot(dx, dy));
+  L.setAttribute("x1", k[0] - dx / d * 6); L.setAttribute("y1", k[1] - dy / d * 6); L.setAttribute("x2", s[0] + dx / d * 50); L.setAttribute("y2", s[1] + dy / d * 50);
+}
+addEventListener("resize", placeKamalMarks);
 /* المشهد ١: سطح الجد */
 function roof() {
   PV.lookAt(2, -59, 100, 0);
-  var K = document.getElementById("kamal"); K.style.display = "block"; setTimeout(function () { K.classList.add("show"); }, 30);
+  var K = document.getElementById("kamal"); K.style.display = "block"; placeKamalMarks(); setTimeout(function () { K.classList.add("show"); }, 30);
   say("v02_grand1").then(function () {
     K.classList.remove("show"); return wait(1000);
   }).then(function () {
     K.style.display = "none";
+    PV.lookAt(28, 52, 95, FAST ? 0 : 3200);
     setTarget("star", "ابحث في السماء عن الضوء اللامع واضغط عليه", function () {
       PV.lookAt(ROOF_SPOTS.star.pitch, ROOF_SPOTS.star.yaw, 45, 1500);
       wait(1600).then(function () { return say("v03_mishari"); }).then(function () { PV.lookAt(8, -20, 95, 1400); return say("v04_grand2"); }).then(function () {
@@ -676,7 +732,7 @@ function lensTransition() {
 /* المشهد ٢: العاصفة */
 function storm() {
   drawLanterns(7, true); setLight(7);
-  wait(1500).then(function () {
+  wait(600).then(function () { return say("m_deck"); }).then(function () { return wait(500); }).then(function () {
     var S = document.getElementById("storm"), P = document.getElementById("pano");
     sfx("fx_storm", .9); S.style.opacity = 1; S.classList.add("flick"); P.classList.add("shake");
     var k = 7, t = setInterval(function () { k--; drawLanterns(k, true); setLight(k); if (k <= 0) clearInterval(t); }, FAST ? 5 : 230);
@@ -703,12 +759,21 @@ var QUIZ = [
   { t: "أيّ الكواكب الآتية هو الكوكب الثالث بعد الشمس؟", c: ["المريخ", "الأرض", "الزُّهَرة"], k: 1, skill: "خريطة المدارات" },
   { t: "كم تحتاج الأرض لتكمل دورة واحدة حول الشمس؟", c: ["يومًا واحدًا", "سنة واحدة (نحو ٣٦٥ يومًا)", "شهرًا واحدًا"], k: 1, skill: "رحلة السنة" }
 ];
+function starRain() {
+  if (FAST) return;
+  for (var i = 0; i < 70; i++) (function (i) {
+    var d = document.createElement("div"); d.className = "spark"; d.style.left = (Math.random() * 100) + "vw";
+    var sz = 4 + Math.random() * 6; d.style.width = d.style.height = sz + "px";
+    d.style.animationDuration = (2.5 + Math.random() * 2.5) + "s"; d.style.animationDelay = (Math.random() * 2.2) + "s";
+    document.body.appendChild(d); setTimeout(function () { d.remove(); }, 7500);
+  })(i);
+}
 function finale() {
   clearTarget(); setStage("finale");
   drawLanterns(7, true); setLight(7);
   var G = document.getElementById("glow");
   PV.lookAt(30, 154, 90, 2500);
-  wait(800).then(function () { G.style.opacity = 1; return say("v07_lit"); }).then(function () { return wait(800); }).then(function () {
+  wait(800).then(function () { G.style.opacity = 1; starRain(); return say("v07_lit"); }).then(function () { return wait(800); }).then(function () {
     G.style.opacity = 0; PV.lookAt(12, 0, 105, 1500);
     NokhathaProgress.award("exploration");
     return say("v08_grand3");
@@ -734,7 +799,7 @@ function quiz() {
   function finish() {
     var pass = score >= 4;
     NokhathaProgress.set("portChallenge", { score: score, of: QUIZ.length, pass: pass, at: new Date().toISOString(), inScene: true });
-    if (pass) { NokhathaProgress.award("knowledge"); closePanel(); setStage("done"); sailAway(score); }
+    if (pass) { NokhathaProgress.award("knowledge"); setStage("done"); reflect(function () { closePanel(); sailAway(score); }); }
     else {
       document.getElementById("qq").innerHTML = '<div class="big">' + AR(score) + " من " + AR(QUIZ.length) + '</div><p style="text-align:center">تحتاج إلى ٤ لآلئ على الأقل. راجع: <b>' + missed.join("، ") + '</b></p><div style="text-align:center"><button class="btn gold" id="again">أعد التحدي</button> <button class="btn" id="review">راجع الفوانيس</button></div>';
       say("q_fail");
@@ -744,6 +809,18 @@ function quiz() {
   }
   show();
   current = { autoSolve: function () { var t = setInterval(function () { var b = document.querySelector('#qc button:not([disabled])'); if (!b) { if (!document.getElementById("qc")) clearInterval(t); return; } document.querySelector('#qc [data-i="' + QUIZ[i].k + '"]').click(); }, 40); } };
+}
+/* سؤال تأمل: ما أكثر شيء أدهشك؟ */
+function reflect(next) {
+  var O = [{ id: "sun", t: "الشمس نجم في المركز", img: "st_sun", f: "" }, { id: "venus", t: "الزهرة أظلمت!", img: "st_venus", f: "filter:brightness(.3)" }, { id: "earth", t: "الأرض تدور: يوم وسنة", img: "st_earth", f: "" }];
+  openPanel("ما أكثر شيء أدهشك الليلة؟", "سؤال مشاري", '<div class="reflect" id="rf">' + O.map(function (o, i) { return '<button data-i="' + i + '"><img src="../assets/n7/' + o.img + '.png" alt="" style="' + o.f + '">' + o.t + "</button>"; }).join("") + "</div>");
+  say("m_reflect");
+  document.querySelectorAll("#rf button").forEach(function (b) { b.onclick = function () {
+    document.querySelectorAll("#rf button").forEach(function (x) { x.disabled = true; }); b.classList.add("yes");
+    NokhathaProgress.set("portReflection", { choice: O[+b.dataset.i].id, at: new Date().toISOString() });
+    say("m_reflect_ok").then(next);
+  }; });
+  current = { autoSolve: function () { document.querySelector("#rf button").click(); } };
 }
 function sailAway(score) {
   say("v09_sail").then(function () {
@@ -772,6 +849,16 @@ function openMenu(force) {
   document.getElementById("mAgain").onclick = function () { m.style.display = "none"; var l = document.getElementById("talkLine").textContent; var k = Object.keys(VO).filter(function (k) { return VO[k][1] === l; })[0]; if (k) say(k); };
   m.querySelectorAll("[data-i]").forEach(function (b) { b.onclick = function () { m.style.display = "none"; var i = +b.dataset.i; PV.getScene() === "deck" || loadScene("deck", 12, 0, 105); STATIONS[i].run(function () { closePanel(); hint(""); say("f_ok2"); }); }; });
 }
+(function () {
+  var g = document.getElementById("gyroBtn"), touch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+  if (!touch || !("DeviceOrientationEvent" in window)) return;
+  g.style.display = "flex";
+  g.onclick = function () {
+    function on() { try { if (PV.isOrientationActive && PV.isOrientationActive()) { PV.stopOrientation(); g.style.background = ""; chip("التحريك اليدوي"); } else { PV.startOrientation(); g.style.background = "rgba(22,140,147,.9)"; chip("حرّك جوالك لتنظر حولك 📱"); } } catch (e) {} }
+    if (typeof DeviceOrientationEvent.requestPermission === "function") DeviceOrientationEvent.requestPermission().then(function (r) { if (r === "granted") on(); }).catch(function () {});
+    else on();
+  };
+})();
 document.getElementById("menuBtn").onclick = function () { openMenu(false); };
 
 /* أدوات الاختبار الآلي (لا تظهر للتلميذ) */
