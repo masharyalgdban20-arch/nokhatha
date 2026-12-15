@@ -12,7 +12,7 @@
 <script src="../js/nav.js"></script>
 <style>
   body{background:linear-gradient(#2b2a3f,#10243D)}
-  #pano{width:100%;height:62vh;min-height:320px;border-radius:18px;border:3px solid var(--gold);overflow:hidden}
+  #pano{direction:ltr;width:100%;height:62vh;min-height:320px;border-radius:18px;border:3px solid var(--gold);overflow:hidden}
   .hs{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#F7F0E3 40%,#D4B36A);border:3px solid #916344;box-shadow:0 0 0 6px rgba(212,179,106,.45);cursor:pointer;display:flex;align-items:center;justify-content:center;font:700 18px Tajawal;color:#10243D}
   .hs.done{background:radial-gradient(circle at 35% 30%,#fff,#9be7ea 45%,#168C93)}
   #box{position:fixed;inset:auto 12px 12px 12px;z-index:50;max-width:620px;margin:0 auto;display:none}
@@ -51,20 +51,20 @@
 </div>
 <script>
 var BOXES = [
-  { id: "sun", t: "صندوق الشمس", pitch: 18, yaw: 150, skill: "١-١",
+  { id: "sun", t: "صندوق الشمس", pitch: 20, yaw: -46, skill: "١-١",
     b: "الشمس <b>نجم</b> يضيء بنفسه. وهي تقع في <b>مركز</b> نظامنا الشمسي، وتدور حولها الكواكب.", img: "" },
-  { id: "planet", t: "صندوق الكوكب", pitch: 4, yaw: -150, skill: "١-٢",
+  { id: "planet", t: "صندوق الكوكب", pitch: 50, yaw: 67, skill: "١-٢",
     b: "الكوكب جسم كبير يدور حول نجم. الكوكب <b>لا يضيء بنفسه</b>؛ نراه لامعًا لأنه <b>يعكس ضوء الشمس</b> الساقط عليه، مثل كوكب الزهرة الذي يلمع قرب القمر بعد الغروب." },
-  { id: "moon", t: "صندوق القمر", pitch: 25, yaw: -60, skill: "١-٢",
+  { id: "moon", t: "صندوق القمر", pitch: 58, yaw: 51, skill: "١-٢",
     b: "القمر <b>ليس كوكبًا</b>؛ لأنه يدور حول <b>كوكب</b> هو الأرض. ومعظم الكواكب يتبعها قمر أو أكثر." },
-  { id: "order", t: "خريطة الكواكب الثمانية", pitch: -8, yaw: 60, skill: "١-٣",
+  { id: "order", t: "خريطة الكواكب الثمانية", pitch: -44, yaw: -39, skill: "١-٣",
     b: "ترتيب الكواكب من الشمس: <b>عطارد، ثم الزهرة، ثم الأرض، ثم المريخ، ثم المشتري، ثم زحل، ثم أورانوس، ثم نبتون</b>. انظر إلى الشكل من كتابك:",
     img: "../ar/fig_order.jpg", alt: "شكل نظامنا الشمسي من كتاب العلوم: الشمس والكواكب الثمانية بالترتيب" },
-  { id: "day", t: "صندوق البوصلة: اليوم", pitch: -12, yaw: -100, skill: "٢-١",
+  { id: "day", t: "صندوق البوصلة: اليوم", pitch: -32, yaw: 21, skill: "٢-١",
     b: "تدور الأرض <b>حول نفسها</b> (حول محورها) دورة كاملة في <b>يوم واحد</b>، فيحدث الليل والنهار." },
-  { id: "year", t: "صندوق السفينة: السنة", pitch: -14, yaw: 0, skill: "٢-١ و٢-٢",
+  { id: "year", t: "صندوق السفينة: السنة", pitch: -12, yaw: 106, skill: "٢-١ و٢-٢",
     b: "وتدور الأرض أيضًا <b>حول الشمس</b> في مسار يسمّى <b>المدار</b>، وتكمل دورة كاملة في <b>سنة</b>، أي نحو <b>٣٦٥ يومًا</b>." },
-  { id: "times", t: "صندوق الأزمنة", pitch: 2, yaw: 110, skill: "٢-٢",
+  { id: "times", t: "صندوق الأزمنة", pitch: -15, yaw: -99, skill: "٢-٢",
     b: "كل كوكب يدور حول الشمس، لكن <b>لكل كوكب زمن مختلف</b> ليكمل دورة واحدة حولها؛ فليست كل الكواكب تحتاج سنة واحدة مثل الأرض. وفي محطة قادمة ستكتشف بنفسك سرّ هذا الاختلاف!" }
 ];
 var KEY = "portBoxes";
@@ -95,11 +95,11 @@ document.getElementById("listMode").onclick = function () {
   l.innerHTML = BOXES.map(function (b) { return '<button class="choice" data-id="' + b.id + '">📦 ' + b.t + "</button>"; }).join("");
   l.querySelectorAll("button").forEach(function (x) { x.onclick = function () { openBox(x.dataset.id); }; });
 };
-pannellum.viewer("pano", {
+window.PV = pannellum.viewer("pano", {
   type: "equirectangular", panorama: "../assets/pano_port.jpg", autoLoad: true, showControls: true,
   hfov: 100, compass: false, strings: { loadingLabel: "جارٍ تحميل الميناء..." },
   hotSpots: BOXES.map(function (b, i) {
-    return { pitch: b.pitch, yaw: b.yaw, cssClass: "", createTooltipFunc: function (div) {
+    return { pitch: b.pitch, yaw: b.yaw, type: "info", cssClass: "hs", createTooltipFunc: function (div) {
       div.classList.add("hs"); div.dataset.id = b.id; div.textContent = arDigits(i + 1);
       div.setAttribute("role", "button"); div.setAttribute("aria-label", b.t); div.tabIndex = 0;
       div.onclick = function () { openBox(b.id); };
