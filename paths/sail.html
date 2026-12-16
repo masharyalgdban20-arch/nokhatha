@@ -95,6 +95,7 @@ function img(k, src){ var i = new Image(); i.src = src; IMG[k] = i; return i; }
 ["bg_ship","bg_pearl","bg_shell","bg_star","bg_table"].forEach(function(k){ img(k, A + k + ".jpg"); });
 ["det_blue","det_red","det_yellow","det_purple","spr_mishari","spr_suhail","spr_tawash","spr_diver","spr_saib","spr_nahham","spr_guard",
  "ship_boom","ship_sambuk","ship_jalibut","it_note","it_dana","it_cloth","it_feather","it_shell","badge_1","badge_2","badge_3","badge_4","badge_5"].forEach(function(k){ img(k, A + k + ".webp"); });
+["st_venus","st_earth","st_mars","st_mercury"].forEach(function(k){ img(k, "../assets/n7/" + k + ".png"); });
 
 /* ---------- الشخصيات والأصوات ---------- */
 var WHO = {
@@ -109,7 +110,7 @@ var L = {
   s_mi1:["mishari","سهيل! أصغر بحّار عندنا، ويموت في الألغاز. يا {N}، اسأل البحّارة في السفينة، وبنلحقه!"],
   s_mo1:["munther","امشِ بعصا التحكم أو بالأسهم، واقترب من البحّار واضغط «تحدّث». أدلتك تنحفظ في الدفتر."],
   s_dv1:["diver","رأيت سهيل يركب المركب اللي رحلته أقصر من رحلة البوم."],
-  s_sb1:["saib","سمعته يقول: رايح محطة أبعد عن الشمس من محطة المحارة."],
+  s_sb1:["saib","سمعته يقول: رايح المحطة اللي تدور مع كوكب أبعد عن الشمس من الزهرة."],
   s_nh1:["nahham","لوح المراكب في سطح المراكب فوق، وحبل الغوّاص في المخزن. الدليل يبي له عين!"],
   s_rp:["munther","أخذت حبل الغوّاص! بتمدّه من الشمس لكل محطة على طاولة الخرائط وتعدّ العُقد."],
   s_mo2:["munther","جمعت الأدلة! روح لطاولة الخرائط واختر المركب والمحطة."],
@@ -119,9 +120,9 @@ var L = {
   s_gd0:["guard","سهيل؟ ما شفناه هني! راجع أدلتك يا نوخذة."],
   s_mo4:["munther","انتبه: المركب اللي اخترته مو اللي في الدليل. قارن الأيام بالأيام مرة ثانية."],
   s_mo5:["munther","البُعد نقيسه من الشمس، مو من مكانك. عدّ العُقد."],
-  s_gd1:["guard","مرّ ولد مستعجل… قال إنه يبي المحطة الأقرب إلى الشمس من محطتنا."],
+  s_gd1:["guard","مرّ ولد مستعجل… قال إنه يبي محطة كوكبها أقرب إلى الشمس من كوكبنا، الأرض."],
   s_mi2:["mishari","منديل سهيل! وفيه ورقة… «ركبتُ أطول رحلة!»"],
-  s_gd2:["guard","قال لي: مداري أوسع من مدار اللؤلؤة، بس مو أبعد المحطات."],
+  s_gd2:["guard","قال لي: كوكب محطتي الجاية أبعد عن الشمس من الأرض."],
   s_wd1:["munther","ريح الشمال! طارت ورقة الأثر، الحقها!"],
   s_mi3:["mishari","ريشة نورس… والورقة تقول: «رحلتي أطول من رحلة الجالبوت وأقصر من رحلة السنبوك.»"],
   s_brd:["munther","هذا لوح المراكب: كل الأيام هنا لنفس المشوار، فقارن الأيام بالأيام."],
@@ -136,6 +137,10 @@ var L = {
   s_mo6:["munther","صرت أنت سهيل! اختر محطة ومركبًا سرًّا، واكتب دليلين، وأعطِ الجهاز لزميلك."],
   s_mo7:["munther","دليلك يحتمل أكثر من جواب، أو ما ينطبق على اختيارك. جرّب جملة ثانية."],
   s_mst:["munther","وصلت! بس خلّنا نتأكد من مهارتك بسؤال سريع."],
+  s_trap:["munther","اخترت المحطة القريبة منك على الخريطة، لكن الدليل يسأل عن البُعد من الشمس. عدّ العُقد من الشمس."],
+  s_xd:["munther","مهمة إضافية لك: درّب عينك على المسافات. قِس بالحبل وقارن."],
+  s_xt:["munther","مهمة إضافية لك: سباق المراكب! توقّع من يصل أولًا."],
+  s_xh:["munther","أنت متقن! أدلة المحطة القادمة أصعب… ركّز!"],
   s_f1:["munther","أحسنت!"], s_f2:["munther","قرار صحيح!"], s_f3:["munther","قريب… حاول مرة ثانية."]
 };
 var muted = false, curAudio = null, lastKey = null, talking = false;
@@ -181,7 +186,8 @@ function walkable(w, x, y){
 
 /* ---------- بيانات المطاردة ---------- */
 var SHIPS = {jalibut:"الجالبوت", boom:"البوم", sambuk:"السنبوك"};
-var STATIONS = { shell:{n:"المحارة",k:3,ang:160}, pearl:{n:"اللؤلؤة",k:5,ang:330}, star:{n:"النجمة",k:7,ang:348}, coral:{n:"المرجانة",k:9,ang:228} };
+var STATIONS = { shell:{n:"المحارة",pl:"الزهرة",img:"st_venus",k:4,ang:160}, pearl:{n:"اللؤلؤة",pl:"الأرض",img:"st_earth",k:5,ang:330}, star:{n:"النجمة",pl:"المريخ",img:"st_mars",k:8,ang:348}, coral:{n:"المرجانة",pl:"عطارد",img:"st_mercury",k:2,ang:228} };
+function stN(id){ return STATIONS[id].n + " (" + STATIONS[id].pl + ")"; }
 var STEPS = {
   1:{from:"ship", to:"pearl", show:["shell","pearl"], you:{ang:100,k:9.4}, ships:["boom","jalibut"],
      V:[{boom:20,jalibut:12},{boom:17,jalibut:9},{boom:24,jalibut:15}], ans:function(d){ return "jalibut"; }},
@@ -195,7 +201,8 @@ var RANKS = [["الرضيف",1],["السيب",2],["الغيص",3],["النهّا
 
 /* ---------- حالة اللعبة ---------- */
 var KEY = "sailHunt";
-var G = { step:1, color:"blue", days:0, stars:{}, clues:[], seen:{}, rope:false, v:0, wrong:0, hint:false, measured:{}, rank:0 };
+var G = { step:1, color:"blue", days:0, stars:{}, clues:[], seen:{}, rope:false, v:0, wrong:0, hint:false, measured:{}, rank:0, err:{d:0,t:0}, extra:null,
+  tot:{d:0, t:0, hints:0, trap:0, riddle:0, mastery:0, quiz:[], extra:[]} };
 function saveG(){ try { NokhathaProgress.set(KEY, {step:G.step, color:G.color, days:G.days, stars:G.stars, rank:G.rank, at:new Date().toISOString()}); } catch(e){} }
 function setRank(i){ G.rank = Math.max(G.rank, i); $("rank").textContent = RANKS[G.rank][0]; $("badge").src = A + "badge_" + RANKS[G.rank][1] + ".webp"; }
 function renderHud(){
@@ -232,6 +239,7 @@ function buildEnts(id){
     var bx = 1170, by = 1160;
     ent({id:"board", x:bx, y:by, item:true, label:"اقرأ اللوح", need:true, h:0, use:function(){ return showBoard(); }});
     ent({id:"dock", x:1300, y:1390, item:true, label:"إلى الخريطة", final:true, r:150, h:0, use:function(){ return openChart(); }});
+    if (id !== "star" && (G.extra === "dist" || G.extra === "time")) ent({id:"extra", x:1430, y:1160, item:true, label:"مهمة إضافية", need:true, h:0, use:function(){ return extraTask(G.extra); }});
     if (id === "pearl") {
       ent({id:"guard", x:1010, y:780, spr:"spr_guard", label:"تحدّث", need:true, use:function(){ return clue("s_gd1","guard"); }});
       ent({id:"trace", x:2180, y:860, spr:"it_cloth", h:70, label:"التقط", need:true, use:function(){ hideEnt("trace"); return clue("s_mi2","mishari"); }});
@@ -374,7 +382,7 @@ function showBook(){
   if (!cl.length) h += '<p>لم تجمع أدلة بعد في هذه المرحلة. امشِ وتحدّث مع من حولك.</p>';
   cl.forEach(function(k){ var w = WHO[L[k][0]]; h += '<div class="clue"><img src="' + w.av + '" alt=""><div><b>' + w.n + ':</b> ' + esc(lineText(k)) + '</div></div>'; });
   if (G.seen.board) h += '<div class="note">لوح المراكب: ' + s.ships.map(function(id){ return SHIPS[id] + ' ' + ar(d[id]) + ' يومًا'; }).join("، ") + '</div>';
-  var ms = Object.keys(G.measured); if (ms.length) h += '<div class="note">حبل الغوّاص: ' + ms.map(function(id){ return STATIONS[id].n + ' ' + ar(STATIONS[id].k) + ' عُقد'; }).join("، ") + '</div>';
+  var ms = Object.keys(G.measured); if (ms.length) h += '<div class="note">حبل الغوّاص: ' + ms.map(function(id){ return stN(id) + ' ' + ar(STATIONS[id].k) + ' عُقد'; }).join("، ") + '</div>';
   h += '<div class="row"><button class="btn gold" id="ok">رجوع</button></div>';
   openOv(h); $("ok").onclick = function(){ closeOv(); inputLock = false; };
 }
@@ -383,7 +391,7 @@ $("muteBtn").onclick = function(){ muted = !muted; this.textContent = muted ? "�
 $("hintBtn").onclick = function(){
   if ($("ov").classList.contains("show") || talking) return;
   openOv('<h2>🎯 مساعدة</h2><div class="row"><button class="btn" id="h1">أرني الهدف</button><button class="btn" id="h2">أعد الجملة</button><button class="btn ghost" id="h3">رجوع</button></div><p style="font-size:15px">«أرني الهدف» يُنقص نجمة من هذه المرحلة.</p>');
-  $("h1").onclick = function(){ closeOv(); inputLock = false; G.hint = true; var n = needsLeft()[0] || ents.filter(function(e){ return e.final; })[0];
+  $("h1").onclick = function(){ closeOv(); inputLock = false; G.hint = true; G.tot.hints++; var n = needsLeft()[0] || ents.filter(function(e){ return e.final; })[0];
     if (n) { hintPing = {x:n.x, y:n.y}; setTimeout(function(){ hintPing = null; }, 5000); toast("اتبع الدائرة البيضاء"); } };
   $("h2").onclick = function(){ closeOv(); if (lastKey) { inputLock = true; say(lastKey).then(function(){ inputLock = false; }); } else inputLock = false; };
   $("h3").onclick = function(){ closeOv(); inputLock = false; };
@@ -410,14 +418,14 @@ function openChart(){
     $("sail").onclick = function(){ sailGo(); };
     var c = $("chart");
     c.onpointerdown = function(e){ var r = c.getBoundingClientRect(), x = (e.clientX - r.left), y = (e.clientY - r.top), best = null;
-      s.show.forEach(function(id){ var p = stPos(id, r.width, r.height); if (Math.hypot(x - p.x, y - p.y) < 34) best = id; });
+      s.show.forEach(function(id){ var p = stPos(id, r.width, r.height); if (Math.hypot(x - p.x, y - p.y) < Math.max(34, r.height*.06)) best = id; });
       if (!best) return;
       if (CH.rope) { CH.anim = {id:best, t:0, n:0}; G.measured[best] = 1; }
       else CH.st = best;
       upd(); };
     function upd(){
       $("sail").disabled = !(CH.ship && CH.st);
-      $("chs").textContent = CH.rope ? "اضغط على محطة لتقيس بُعدها عن الشمس" : ((CH.st ? "الوجهة: " + STATIONS[CH.st].n : "اضغط على المحطة التي ستبحر إليها") + (CH.ship ? " · المركب: " + SHIPS[CH.ship] : ""));
+      $("chs").textContent = CH.rope ? "اضغط على محطة لتقيس بُعد كوكبها عن الشمس" : ((CH.st ? "الوجهة: " + stN(CH.st) : "اضغط على المحطة التي ستبحر إليها") + (CH.ship ? " · المركب: " + SHIPS[CH.ship] : ""));
     }
     upd(); if (!G.toldChart) { G.toldChart = 1; inputLock = true; say("s_mo3"); }
     requestAnimationFrame(drawChart);
@@ -444,10 +452,11 @@ function drawChart(now){
     if (shown > a.n) { a.n = shown; sfx("fx_lantern.mp3"); }
     if (a.t >= 1) { g.fillStyle = "#ffd76a"; g.font = "700 " + Math.round(h*.045) + "px Tajawal"; g.fillText(ar(k) + " عُقد", (ox+p.x)/2, (oy+p.y)/2 - 12); }
   }
-  s.show.forEach(function(id){ var p = stPos(id, w, h), sel = CH.st === id;
-    g.fillStyle = sel ? "#4DC6EB" : "#F7F0E3"; g.beginPath(); g.arc(p.x, p.y, sel ? 15 : 12, 0, 7); g.fill();
-    g.strokeStyle = "#D4B36A"; g.lineWidth = 3; g.stroke();
-    g.fillStyle = "#fff"; g.font = "700 " + Math.round(h*.04) + "px Tajawal"; g.fillText(STATIONS[id].n, p.x, p.y - 20); });
+  s.show.forEach(function(id){ var p = stPos(id, w, h), sel = CH.st === id, im = IMG[STATIONS[id].img], rr = h*.045;
+    if (sel) { g.strokeStyle = "#4DC6EB"; g.lineWidth = 4; g.beginPath(); g.arc(p.x, p.y, rr + 6, 0, 7); g.stroke(); }
+    if (im && im.complete && im.naturalWidth) g.drawImage(im, p.x - rr, p.y - rr, rr*2, rr*2); else { g.fillStyle = "#F7F0E3"; g.beginPath(); g.arc(p.x, p.y, 12, 0, 7); g.fill(); }
+    g.fillStyle = "#fff"; g.font = "700 " + Math.round(h*.036) + "px Tajawal"; g.fillText(STATIONS[id].n, p.x, p.y - rr - 18);
+    g.fillStyle = "#ffd76a"; g.font = "700 " + Math.round(h*.03) + "px Tajawal"; g.fillText(STATIONS[id].pl, p.x, p.y - rr - 4); });
   var yp = youPos(w, h); g.fillStyle = "#CE1126"; g.beginPath(); g.moveTo(yp.x, yp.y + 10); g.lineTo(yp.x - 10, yp.y - 8); g.lineTo(yp.x + 10, yp.y - 8); g.fill();
   g.fillStyle = "#ffb3b3"; g.font = "700 " + Math.round(h*.035) + "px Tajawal"; g.fillText("أنت هنا", yp.x, yp.y + h*.06);
   if (CH.voy) { var v = CH.voy, q = stPos(v.to, w, h); v.t = Math.min(1, v.t + .006); var bx = yp.x + (q.x - yp.x)*v.t, by = yp.y + (q.y - yp.y)*v.t - Math.sin(v.t*Math.PI)*h*.08;
@@ -463,7 +472,12 @@ function sailGo(){
   CH.voy = {ship:ship, to:st, t:FAST ? .99 : 0, days:d[ship], cb:function(){
     G.days += d[ship]; renderHud(); var res = CH.res;
     if (okShip && okSt) { closeOv(); CH = null; say("s_ok1").then(function(){ arrive(); res(); }); return; }
-    G.wrong++; var p = !okSt ? say("s_gd0").then(function(){ return say("s_mo5"); }) : say("s_mo4");
+    G.wrong++; var trap = false;
+    if (!okSt) { G.err.d++; G.tot.d++; var c = $("chart").getBoundingClientRect(), yp = youPos(c.width, c.height), near = null, nd = 1e9;
+      s.show.forEach(function(id){ var q = stPos(id, c.width, c.height), dd = Math.hypot(q.x - yp.x, q.y - yp.y); if (dd < nd) { nd = dd; near = id; } });
+      if (near === st && st !== s.to && G.step > 1) { trap = true; G.tot.trap++; } }
+    if (!okShip) { G.err.t++; G.tot.t++; }
+    var p = !okSt ? say("s_gd0").then(function(){ return say(trap ? "s_trap" : "s_mo5"); }) : say("s_mo4");
     p.then(function(){ var r2 = CH.res; closeOv(); CH = null; inputLock = false; openChart().then(r2); });
   }};
 }
@@ -474,7 +488,11 @@ function arrive(){
   var s = STEPS[G.step], st = stepStars();
   var go = function(){
     G.stars[G.step] = Math.max(G.stars[G.step] || 0, st); renderHud(); setRank(G.step);
-    G.oldClues = G.clues.slice(); G.step++; G.v = Math.floor(Math.random()*3); G.wrong = 0; G.hint = false; G.seen = {}; G.toldDone = false; G.measured = {}; saveG();
+    G.extra = G.err.d ? "dist" : (G.err.t ? "time" : "hard");
+    G.oldClues = G.clues.slice(); G.step++; G.wrong = 0; G.hint = false; G.seen = {}; G.toldDone = false; G.measured = {}; G.err = {d:0,t:0};
+    if (STEPS[G.step]) { var V = STEPS[G.step].V; if (G.extra === "hard") { var bi = 0, bs = 1e9; V.forEach(function(v, i){ var vals = Object.keys(v).map(function(k){ return v[k]; }).sort(function(a,b){ return a-b; }), sp = 1e9;
+        for (var j = 1; j < vals.length; j++) sp = Math.min(sp, vals[j] - vals[j-1]); if (sp < bs) { bs = sp; bi = i; } }); G.v = bi; } else G.v = Math.floor(Math.random()*V.length); }
+    saveG();
     fadeTo(s.to);
   };
   if (st < 2) { mastery().then(function(){ st = 2; go(); }); } else go();
@@ -487,13 +505,15 @@ function mastery(){
       opts.map(function(o,i){ return '<button class="choice opt" data-i="' + i + '">' + o + '</button>'; }).join("") + '<div class="fb" id="fb"></div>');
     [].forEach.call(document.querySelectorAll(".opt"), function(b){ b.onclick = function(){
       if (+b.dataset.i === right) { $("fb").className = "fb ok"; $("fb").textContent = "أحسنت! نقارن الأيام بالأيام."; setTimeout(function(){ closeOv(); res(); }, FAST ? 10 : 1100); }
-      else { $("fb").className = "fb no"; $("fb").textContent = "قارن العددين: أيهما أكبر؟ الأكبر أطول رحلة."; } }; });
+      else { G.tot.mastery++; $("fb").className = "fb no"; $("fb").textContent = "قارن العددين: أيهما أكبر؟ الأكبر أطول رحلة."; } }; });
   }); });
 }
 function fadeTo(id){
   var c = $("cover"); c.style.background = "#000"; c.classList.add("show"); inputLock = true;
   setTimeout(function(){ loadWorld(id); c.classList.remove("show"); c.style.background = "";
-    var p = id === "star" ? Promise.resolve() : say("s_dock"); p.then(function(){ inputLock = false; }); }, FAST ? 20 : 700);
+    var p = id === "star" ? Promise.resolve() : say("s_dock");
+    if (id !== "star") p = p.then(function(){ return say(G.extra === "dist" ? "s_xd" : (G.extra === "time" ? "s_xt" : "s_xh")); });
+    p.then(function(){ inputLock = false; }); }, FAST ? 20 : 700);
 }
 
 /* ---------- الذروة ---------- */
@@ -508,11 +528,11 @@ function finalRiddle(){
     var order = [], ids = ["star","shell","pearl"];
     function draw(msg, cls){
       openOv('<h2>لغز سهيل الأخير</h2><p>رتّب المحطات التي زرتها من <b>الأقرب</b> إلى الشمس إلى <b>الأبعد</b>. (اضغط بالترتيب)</p>' +
-        '<div class="row">' + ids.map(function(id){ var i = order.indexOf(id); return '<button class="choice" data-id="' + id + '" style="width:auto">' + (i >= 0 ? ar(i+1) + ' – ' : '') + STATIONS[id].n + '</button>'; }).join("") + '</div>' +
+        '<div class="row">' + ids.map(function(id){ var i = order.indexOf(id); return '<button class="choice" data-id="' + id + '" style="width:auto">' + (i >= 0 ? ar(i+1) + ' – ' : '') + stN(id) + '</button>'; }).join("") + '</div>' +
         '<div class="fb ' + (cls||"") + '" id="fb">' + (msg||"") + '</div><div class="row"><button class="btn ghost" id="rs">إعادة</button></div>');
       [].forEach.call(document.querySelectorAll("[data-id]"), function(b){ b.onclick = function(){ if (order.indexOf(b.dataset.id) < 0) order.push(b.dataset.id);
-        if (order.length === 3) { if (order.join() === "shell,pearl,star") { draw("صحيح! المحارة ثم اللؤلؤة ثم النجمة: كلما اتسع المدار زاد البُعد.", "ok"); setTimeout(function(){ closeOv(); res(); }, FAST ? 10 : 1600); return; }
-          order = []; draw("ليس بعد. تذكّر عُقد حبل الغوّاص: المحارة ٣، اللؤلؤة ٥، النجمة ٧.", "no"); return; }
+        if (order.length === 3) { if (order.join() === "shell,pearl,star") { draw("صحيح! الزهرة ثم الأرض ثم المريخ: كلما اتسع المدار زاد البُعد عن الشمس.", "ok"); setTimeout(function(){ closeOv(); res(); }, FAST ? 10 : 1600); return; }
+          order = []; G.tot.riddle++; draw("ليس بعد. تذكّر عُقد حبل الغوّاص: الزهرة ٤، الأرض ٥، المريخ ٨.", "no"); return; }
         draw(); }; });
       $("rs").onclick = function(){ order = []; draw(); };
     }
@@ -525,7 +545,7 @@ var QS = [
   {q:'<svg viewBox="0 0 220 120" width="220" aria-label="الشمس ومداران"><circle cx="110" cy="60" r="12" fill="#ffc843"/><circle cx="110" cy="60" r="32" fill="none" stroke="#10243D" stroke-dasharray="4 4"/><circle cx="110" cy="60" r="56" fill="none" stroke="#10243D" stroke-dasharray="4 4"/><circle cx="142" cy="60" r="7" fill="#168C93"/><text x="142" y="48" font-size="14" text-anchor="middle">أ</text><circle cx="54" cy="60" r="7" fill="#65529B"/><text x="54" y="48" font-size="14" text-anchor="middle">ب</text></svg><br>أيّ المحطتين أبعد عن الشمس؟',
    o:["المحطة ب","المحطة أ","متساويتان"], a:0, f:"المدار الأوسع يحتاج عُقدًا أكثر من الشمس، فمحطته أبعد."},
   {q:"كوكب مداره أوسع من مدار كوكب آخر. ماذا نستنتج عن بُعده عن الشمس؟", o:["أبعد عن الشمس","أقرب إلى الشمس","لا نستطيع أن نعرف"], a:0, f:"كلما اتسع المدار زاد البُعد عن الشمس."},
-  {q:"أيّ المحطات أقرب إلى الشمس؟ (المحارة ٣ عُقد، اللؤلؤة ٥ عُقد، النجمة ٧ عُقد)", o:["المحارة","اللؤلؤة","النجمة"], a:0, f:"العُقد الأقل تعني بُعدًا أقل عن الشمس."},
+  {q:"أيّ هذه الكواكب أقرب إلى الشمس؟ (الزهرة ٤ عُقد، الأرض ٥ عُقد، المريخ ٨ عُقد)", o:["الزهرة","الأرض","المريخ"], a:0, f:"العُقد الأقل تعني بُعدًا أقل عن الشمس."},
   {q:"مركب يصل في ١٨ يومًا، وآخر يصل في ٢١ يومًا. أيّ الرحلتين أقصر؟", o:["رحلة ١٨ يومًا","رحلة ٢١ يومًا","متساويتان"], a:0, f:"نقارن الأيام بالأيام: ١٨ أقل من ٢١."},
   {q:"رتّب الرحلات من الأقصر إلى الأطول: ٢٥ يومًا، ١٦ يومًا، ٢٠ يومًا", o:["١٦، ٢٠، ٢٥","٢٥، ٢٠، ١٦","٢٠، ١٦، ٢٥"], a:0, f:"نبدأ بأقل عدد من الأيام."}
 ];
@@ -539,7 +559,7 @@ function quiz(){
         q.o.map(function(o,k){ return '<button class="choice opt" data-k="' + k + '">' + o + '</button>'; }).join("") + '<div class="fb" id="fb"></div><div class="row"><button class="btn gold" id="nx" style="display:none">التالي</button></div>');
       [].forEach.call(document.querySelectorAll(".opt"), function(b){ b.onclick = function(){
         [].forEach.call(document.querySelectorAll(".opt"), function(x){ x.disabled = true; });
-        var ok = +b.dataset.k === q.a; if (ok) score++;
+        var ok = +b.dataset.k === q.a; if (ok) score++; G.tot.quiz[i] = ok;
         $("fb").className = "fb " + (ok ? "ok" : "no"); $("fb").textContent = (ok ? "أحسنت! " : "ليست هذه. ") + q.f;
         $("nx").style.display = "inline-flex"; }; });
       $("nx").onclick = function(){ i++; if (i < QS.length) show(); else end(); };
@@ -564,9 +584,9 @@ function riddleMaker(){
     function opt(list, sel, lab){ return list.map(function(v){ return '<option value="' + v + '"' + (v === sel ? " selected" : "") + '>' + lab(v) + '</option>'; }).join(""); }
     function make(msg){
       openOv('<h2>دورك الآن: اصنع لغزًا لزميلك</h2>' +
-        '<div class="note"><b>١. اختر سرًّا:</b> المحطة <select id="cs">' + opt(RM_ST, ch.st, function(v){ return STATIONS[v].n + " (" + ar(STATIONS[v].k) + " عُقد)"; }) + '</select> والمركب <select id="cp">' +
+        '<div class="note"><b>١. اختر سرًّا:</b> المحطة <select id="cs">' + opt(RM_ST, ch.st, function(v){ return stN(v) + " – " + ar(STATIONS[v].k) + " عُقد"; }) + '</select> والمركب <select id="cp">' +
         opt(Object.keys(RM_SHIPS), ch.sh, function(v){ return SHIPS[v] + " (" + ar(RM_SHIPS[v]) + " يومًا)"; }) + '</select></div>' +
-        '<div class="note"><b>٢. اكتب دليلين:</b><br>المحطة التي ذهبتُ إليها مدارها <select id="a1"><option value="w">أوسع</option><option value="s">أصغر</option></select> من مدار <select id="a2">' + opt(RM_ST, "pearl", function(v){ return STATIONS[v].n; }) + '</select> <select id="a3"><option value="">—</option><option value="w">وأوسع</option><option value="s">وأصغر</option></select> من مدار <select id="a4">' + opt(RM_ST, "shell", function(v){ return STATIONS[v].n; }) + '</select>.<br>' +
+        '<div class="note"><b>٢. اكتب دليلين:</b><br>المحطة التي ذهبتُ إليها مدارها <select id="a1"><option value="w">أوسع</option><option value="s">أصغر</option></select> من مدار <select id="a2">' + opt(RM_ST, "pearl", function(v){ return stN(v); }) + '</select> <select id="a3"><option value="">—</option><option value="w">وأوسع</option><option value="s">وأصغر</option></select> من مدار <select id="a4">' + opt(RM_ST, "shell", function(v){ return stN(v); }) + '</select>.<br>' +
         'المركب الذي ركبته رحلته <select id="b1"><option value="s">أقصر</option><option value="l">أطول</option></select> من رحلة <select id="b2">' + opt(Object.keys(RM_SHIPS), "jalibut", function(v){ return SHIPS[v]; }) + '</select> <select id="b3"><option value="">—</option><option value="s">وأقصر</option><option value="l">وأطول</option></select> من رحلة <select id="b4">' + opt(Object.keys(RM_SHIPS), "sambuk", function(v){ return SHIPS[v]; }) + '</select>.<br><small>الجزء الثاني (—) اختياري، تحتاجه إذا كان اختيارك في الوسط.</small></div>' +
         '<div class="fb no" id="fb">' + (msg||"") + '</div><div class="row"><button class="btn gold" id="chk">جاهز؟ تحقّق من لغزي</button><button class="btn ghost" id="skip">تخطَّ</button></div>');
       $("cs").onchange = function(){ ch.st = this.value; }; $("cp").onchange = function(){ ch.sh = this.value; };
@@ -578,7 +598,7 @@ function riddleMaker(){
         var stOk = RM_ST.filter(function(s){ return cmpSt(s, a1, a2) && (!a3 || cmpSt(s, a3, a4)); });
         var shOk = Object.keys(RM_SHIPS).filter(function(s){ return cmpSh(s, b1, b2) && (!b3 || cmpSh(s, b3, b4)); });
         if (stOk.length !== 1 || stOk[0] !== ch.st || shOk.length !== 1 || shOk[0] !== ch.sh) { say("s_mo7"); make("دليلك يحتمل أكثر من جواب، أو لا ينطبق على اختيارك. غيّر الجملة."); return; }
-        var t1 = "المحطة التي ذهبتُ إليها مدارها " + (a1 === "w" ? "أوسع" : "أصغر") + " من مدار " + STATIONS[a2].n + (a3 ? (a3 === "w" ? " وأوسع" : " وأصغر") + " من مدار " + STATIONS[a4].n : "") + ".";
+        var t1 = "المحطة التي ذهبتُ إليها مدارها " + (a1 === "w" ? "أوسع" : "أصغر") + " من مدار " + stN(a2) + (a3 ? (a3 === "w" ? " وأوسع" : " وأصغر") + " من مدار " + stN(a4) : "") + ".";
         var t2 = "المركب الذي ركبته رحلته " + (b1 === "s" ? "أقصر" : "أطول") + " من رحلة " + SHIPS[b2] + (b3 ? (b3 === "s" ? " وأقصر" : " وأطول") + " من رحلة " + SHIPS[b4] : "") + ".";
         openOv('<h2>لغزك جاهز! 🎉</h2><p style="font-size:22px">أعطِ الجهاز لزميلك الآن.</p><div class="row"><button class="btn gold" id="go">أنا الزميل: أرني اللغز</button></div>');
         $("go").onclick = function(){ solve(t1, t2); };
@@ -588,7 +608,7 @@ function riddleMaker(){
       var pick = {st:null, sh:null};
       function draw(msg, cls){
         openOv('<h2>لغز من زميلك</h2><div class="note">' + t1 + '<br>' + t2 + '</div>' +
-          '<p><b>المحطات:</b> ' + RM_ST.map(function(s){ return '<button class="btn ' + (pick.st === s ? "gold" : "ghost") + '" data-st="' + s + '" style="color:var(--navy)">' + STATIONS[s].n + ' (' + ar(STATIONS[s].k) + ' عُقد)</button>'; }).join("") + '</p>' +
+          '<p><b>المحطات:</b> ' + RM_ST.map(function(s){ return '<button class="btn ' + (pick.st === s ? "gold" : "ghost") + '" data-st="' + s + '" style="color:var(--navy)">' + stN(s) + ' – ' + ar(STATIONS[s].k) + ' عُقد</button>'; }).join("") + '</p>' +
           '<p><b>المراكب:</b> ' + Object.keys(RM_SHIPS).map(function(s){ return '<button class="btn ' + (pick.sh === s ? "gold" : "ghost") + '" data-sh="' + s + '" style="color:var(--navy)">' + SHIPS[s] + ' (' + ar(RM_SHIPS[s]) + ' يومًا)</button>'; }).join("") + '</p>' +
           '<div class="fb ' + (cls||"") + '" id="fb">' + (msg||"") + '</div><div class="row"><button class="btn gold" id="ans">هذا جوابي</button></div>');
         [].forEach.call(document.querySelectorAll("[data-st]"), function(b){ b.onclick = function(){ pick.st = b.dataset.st; draw(); }; });
@@ -602,14 +622,77 @@ function riddleMaker(){
     make();
   }); }).then(endCard);
 }
+
+/* ---------- المهام الإضافية (التكيّف) ---------- */
+function extraTask(type){
+  return new Promise(function(res){
+    if (type === "dist") {
+      var ids = ["coral","shell","pearl","star"].sort(function(){ return Math.random() - .5; }).slice(0,2), shown = {};
+      function card(id){ return '<div class="ship" style="cursor:default"><img src="../assets/n7/' + STATIONS[id].img + '.png" alt="" style="height:70px"><div>' + stN(id) + '</div>' +
+        (shown[id] ? '<div class="d">' + ar(STATIONS[id].k) + ' عُقد</div>' : '<button class="btn tool" data-m="' + id + '">🪢 مدّ الحبل</button>') + '</div>'; }
+      function draw(msg, cls){
+        openOv('<h2>مهمة إضافية: قِس وقارن</h2><p>مدّ حبل الغوّاص من الشمس إلى كوكب كل محطة، ثم أجب.</p><div class="row">' + ids.map(card).join("") + '</div>' +
+          (shown[ids[0]] && shown[ids[1]] ? '<p><b>أيّ الكوكبين أبعد عن الشمس؟</b></p><div class="row">' + ids.map(function(id){ return '<button class="choice" data-a="' + id + '" style="width:auto">' + STATIONS[id].pl + '</button>'; }).join("") + '</div>' : '') +
+          '<div class="fb ' + (cls||"") + '">' + (msg||"") + '</div>');
+        [].forEach.call(document.querySelectorAll("[data-m]"), function(b){ b.onclick = function(){ shown[b.dataset.m] = 1; sfx("fx_lantern.mp3"); draw(); }; });
+        [].forEach.call(document.querySelectorAll("[data-a]"), function(b){ b.onclick = function(){
+          var far = STATIONS[ids[0]].k > STATIONS[ids[1]].k ? ids[0] : ids[1];
+          if (b.dataset.a === far) { G.tot.extra.push("dist"); draw("أحسنت! عُقد أكثر = أبعد عن الشمس.", "ok"); setTimeout(function(){ closeOv(); res(); }, FAST ? 10 : 1400); }
+          else { G.tot.d++; draw("قارن عدد العُقد: الأكثر عُقدًا هو الأبعد.", "no"); } }; });
+      }
+      draw();
+    } else {
+      var a = 9 + Math.floor(Math.random()*8), b = a + 3 + Math.floor(Math.random()*6), names = ["jalibut","sambuk"].sort(function(){ return Math.random() - .5; });
+      var D = {}; D[names[0]] = a; D[names[1]] = b; var guess = null;
+      function draw2(msg, cls, race){
+        openOv('<h2>مهمة إضافية: سباق المراكب</h2><p>مركبان يبحران إلى <b>المحطة نفسها</b>. أيهما يصل أولًا؟</p>' +
+          names.map(function(n){ return '<div style="display:flex;align-items:center;gap:8px;margin:8px 0"><b style="width:90px">' + SHIPS[n] + ' (' + ar(D[n]) + ' يومًا)</b><div style="flex:1;height:44px;background:#10243D;border-radius:10px;position:relative;overflow:hidden;direction:ltr"><img id="rc_' + n + '" src="' + A + 'ship_' + n + '.webp" alt="" style="height:40px;position:absolute;left:0;top:2px;transition:left ' + (FAST ? .05 : D[n]/6) + 's linear"><span style="position:absolute;right:6px;top:8px">🏁</span></div></div>'; }).join("") +
+          (race ? '' : '<div class="row">' + names.map(function(n){ return '<button class="choice" data-g="' + n + '" style="width:auto">' + SHIPS[n] + '</button>'; }).join("") + '</div>') +
+          '<div class="fb ' + (cls||"") + '" id="fb">' + (msg||"") + '</div>');
+        [].forEach.call(document.querySelectorAll("[data-g]"), function(bt){ bt.onclick = function(){ guess = bt.dataset.g; draw2("لنرَ السباق…", "", true);
+          setTimeout(function(){ names.forEach(function(n){ $("rc_" + n).style.left = "calc(100% - 70px)"; }); }, 50);
+          var first = D[names[0]] < D[names[1]] ? names[0] : names[1];
+          setTimeout(function(){ var ok = guess === first; if (ok) G.tot.extra.push("time"); else G.tot.t++;
+            $("fb").className = "fb " + (ok ? "ok" : "no"); $("fb").textContent = (ok ? "توقّع صحيح! " : "وصل " + SHIPS[first] + " أولًا. ") + "الرحلة الأقل أيامًا تصل أولًا.";
+            setTimeout(function(){ closeOv(); res(); }, FAST ? 10 : 1800); }, FAST ? 100 : Math.max(D[names[0]], D[names[1]]) / 6 * 1000 + 300); }; });
+      }
+      draw2();
+    }
+  });
+}
+
+/* ---------- تقرير المعلم ---------- */
+function level(e){ return e === 0 ? "متقن" : (e <= 2 ? "قريب من الإتقان" : "يحتاج دعمًا"); }
+function report(){
+  var q = G.tot.quiz, qd = [0,1,2].filter(function(i){ return q[i] === false; }).length, qt = [3,4].filter(function(i){ return q[i] === false; }).length;
+  var ed = G.tot.d + G.tot.riddle + qd, et = G.tot.t + G.tot.mastery + qt;
+  var r = {dist:{err:ed, level:level(ed)}, time:{err:et, level:level(et)}, trap:G.tot.trap, hints:G.tot.hints, days:G.days, stars:G.stars, extra:G.tot.extra, quiz:q.filter(Boolean).length, at:new Date().toISOString()};
+  NokhathaProgress.set("sailReport", r); return r;
+}
+function showReport(){
+  var r = report(), stTot = 0; Object.keys(r.stars).forEach(function(k){ stTot += r.stars[k]; });
+  var tip = [];
+  if (r.dist.level !== "متقن") tip.push("يحتاج تدريبًا على مقارنة بُعد كوكبين عن الشمس (المدار الأوسع = أبعد)" + (r.trap ? "، ويخلط أحيانًا بين القرب على الشاشة والقرب من الشمس" : "") + ".");
+  if (r.time.level !== "متقن") tip.push("يحتاج تدريبًا على مقارنة مدتين بالوحدة نفسها (الأيام بالأيام).");
+  if (!tip.length) tip.push("أتقن المهارتين؛ جاهز لاستنتاج العلاقة في \"ملتقى نواخذة الفضاء\".");
+  openOv('<h2>📋 تقرير المعلم</h2><table style="width:100%;border-collapse:collapse;font-size:17px">' +
+    '<tr style="background:#10243D;color:#fff"><th style="padding:6px">المهارة</th><th>الأخطاء</th><th>المستوى</th></tr>' +
+    '<tr><td style="padding:6px">٣-١ مقارنة بُعد كوكبين عن الشمس</td><td style="text-align:center">' + ar(r.dist.err) + '</td><td style="text-align:center"><b>' + r.dist.level + '</b></td></tr>' +
+    '<tr><td style="padding:6px">٣-٢ مقارنة مدتين زمنيتين</td><td style="text-align:center">' + ar(r.time.err) + '</td><td style="text-align:center"><b>' + r.time.level + '</b></td></tr></table>' +
+    '<div class="note">أسئلة الطواش: ' + ar(r.quiz) + ' من ٥ · النجوم: ' + ar(stTot) + ' من ٩ · التلميحات: ' + ar(r.hints) + ' · أيام المطاردة: ' + ar(r.days) + ' · مهام إضافية: ' + ar(r.extra.length) + '</div>' +
+    '<div class="note"><b>توصية:</b> ' + tip.join(" ") + '</div><div class="row"><button class="btn gold" id="rb">رجوع</button></div>');
+  $("rb").onclick = endCard;
+}
+
 function endCard(){
   var n = stuName();
   openOv('<h2>أحسنت يا نوخذة ' + esc(n) + '! 🏅</h2><div class="row"><img src="' + A + 'it_dana.webp" alt="الدانة" style="height:120px"><img src="' + A + 'badge_5.webp" alt="وسام النوخذة" style="height:110px"></div>' +
     '<p>أعدت الدانة إلى صندوق الطواش في <b>' + ar(G.days) + '</b> يومًا من المطاردة، وتعلّمت كيف تقارن بُعد المحطات عن الشمس، وكيف تقارن الأيام بالأيام.</p>' +
     '<div class="note">سؤال سهيل ما زال ينتظرك: هل تحتاج الكواكب كلها الزمن نفسه لتدور حول الشمس؟</div>' +
-    '<div class="row"><a class="btn gold" href="../ar/index.html">إلى "ملتقى نواخذة الفضاء" ←</a><a class="btn ghost" href="../logbook.html" style="color:var(--navy)">📖 دفتر النوخذة</a><button class="btn ghost" id="again" style="color:var(--navy)">العب مرة أخرى</button></div>');
+    '<div class="row"><a class="btn gold" href="../ar/index.html">إلى "ملتقى نواخذة الفضاء" ←</a><a class="btn ghost" href="../logbook.html" style="color:var(--navy)">📖 دفتر النوخذة</a><button class="btn ghost" id="again" style="color:var(--navy)">العب مرة أخرى</button><button class="btn ghost" id="rep" style="color:var(--navy)">📋 تقرير المعلم</button></div>');
   setRank(4); NokhathaProgress.set(KEY, {step:4, done:true, days:G.days, stars:G.stars, color:G.color, at:new Date().toISOString()});
   $("again").onclick = function(){ NokhathaProgress.set(KEY, {}); location.reload(); };
+  $("rep").onclick = showReport; report();
 }
 
 /* ---------- البداية ---------- */
@@ -642,6 +725,7 @@ resize(); requestAnimationFrame(loop); setRank(0); renderHud(); intro();
 
 /* أدوات الفحص */
 window.SH = { G:G, P:P, ents:function(){ return ents; }, world:function(){ return W && W.id; }, lock:function(){ return inputLock; },
+  extra:function(){ return G.extra; }, tot:function(){ return G.tot; },
   tp:function(id){ var e = getEnt(id); P.x = e.x; P.y = e.y + 20; }, use:function(id){ useEnt(getEnt(id)); }, ans:function(){ var s = STEPS[G.step]; return {ship:s.ans(boardDays()), st:s.to}; },
   walkable:function(x,y){ return walkable(W,x,y); },
   stp:function(id){ var c = $("chart").getBoundingClientRect(), p = stPos(id, c.width, c.height); return [c.left + p.x, c.top + p.y]; } };
