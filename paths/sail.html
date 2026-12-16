@@ -52,6 +52,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#06101f}
 .colors img{height:150px}
 .colors button.sel{border-color:var(--teal)}
 select{font:700 18px "Tajawal";padding:6px 8px;border-radius:10px;border:2px solid var(--gold)}
+#found{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:75;background:rgba(8,20,40,.92);border:3px solid var(--gold);border-radius:22px;padding:12px 18px;text-align:center;pointer-events:none;transition:transform .35s,opacity .35s;color:var(--pearl);font:700 20px "Tajawal"}
+#found.show{transform:translate(-50%,-50%) scale(1);opacity:1}#found img{height:90px;display:block;margin:0 auto 6px}
+.gapbar{width:90px;height:12px;background:#22324d;border-radius:8px;overflow:hidden;direction:ltr}.gapbar i{display:block;height:100%;background:linear-gradient(90deg,#4DC6EB,#ffd76a);transition:width .8s}
+.ev{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.slot{background:#efe6d2;border:3px dashed #c9a96a;border-radius:14px;min-height:110px;padding:6px;cursor:pointer}
+.slot h4{margin:0 0 4px;font-size:15px;color:var(--navy)}.slot.x{border-color:#b3261e}.card{background:#fff;border:2px solid #d8c9a6;border-radius:10px;padding:6px 8px;margin:4px 0;font-size:16px;cursor:pointer;box-shadow:0 2px 0 #d8c9a6}
+.card.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(22,140,147,.35)}.strip{background:#fff6df;border:2px solid #c9a96a;border-radius:6px;padding:10px;margin:6px 0;cursor:pointer;font-size:19px;clip-path:polygon(0 8%,4% 0,10% 9%,18% 1%,26% 8%,35% 0,44% 9%,55% 2%,63% 9%,72% 0,82% 8%,90% 1%,100% 7%,100% 93%,94% 100%,86% 92%,76% 100%,66% 93%,56% 100%,46% 92%,36% 100%,26% 93%,16% 100%,8% 92%,0 99%)}
+@media (max-width:640px){.ev{grid-template-columns:1fr}}
 .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);font:700 20px "Tajawal";padding:8px 18px;border-radius:999px;z-index:80;display:none}
 @media (max-height:520px) and (orientation:landscape){.cgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;align-items:start}.cgrid #chartWrap{width:min(100%,calc(74vh*5/4))}.box{max-width:98vw}}
 @media (max-height:520px){.ship{width:130px;padding:4px}.ship img{width:110px;height:52px}.ship .d{font-size:20px}.box{padding:10px 12px}.box h2{font-size:20px}}
@@ -66,6 +73,7 @@ select{font:700 18px "Tajawal";padding:6px 8px;border-radius:10px;border:2px sol
   <span class="pill" title="دورك في الطاقم"><img id="badge" src="../assets/suhail/badge_1.webp" alt=""><span id="rank">الرضيف</span></span>
   <span class="pill stars" id="stars" aria-label="النجوم"></span>
   <span class="pill" aria-label="أيام المطاردة">⏳ <span id="days">٠</span> يوم</span>
+  <span class="pill" aria-label="المسافة بينك وبين سهيل"><img src="../assets/suhail/av_suhail.jpg" alt="" style="height:26px;border-radius:50%"><span class="gapbar"><i id="gap" style="width:80%"></i></span></span>
   <span style="flex:1"></span>
   <button class="hbtn" id="bookBtn" aria-label="دفتر الأدلة">📒</button>
   <button class="hbtn" id="hintBtn" aria-label="مساعدة">🎯</button>
@@ -75,7 +83,7 @@ select{font:700 18px "Tajawal";padding:6px 8px;border-radius:10px;border:2px sol
 <div id="joy" aria-hidden="true"><i></i></div>
 <button class="btn gold" id="act"></button>
 <div id="talk" role="status" aria-live="polite"><img id="tAv" alt=""><div><b id="tWho"></b><p id="tTxt"></p></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast"></div><div id="found"><img id="fImg" alt=""><span id="fTxt"></span></div>
 <div class="cover" id="cover"></div>
 <div class="ov" id="ov"><div class="box" id="box"></div></div>
 
@@ -121,10 +129,17 @@ var L = {
   s_mo4:["munther","انتبه: المركب اللي اخترته مو اللي في الدليل. قارن الأيام بالأيام مرة ثانية."],
   s_mo5:["munther","البُعد نقيسه من الشمس، مو من مكانك. عدّ العُقد."],
   s_gd1:["guard","مرّ ولد مستعجل… قال إنه يبي محطة كوكبها أقرب إلى الشمس من كوكبنا، الأرض."],
-  s_mi2:["mishari","منديل سهيل! وفيه ورقة… «ركبتُ أطول رحلة!»"],
+  s_mi2:["mishari","اكتملت ورقة سهيل! تقول: «ركبتُ أطول رحلة!»"],
   s_gd2:["guard","قال لي: كوكب محطتي الجاية أبعد عن الشمس من الأرض."],
   s_wd1:["munther","ريح الشمال! طارت ورقة الأثر، الحقها!"],
-  s_mi3:["mishari","ريشة نورس… والورقة تقول: «رحلتي أطول من رحلة الجالبوت وأقصر من رحلة السنبوك.»"],
+  s_mi3:["mishari","اكتملت الورقة: «رحلتي أطول من رحلة الجالبوت وأقصر من رحلة السنبوك.»"],
+  note2:["suhail","ركبتُ أطول رحلة!"], note3:["suhail","رحلتي أطول من رحلة الجالبوت وأقصر من رحلة السنبوك."],
+  s_pc:["munther","قطعة من ورقة ممزقة! سهيل مزّق أثره… دوّر على باقي القطع."],
+  s_mg3:["mishari","أظن سهيل راح محطة المرجانة… شكلها أبعد وحدة عن الشمس!"],
+  s_ev:["munther","قبل الإبحار، رتّب أدلتك على اللوح: أي دليل يحدد المركب؟ وأيها يحدد المحطة؟ وهل فيه دليل مشكوك فيه؟"],
+  s_run:["suhail","هههه! الحقني إن قدرت!"],
+  s_nr:["mishari","شوف! المركب اللي يطلع… فيه سهيل! فاتنا بدقيقة!"],
+  s_ch1:["suhail","مو بهالسهولة يا نوخذة!"],
   s_brd:["munther","هذا لوح المراكب: كل الأيام هنا لنفس المشوار، فقارن الأيام بالأيام."],
   s_dock:["munther","هنا مرسى سفينتك. اجمع أدلة المحطة أولًا، ثم ارجع هنا لتختار وجهتك."],
   s_su2:["suhail","هههه! أدركتني يا نوخذة! حلّ لغزي الأخير وخذ الدانة."],
@@ -197,17 +212,20 @@ var STEPS = {
   3:{from:"shell", to:"star", show:["shell","pearl","star","coral"], you:{st:"shell"}, ships:["jalibut","boom","sambuk"],
      V:[{jalibut:16,boom:19,sambuk:23},{jalibut:14,boom:17,sambuk:20},{jalibut:18,boom:21,sambuk:24}], ans:function(d){ return "boom"; }}
 };
+var CLUEDEF = { s_dv1:"t", s_sb1:"d", s_gd1:"d", note2:"t", s_gd2:"d", note3:"t", s_mg3:"x" };
+var STEPCLUES = {1:["s_dv1","s_sb1"], 2:["s_gd1","note2"], 3:["s_gd2","note3","s_mg3"]};
+var FOOT = { ship:[[1170,975],[1290,900],[1290,700],[860,640],[860,480],[1100,420],[1250,390]], pearl:[[1300,1300],[1300,1000],[1500,850],[1800,720],[2100,820]], shell:[[1290,1300],[1290,1000],[1000,900],[700,900],[450,830]], star:[[1290,1300],[1290,1000],[1290,800]] };
 var RANKS = [["الرضيف",1],["السيب",2],["الغيص",3],["النهّام",4],["النوخذة",5]];
 
 /* ---------- حالة اللعبة ---------- */
 var KEY = "sailHunt";
-var G = { step:1, color:"blue", days:0, stars:{}, clues:[], seen:{}, rope:false, v:0, wrong:0, hint:false, measured:{}, rank:0, err:{d:0,t:0}, extra:null,
+var G = { pieces:0, gap:.8, evDone:false, step:1, color:"blue", days:0, stars:{}, clues:[], seen:{}, rope:false, v:0, wrong:0, hint:false, measured:{}, rank:0, err:{d:0,t:0}, extra:null,
   tot:{d:0, t:0, hints:0, trap:0, riddle:0, mastery:0, quiz:[], extra:[]} };
 function saveG(){ try { NokhathaProgress.set(KEY, {step:G.step, color:G.color, days:G.days, stars:G.stars, rank:G.rank, at:new Date().toISOString()}); } catch(e){} }
 function setRank(i){ G.rank = Math.max(G.rank, i); $("rank").textContent = RANKS[G.rank][0]; $("badge").src = A + "badge_" + RANKS[G.rank][1] + ".webp"; }
 function renderHud(){
   var tot = 0; Object.keys(G.stars).forEach(function(k){ tot += G.stars[k]; });
-  $("stars").innerHTML = '<i class="on">★</i> ' + ar(tot) + ' / ٩'; $("days").textContent = ar(G.days);
+  $("stars").innerHTML = '<i class="on">★</i> ' + ar(tot) + ' / ٩'; if ($("gap")) $("gap").style.width = Math.round(G.gap*100) + "%"; $("days").textContent = ar(G.days);
 }
 
 /* ---------- الكانفس والكاميرا ---------- */
@@ -220,7 +238,7 @@ function resize(){
 }
 addEventListener("resize", resize);
 
-var W = null, P = {x:0,y:0,dir:1,moving:false,t:0}, M = {x:0,y:0,dir:1}, trail = [], ents = [], cam = {x:0,y:0}, target = null, focusEnt = null, inputLock = true, playing = false;
+var camOv = null, puffs = [], dust = [], puffT = 0, W = null, P = {x:0,y:0,dir:1,moving:false,t:0}, M = {x:0,y:0,dir:1}, trail = [], ents = [], cam = {x:0,y:0}, target = null, focusEnt = null, inputLock = true, playing = false;
 function loadWorld(id, at){
   W = WORLDS[id]; W.id = id; var s = at || W.start; P.x = s[0]; P.y = s[1]; M.x = P.x - 90; M.y = P.y + 10; trail = [];
   cam.x = P.x; cam.y = P.y; target = null; buildEnts(id);
@@ -234,36 +252,75 @@ function buildEnts(id){
     ent({id:"nahham", x:1290, y:840, spr:"spr_nahham", label:"تحدّث", use:function(){ return say("s_nh1"); }});
     ent({id:"rope", x:390, y:930, item:true, label:"خذ الحبل", need:true, h:0, use:function(){ G.rope = true; sfx("fx_lantern.mp3"); return say("s_rp"); }});
     ent({id:"board", x:1250, y:380, item:true, label:"اقرأ اللوح", need:true, h:0, use:function(){ return showBoard(); }});
-    ent({id:"table", x:1965, y:960, item:true, label:"افتح الخريطة", final:true, r:200, h:0, use:function(){ return openChart(); }});
+    ent({id:"table", x:1965, y:960, item:true, label:"افتح الخريطة", final:true, r:200, h:0, use:function(){ return decide(); }});
   } else {
     var bx = 1170, by = 1160;
     ent({id:"board", x:bx, y:by, item:true, label:"اقرأ اللوح", need:true, h:0, use:function(){ return showBoard(); }});
-    ent({id:"dock", x:1300, y:1390, item:true, label:"إلى الخريطة", final:true, r:150, h:0, use:function(){ return openChart(); }});
+    ent({id:"dock", x:1300, y:1390, item:true, label:"إلى الخريطة", final:true, r:150, h:0, use:function(){ return decide(); }});
     if (id !== "star" && (G.extra === "dist" || G.extra === "time")) ent({id:"extra", x:1430, y:1160, item:true, label:"مهمة إضافية", need:true, h:0, use:function(){ return extraTask(G.extra); }});
     if (id === "pearl") {
       ent({id:"guard", x:1010, y:780, spr:"spr_guard", label:"تحدّث", need:true, use:function(){ return clue("s_gd1","guard"); }});
-      ent({id:"trace", x:2180, y:860, spr:"it_cloth", h:70, label:"التقط", need:true, use:function(){ hideEnt("trace"); return clue("s_mi2","mishari"); }});
+      ent({id:"trace", x:2180, y:860, spr:"it_cloth", h:70, label:"التقط", need:true, use:function(){ hideEnt("trace"); return piece("it_cloth", "منديل سهيل… وفيه قطعة ورقة!"); }});
+      spot("sp1", 1300, 520, true); spot("sp2", 2010, 650, true); spot("sp3", 330, 940, false); spot("sp4", 1620, 590, false);
     }
     if (id === "shell") {
       ent({id:"guard", x:1560, y:740, spr:"spr_guard", label:"تحدّث", need:true, use:function(){ return clue("s_gd2","guard").then(wind); }});
-      ent({id:"trace", x:1600, y:760, spr:"it_feather", h:80, label:"التقط", need:true, hidden:true, use:function(){ hideEnt("trace"); return clue("s_mi3","mishari"); }});
+      ent({id:"trace", x:1600, y:760, spr:"it_feather", h:80, label:"التقط", need:true, hidden:true, use:function(){ hideEnt("trace"); return piece("it_feather", "ريشة نورس… وفيها قطعة ورقة!"); }});
+      spot("sp1", 2250, 860, true); spot("sp2", 1290, 680, true); spot("sp3", 300, 880, false); spot("sp4", 1960, 720, false);
     }
     if (id === "star") {
       ents = [];
-      ent({id:"suhail", x:1290, y:760, spr:"spr_suhail", label:"تحدّث", need:true, final:true, use:function(){ return climax(); }});
+      ent({id:"suhail", x:1290, y:760, spr:"spr_suhail", h:165, label:"تحدّث", need:true, final:true, flee:[[2120,820],[560,820],[1290,720]], fi:0, use:function(){ return climax(); }});
     }
   }
 }
+var EMPTY = ["لا شيء هنا… إلا رائحة البخور!", "لا شيء… مجرد وسائد ناعمة.", "فارغ! سهيل ماكر."];
+function spot(id, x, y, has){
+  ent({id:id, x:x, y:y, item:true, h:0, r:150, label:"🔍 افحص", look:true, use:function(){
+    if (this.done) return Promise.resolve(); this.done = true;
+    if (has) return piece("it_note", "قطعة من ورقة ممزقة!");
+    toast(EMPTY[Math.floor(Math.random()*EMPTY.length)]); return Promise.resolve(); }});
+}
+function piece(imgk, txt){
+  G.pieces++; found(A + imgk + ".webp", txt + " (" + ar(G.pieces) + " من ٣)"); buzz(60); sfx("fx_lantern.mp3");
+  var p = sleep(1300);
+  if (G.pieces === 1) p = p.then(function(){ return say("s_pc"); });
+  if (G.pieces >= 3) p = p.then(assemble);
+  return p;
+}
+function assemble(){
+  var key = G.step === 2 ? "note2" : "note3", full = L[key][1], words = full.split(" "), n = words.length, cut = [Math.ceil(n/3), Math.ceil(2*n/3)];
+  var parts = [words.slice(0,cut[0]).join(" "), words.slice(cut[0],cut[1]).join(" "), words.slice(cut[1]).join(" ")];
+  return new Promise(function(res){
+    var order = [], idx = [0,1,2].sort(function(){ return Math.random() - .5; });
+    if (idx.join() === "0,1,2") idx = [2,0,1];
+    function draw(msg, cls){
+      openOv('<h2>ركّب ورقة سهيل</h2><p>اضغط القطع بالترتيب الصحيح لتقرأ الرسالة (من أولها).</p>' +
+        idx.map(function(i){ var k = order.indexOf(i); return '<div class="strip" data-i="' + i + '" style="' + (k >= 0 ? "opacity:.45" : "") + '">' + (k >= 0 ? ar(k+1) + " – " : "") + parts[i] + '</div>'; }).join("") +
+        '<div class="note" style="min-height:2em">' + order.map(function(i){ return parts[i]; }).join(" ") + '</div><div class="fb ' + (cls||"") + '">' + (msg||"") + '</div>');
+      [].forEach.call(document.querySelectorAll(".strip"), function(b){ b.onclick = function(){ var i = +b.dataset.i; if (order.indexOf(i) >= 0) return; order.push(i);
+        if (order.length === 3) { if (order.join() === "0,1,2") { draw("اكتملت الرسالة!", "ok"); setTimeout(function(){ closeOv(); G.clues.push(key);
+              say(G.step === 2 ? "s_mi2" : "s_mi3").then(res); }, FAST ? 10 : 1000); return; }
+          order = []; draw("الجملة غير مفهومة… جرّب ترتيبًا آخر.", "no"); return; }
+        draw(); }; });
+    }
+    draw();
+  });
+}
+function found(src, txt){ $("fImg").src = src; $("fTxt").textContent = txt; var f = $("found"); f.classList.add("show"); clearTimeout(found.t); found.t = setTimeout(function(){ f.classList.remove("show"); }, FAST ? 50 : 1500); }
+function buzz(ms){ try { if (navigator.vibrate) navigator.vibrate(ms); } catch(e){} }
 function getEnt(id){ for (var i = 0; i < ents.length; i++) if (ents[i].id === id) return ents[i]; return null; }
 function hideEnt(id){ var e = getEnt(id); if (e) e.hidden = true; }
-function clue(k, who){ G.seen[k] = 1; if (G.clues.indexOf(k) < 0) G.clues.push(k); return say(k); }
+function clue(k, who){ G.seen[k] = 1; if (G.clues.indexOf(k) < 0) G.clues.push(k); buzz(40); return say(k); }
 function wind(){
-  var e = getEnt("trace"); sfx("fx_storm.mp3"); shake = 1;
+  var e = getEnt("trace"); sfx("fx_storm.mp3"); shake = 1; buzz([80,60,120]);
   return say("s_wd1").then(function(){
     e.hidden = false; e.fly = {x0:1560,y0:720,x1:420,y1:860,t:0};
   });
 }
-function needsLeft(){ return ents.filter(function(e){ return e.need && !e.used && !e.final; }); }
+function needsLeft(){ var l = ents.filter(function(e){ return e.need && !e.used && !e.final; });
+  if ((W.id === "pearl" || W.id === "shell") && G.pieces < 3) ents.forEach(function(e){ if (e.look && !e.done && l.indexOf(e) < 0) l.push(e); });
+  return l; }
 
 /* ---------- الإدخال ---------- */
 var keys = {}, joyV = {x:0,y:0}, joyOn = false;
@@ -314,14 +371,24 @@ function step(dt){
     if (Math.abs(vx) > .2) P.dir = vx > 0 ? 1 : -1; P.t += dt;
     trail.push([P.x, P.y]); if (trail.length > 22) { var q = trail.shift(); M.dir = q[0] > M.x ? 1 : (q[0] < M.x ? -1 : M.dir); M.x = q[0]; M.y = q[1]; }
   }
+  ents.forEach(function(e){ if (e.run) { var r = e.run, tx = r.pts[r.i][0], ty = r.pts[r.i][1], ddx = tx - e.x, ddy = ty - e.y, dd = Math.hypot(ddx, ddy), v = 700*dt;
+      if (Math.abs(ddx) > 1) e.dir = ddx > 0 ? 1 : -1;
+      if (dd <= v) { e.x = tx; e.y = ty; r.i++; if (r.i >= r.pts.length) { e.run = null; if (r.end) r.end(e); } } else { e.x += ddx/dd*v; e.y += ddy/dd*v; } }
+    if (e.flee && !e.run && e.fi < e.flee.length - 1 && !inputLock && Math.hypot(P.x - e.x, P.y - e.y) < 330) { var nxt = e.flee[e.fi]; e.fi++; e.run = {pts:[nxt], i:0}; toast("هههه! " + (e.fi === 1 ? "الحقني!" : "مو بهالسهولة!")); buzz(40); }
+  });
   ents.forEach(function(e){ if (e.fly) { e.fly.t += dt / 1.6; var t = Math.min(1, e.fly.t);
     e.x = e.fly.x0 + (e.fly.x1 - e.fly.x0) * t; e.y = e.fly.y0 + (e.fly.y1 - e.fly.y0) * t - Math.sin(t*Math.PI) * 260; if (t >= 1) e.fly = null; } });
-  cam.x += (P.x - cam.x) * Math.min(1, dt*6); cam.y += (P.y - 60 - cam.y) * Math.min(1, dt*6);
+  var fx = P.x, fy = P.y - 60; if (camOv) { fx = camOv.x; fy = camOv.y; }
+  cam.x += (fx - cam.x) * Math.min(1, dt*(camOv ? 3 : 6)); cam.y += (fy - cam.y) * Math.min(1, dt*(camOv ? 3 : 6));
+  if (P.moving) { puffT += dt; if (puffT > .22) { puffT = 0; puffs.push({x:P.x + (Math.random()-.5)*20, y:P.y - 4, t:0}); } }
+  puffs.forEach(function(p){ p.t += dt; }); puffs = puffs.filter(function(p){ return p.t < .6; });
+  if (dust.length < 40) dust.push({x:cam.x + (Math.random()-.5)*1400, y:cam.y + (Math.random()-.5)*800, vx:(Math.random()-.5)*12, vy:-6 - Math.random()*10, a:Math.random()*6});
+  dust.forEach(function(d){ d.x += d.vx*dt; d.y += d.vy*dt; d.a += dt; }); dust = dust.filter(function(d){ return Math.abs(d.x - cam.x) < 900 && Math.abs(d.y - cam.y) < 600; });
   var hw = VW/2/SC, hh = VH/2/SC; cam.x = Math.max(hw, Math.min(MW - hw, cam.x)); cam.y = Math.max(hh, Math.min(MH - hh, cam.y));
   if (shake > 0) shake = Math.max(0, shake - dt);
   // أقرب عنصر
   focusEnt = null; var best = 1e9;
-  if (!inputLock) ents.forEach(function(e){ if (e.hidden || e.fly) return; var d = Math.hypot(P.x - e.x, P.y - e.y); if (d < e.r && d < best) { best = d; focusEnt = e; } });
+  if (!inputLock) ents.forEach(function(e){ if (e.hidden || e.fly || e.run || (e.flee && e.fi < e.flee.length - 1)) return; var d = Math.hypot(P.x - e.x, P.y - e.y); if (d < e.r && d < best) { best = d; focusEnt = e; } });
   var act = $("act");
   if (focusEnt) { act.textContent = focusEnt.label; act.style.display = "inline-flex"; } else act.style.display = "none";
 }
@@ -346,11 +413,22 @@ function render(now){
   cx.setTransform(DPR*SC,0,0,DPR*SC, DPR*(VW/2 - cam.x*SC + sx), DPR*(VH/2 - cam.y*SC));
   var bg = IMG[W.bg]; if (bg.complete) cx.drawImage(bg, 0, 0, MW, MH);
   ents.forEach(function(e){ if (e.hidden || e.fly) return; if (e.need && !e.used) ring(e.x, e.y, e.item ? 70 : 62, t); else if (e.final) ring(e.x, e.y, 80, t, "rgba(77,198,235,.9)"); });
+  // آثار الأقدام
+  var fp = FOOT[W.id]; if (fp && W.id !== "star") { cx.fillStyle = "rgba(255,215,106," + (.35 + .2*Math.sin(t*3)) + ")"; var cnt = 0;
+    for (var i = 0; i < fp.length - 1; i++) { var a0 = fp[i], a1 = fp[i+1], sl = Math.hypot(a1[0]-a0[0], a1[1]-a0[1]), nn = Math.floor(sl/70);
+      for (var j = 0; j < nn; j++) { var u = j/nn, px = a0[0] + (a1[0]-a0[0])*u, py = a0[1] + (a1[1]-a0[1])*u, nx2 = -(a1[1]-a0[1])/sl, ny2 = (a1[0]-a0[0])/sl, side = (cnt++ % 2) ? 1 : -1;
+        cx.beginPath(); cx.ellipse(px + nx2*12*side, py + ny2*12*side, 9, 5, Math.atan2(a1[1]-a0[1], a1[0]-a0[0]), 0, 7); cx.fill(); } } }
+  puffs.forEach(function(p){ cx.fillStyle = "rgba(255,240,210," + (.35*(1 - p.t/.6)) + ")"; cx.beginPath(); cx.arc(p.x, p.y, 8 + p.t*30, 0, 7); cx.fill(); });
   if (hintPing) { var hp = hintPing; ring(hp.x, hp.y, 110 + 20*Math.sin(t*6), t, "rgba(255,255,255,.95)"); }
-  var list = ents.filter(function(e){ return !e.hidden && e.spr; }).map(function(e){ return {y:e.y, f:function(){ drawSpr(e.spr, e.x, e.y, e.h, e.x > P.x ? -1 : 1, e.fly ? 0 : Math.sin(t*2 + e.x)*2); }}; });
+  var list = ents.filter(function(e){ return !e.hidden && e.spr; }).map(function(e){ return {y:e.y, f:function(){ var dd = e.run ? e.dir : (e.x > P.x ? -1 : 1);
+    drawSpr(e.spr, e.x, e.y, e.h, dd, e.fly ? 0 : (e.run ? -Math.abs(Math.sin(t*14))*10 : Math.sin(t*2 + e.x)*2)); }}; });
   list.push({y:M.y, f:function(){ drawSpr("spr_mishari", M.x, M.y, 128, M.dir, 0); }});
   list.push({y:P.y, f:function(){ drawSpr("det_" + G.color, P.x, P.y, 150, P.dir, P.moving ? -Math.abs(Math.sin(P.t*10))*8 : 0); }});
   list.sort(function(a,b){ return a.y - b.y; }).forEach(function(o){ o.f(); });
+  ents.forEach(function(e){ if (e.hidden || !e.spr || !e.need || e.used || e.item || e.run) return; var by = e.y - e.h - 26 + Math.sin(t*4)*5;
+    cx.fillStyle = "#ffd76a"; cx.beginPath(); cx.arc(e.x, by, 20, 0, 7); cx.fill(); cx.fillStyle = "#10243D"; cx.font = "900 30px Tajawal"; cx.textAlign = "center"; cx.fillText("!", e.x, by + 11); });
+  ents.forEach(function(e){ if (!e.look || e.done || e.hidden) return; cx.font = "30px sans-serif"; cx.textAlign = "center"; cx.globalAlpha = .55 + .35*Math.sin(t*3 + e.x); cx.fillText("🔍", e.x, e.y - 30); cx.globalAlpha = 1; });
+  dust.forEach(function(d){ cx.fillStyle = "rgba(255,236,180," + (.18 + .15*Math.sin(d.a*2)) + ")"; cx.beginPath(); cx.arc(d.x, d.y, 2.2, 0, 7); cx.fill(); });
   // الخريطة الصغيرة
   var mw = mini.width, mh = mini.height; mx.setTransform(1,0,0,1,0,0);
   if (bg.complete) mx.drawImage(bg, 0, 0, mw, mh);
@@ -397,6 +475,34 @@ $("hintBtn").onclick = function(){
   $("h3").onclick = function(){ closeOv(); inputLock = false; };
 };
 
+
+/* ---------- لوح الأدلة ---------- */
+function decide(){ return (G.evDone ? Promise.resolve() : evidence()).then(openChart); }
+function evidence(){
+  return say("s_ev").then(function(){ return new Promise(function(res){
+    var cards = STEPCLUES[G.step].filter(function(k){ return G.clues.indexOf(k) >= 0; }), place = {}, sel = null;
+    var SL = {t:"⛵ يحدد المركب (الأيام)", d:"🪐 يحدد المحطة (البُعد عن الشمس)", x:"✗ دليل مشكوك فيه"};
+    var WHY = {t:"هذا الدليل يقارن الأيام، فهو يحدد المركب.", d:"هذا الدليل يقارن البُعد عن الشمس، فهو يحدد المحطة.", x:"هذا ظنّ بلا قياس! عطارد أقرب الكواكب إلى الشمس، فالمرجانة ليست الأبعد. نتحقق بالحبل قبل أن نصدّق."};
+    function cardH(k){ var w = WHO[L[k][0]]; return '<div class="card' + (sel === k ? " sel" : "") + '" data-k="' + k + '"><b>' + w.n + ':</b> ' + esc(lineText(k)) + '</div>'; }
+    function draw(msg, cls){
+      var free = cards.filter(function(k){ return !place[k]; });
+      openOv('<h2>🧵 لوح الأدلة</h2><p>اضغط الدليل ثم اضغط الخانة المناسبة له.</p>' +
+        '<div>' + free.map(cardH).join("") + '</div>' +
+        '<div class="ev">' + ["t","d"].concat(G.step === 3 ? ["x"] : []).map(function(t){ return '<div class="slot' + (t === "x" ? " x" : "") + '" data-s="' + t + '"><h4>' + SL[t] + '</h4>' +
+          cards.filter(function(k){ return place[k] === t; }).map(function(k){ return '<div class="card" style="cursor:default">' + esc(lineText(k)) + '</div>'; }).join("") + '</div>'; }).join("") + '</div>' +
+        '<div class="fb ' + (cls||"") + '">' + (msg||"") + '</div><div class="row">' + (free.length ? '' : '<button class="btn gold" id="evok">إلى طاولة الخرائط ←</button>') + '</div>');
+      [].forEach.call(document.querySelectorAll(".card[data-k]"), function(c){ c.onclick = function(){ sel = c.dataset.k; draw(msg, cls); }; });
+      [].forEach.call(document.querySelectorAll(".slot"), function(sl){ sl.onclick = function(){ if (!sel) { draw("اختر دليلًا أولًا.", "no"); return; }
+        var t = CLUEDEF[sel], want = sl.dataset.s;
+        if (t === want) { place[sel] = t; var m = WHY[t]; sel = null; draw(m, "ok"); }
+        else { if (t === "x" || want === "x") G.tot.d++; else if (t === "d") G.tot.d++; else G.tot.t++;
+          var m2 = t === "x" ? "تمهّل! هل قاس مشاري بالحبل؟ هذا ظنّ، ضعه حيث يستحق." : "ليس هنا. " + WHY[t]; sel = null; draw(m2, "no"); } }; });
+      if ($("evok")) $("evok").onclick = function(){ G.evDone = true; closeOv(); res(); };
+    }
+    draw();
+  }); });
+}
+
 /* ---------- طاولة الخرائط ---------- */
 var CH = null;
 var OX = .508, OY = .478, KR = .045;
@@ -417,7 +523,12 @@ function openChart(){
     $("back").onclick = function(){ closeOv(); CH = null; inputLock = false; res(); };
     $("sail").onclick = function(){ sailGo(); };
     var c = $("chart");
+    c.onpointermove = function(e){ if (!CH.drag) return; var r = c.getBoundingClientRect(); CH.drag.x = e.clientX - r.left; CH.drag.y = e.clientY - r.top; };
+    c.onpointerup = function(e){ if (!CH.drag) return; var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, hit = null;
+      s.show.forEach(function(id){ var p = stPos(id, r.width, r.height); if (Math.hypot(x - p.x, y - p.y) < Math.max(34, r.height*.06)) hit = id; });
+      CH.drag = null; if (hit) { CH.anim = {id:hit, t:1, n:STATIONS[hit].k}; G.measured[hit] = 1; sfx("fx_lantern.mp3"); buzz(30); } upd(); };
     c.onpointerdown = function(e){ var r = c.getBoundingClientRect(), x = (e.clientX - r.left), y = (e.clientY - r.top), best = null;
+      if (CH.rope && Math.hypot(x - r.width*OX, y - r.height*OY) < r.height*.09) { CH.drag = {x:x, y:y}; CH.anim = null; c.setPointerCapture(e.pointerId); return; }
       s.show.forEach(function(id){ var p = stPos(id, r.width, r.height); if (Math.hypot(x - p.x, y - p.y) < Math.max(34, r.height*.06)) best = id; });
       if (!best) return;
       if (CH.rope) { CH.anim = {id:best, t:0, n:0}; G.measured[best] = 1; }
@@ -425,7 +536,7 @@ function openChart(){
       upd(); };
     function upd(){
       $("sail").disabled = !(CH.ship && CH.st);
-      $("chs").textContent = CH.rope ? "اضغط على محطة لتقيس بُعد كوكبها عن الشمس" : ((CH.st ? "الوجهة: " + stN(CH.st) : "اضغط على المحطة التي ستبحر إليها") + (CH.ship ? " · المركب: " + SHIPS[CH.ship] : ""));
+      $("chs").textContent = CH.rope ? "اسحب الحبل من الشمس إلى المحطة (أو اضغط المحطة)" : ((CH.st ? "الوجهة: " + stN(CH.st) : "اضغط على المحطة التي ستبحر إليها") + (CH.ship ? " · المركب: " + SHIPS[CH.ship] : ""));
     }
     upd(); if (!G.toldChart) { G.toldChart = 1; inputLock = true; say("s_mo3"); }
     requestAnimationFrame(drawChart);
@@ -444,6 +555,11 @@ function drawChart(now){
   g.font = "700 " + Math.round(h*.04) + "px Tajawal"; g.textAlign = "center"; g.fillStyle = "#fff";
   g.fillText("الشمس", ox, oy + h*.075);
   // الحبل
+  if (CH.drag) { var dx = CH.drag.x - ox, dy = CH.drag.y - oy, L2 = Math.hypot(dx, dy), unit = KR*h, nk = Math.floor(L2/unit);
+    g.strokeStyle = "#d9b98a"; g.lineWidth = 4; g.beginPath(); g.moveTo(ox, oy); g.lineTo(CH.drag.x, CH.drag.y); g.stroke();
+    for (var q = 1; q <= nk; q++) { g.fillStyle = "#7a4e26"; g.beginPath(); g.arc(ox + dx*q*unit/L2, oy + dy*q*unit/L2, 6, 0, 7); g.fill(); }
+    if (nk !== CH.lastK) { CH.lastK = nk; if (nk) sfx("fx_lantern.mp3"); }
+    g.fillStyle = "#ffd76a"; g.font = "700 " + Math.round(h*.045) + "px Tajawal"; g.fillText(ar(nk) + " عُقد", CH.drag.x, CH.drag.y - 16); }
   if (CH.anim) { var a = CH.anim, p = stPos(a.id, w, h), k = STATIONS[a.id].k; a.t = Math.min(1, a.t + .02);
     var ex = ox + (p.x - ox)*a.t, ey = oy + (p.y - oy)*a.t;
     g.strokeStyle = "#d9b98a"; g.lineWidth = 4; g.beginPath(); g.moveTo(ox, oy); g.lineTo(ex, ey); g.stroke();
@@ -471,8 +587,8 @@ function sailGo(){
   $("sail").disabled = true; $("back").disabled = true;
   CH.voy = {ship:ship, to:st, t:FAST ? .99 : 0, days:d[ship], cb:function(){
     G.days += d[ship]; renderHud(); var res = CH.res;
-    if (okShip && okSt) { closeOv(); CH = null; say("s_ok1").then(function(){ arrive(); res(); }); return; }
-    G.wrong++; var trap = false;
+    if (okShip && okSt) { G.gap = Math.max(.08, G.gap - .25); renderHud(); closeOv(); CH = null; say("s_ok1").then(function(){ arrive(); res(); }); return; }
+    G.wrong++; G.gap = Math.min(1, G.gap + .1); renderHud(); var trap = false;
     if (!okSt) { G.err.d++; G.tot.d++; var c = $("chart").getBoundingClientRect(), yp = youPos(c.width, c.height), near = null, nd = 1e9;
       s.show.forEach(function(id){ var q = stPos(id, c.width, c.height), dd = Math.hypot(q.x - yp.x, q.y - yp.y); if (dd < nd) { nd = dd; near = id; } });
       if (near === st && st !== s.to && G.step > 1) { trap = true; G.tot.trap++; } }
@@ -489,7 +605,7 @@ function arrive(){
   var go = function(){
     G.stars[G.step] = Math.max(G.stars[G.step] || 0, st); renderHud(); setRank(G.step);
     G.extra = G.err.d ? "dist" : (G.err.t ? "time" : "hard");
-    G.oldClues = G.clues.slice(); G.step++; G.wrong = 0; G.hint = false; G.seen = {}; G.toldDone = false; G.measured = {}; G.err = {d:0,t:0};
+    G.oldClues = G.clues.slice(); G.evDone = false; G.pieces = 0; G.step++; G.wrong = 0; G.hint = false; G.seen = {}; G.toldDone = false; G.measured = {}; G.err = {d:0,t:0};
     if (STEPS[G.step]) { var V = STEPS[G.step].V; if (G.extra === "hard") { var bi = 0, bs = 1e9; V.forEach(function(v, i){ var vals = Object.keys(v).map(function(k){ return v[k]; }).sort(function(a,b){ return a-b; }), sp = 1e9;
         for (var j = 1; j < vals.length; j++) sp = Math.min(sp, vals[j] - vals[j-1]); if (sp < bs) { bs = sp; bi = i; } }); G.v = bi; } else G.v = Math.floor(Math.random()*V.length); }
     saveG();
@@ -508,16 +624,26 @@ function mastery(){
       else { G.tot.mastery++; $("fb").className = "fb no"; $("fb").textContent = "قارن العددين: أيهما أكبر؟ الأكبر أطول رحلة."; } }; });
   }); });
 }
+function glimpse(id){
+  var G2 = { ship:{from:[900,420], pts:[[1300,390],[1720,360]]}, pearl:{from:[2080,800], pts:[[2300,720],[2420,640]]}, shell:{from:[560,800], pts:[[300,760],[150,700]]} }[id];
+  if (!G2) return Promise.resolve();
+  var e = ent({id:"suhailRun", x:G2.from[0], y:G2.from[1], spr:"spr_suhail", h:160, label:"", r:0});
+  camOv = {x:G2.from[0], y:G2.from[1] - 60}; inputLock = true;
+  return sleep(900).then(function(){ return say("s_run"); }).then(function(){ return new Promise(function(res){ e.run = {pts:G2.pts, i:0, end:function(en){ en.hidden = true; res(); }}; }); })
+    .then(function(){ return sleep(400); }).then(function(){ camOv = null; ents = ents.filter(function(x){ return x !== e; }); });
+}
 function fadeTo(id){
   var c = $("cover"); c.style.background = "#000"; c.classList.add("show"); inputLock = true;
   setTimeout(function(){ loadWorld(id); c.classList.remove("show"); c.style.background = "";
-    var p = id === "star" ? Promise.resolve() : say("s_dock");
+    var p = id === "star" ? Promise.resolve() : (id === "pearl" ? say("s_nr").then(function(){ return glimpse(id); }) : glimpse(id)).then(function(){ return say("s_dock"); });
+    if (id === "shell") p = p.then(function(){ G.clues.push("s_mg3"); return say("s_mg3"); });
     if (id !== "star") p = p.then(function(){ return say(G.extra === "dist" ? "s_xd" : (G.extra === "time" ? "s_xt" : "s_xh")); });
     p.then(function(){ inputLock = false; }); }, FAST ? 20 : 700);
 }
 
 /* ---------- الذروة ---------- */
 function climax(){
+  buzz([100,50,100]);
   return say("s_su2").then(finalRiddle).then(function(){
     var c = $("cover"); c.style.backgroundImage = "url(" + A + "sc_climax.jpg)"; c.classList.add("show");
     return say("s_su3").then(function(){ return say("s_mi4"); }).then(function(){ return say("s_tw2"); });
@@ -715,7 +841,7 @@ function begin(){
       [].forEach.call(document.querySelectorAll("[data-c]"), function(b){ b.onclick = function(){ G.color = b.dataset.c; [].forEach.call(document.querySelectorAll("[data-c]"), function(x){ x.classList.toggle("sel", x === b); }); }; });
       $("cc").onclick = function(){ closeOv(); res(); };
     });
-  }).then(function(){ $("cover").classList.remove("show"); startPlay("ship"); return say("s_mi1"); }).then(function(){ return say("s_mo1"); }).then(function(){ inputLock = false; });
+  }).then(function(){ $("cover").classList.remove("show"); startPlay("ship"); return say("s_mi1"); }).then(function(){ return glimpse("ship"); }).then(function(){ return say("s_mo1"); }).then(function(){ inputLock = false; });
 }
 function startPlay(id){
   loadWorld(id); $("hud").style.display = "flex"; $("mini").style.display = "block"; $("joy").style.display = "block"; renderHud();
@@ -725,7 +851,7 @@ resize(); requestAnimationFrame(loop); setRank(0); renderHud(); intro();
 
 /* أدوات الفحص */
 window.SH = { G:G, P:P, ents:function(){ return ents; }, world:function(){ return W && W.id; }, lock:function(){ return inputLock; },
-  extra:function(){ return G.extra; }, tot:function(){ return G.tot; },
+  cdef:CLUEDEF, extra:function(){ return G.extra; }, tot:function(){ return G.tot; },
   tp:function(id){ var e = getEnt(id); P.x = e.x; P.y = e.y + 20; }, use:function(id){ useEnt(getEnt(id)); }, ans:function(){ var s = STEPS[G.step]; return {ship:s.ans(boardDays()), st:s.to}; },
   walkable:function(x,y){ return walkable(W,x,y); },
   stp:function(id){ var c = $("chart").getBoundingClientRect(), p = stPos(id, c.width, c.height); return [c.left + p.x, c.top + p.y]; } };
