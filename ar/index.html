@@ -83,6 +83,22 @@ body.big{font-size:22px}
 .evc{text-align:right;background:#fff;border:2px solid #cdbb8f;border-radius:12px;padding:6px 8px;cursor:pointer;font-family:inherit;color:#10243D;display:flex;flex-direction:column;gap:2px}
 .evc .en{font-size:12px;font-weight:800;color:#168C93}.evc b{font-size:14px}.evc small{font-size:12px;color:#3b4a60;line-height:1.4}
 .evc.on{border-color:#10243D;background:#ffe9a8;box-shadow:0 0 0 3px rgba(212,179,106,.5)}
+.claim .cw{display:inline-block;border-radius:6px;padding:0 2px;transition:.15s}
+.claim:not(.solved) .cw{animation:cwj 3s infinite}.claim:not(.solved) .cw:nth-child(3n){animation-delay:.7s}.claim:not(.solved) .cw:nth-child(4n){animation-delay:1.6s}
+@keyframes cwj{0%,92%,100%{transform:none;opacity:1}94%{transform:translateX(2px);opacity:.6}96%{transform:translateX(-2px)}}
+.claim.lensing{outline:3px dashed #ffd76a;outline-offset:3px;cursor:zoom-in}.claim.lensing .cw{cursor:pointer;background:rgba(255,215,106,.12)}
+.claim.lensing .cw:hover,.claim.lensing .cw:focus{background:#ffd76a;color:#10243D;transform:scale(1.12)}
+.cw.fixed{background:#2f8a78;color:#fff;padding:0 6px;animation:none}
+.wit{background:#fff8e6;border:2px solid #e2d3ad;border-radius:14px;padding:8px 10px;margin:8px 0}.wit>b{display:block;color:#10243D}.wit>small{color:#3b4a60}
+.wits{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.wp{position:relative;width:86px;background:#10243D;color:#F7F0E3;border:3px solid #556b8c;border-radius:16px;padding:6px 4px;cursor:pointer;font:700 14px inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+.wp img{width:48px;height:48px;object-fit:contain;pointer-events:none}.wp i{position:absolute;top:-8px;left:-8px;font-style:normal;background:#2f8a78;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:13px}
+.wp:not(.heard){animation:wpp 1.4s ease-in-out infinite}@keyframes wpp{50%{box-shadow:0 0 0 6px rgba(255,215,106,.45)}}
+.wp.heard{border-color:#2f8a78}.wp.talk{border-color:#ffd76a;box-shadow:0 0 14px #ffd76a}.wp.talk img{animation:wpt .5s ease-in-out infinite alternate}@keyframes wpt{to{transform:scale(1.12)}}
+.bubble{display:flex;gap:8px;align-items:center;background:#fff;border:2px solid #10243D;border-radius:14px;padding:8px 10px;font-size:16px;font-weight:700;color:#10243D;line-height:1.6}.bubble img{width:40px;height:40px;flex:none}
+.evnote{background:#e9f7f2;border:2px solid #2f8a78;border-radius:12px;padding:8px 10px;margin:6px 0;color:#10243D;font-size:15px}
+.hallact{gap:8px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.claim .cw,.wp,.wp.talk img{animation:none!important}}
 .evq details{background:#fff;border-radius:10px;padding:4px 8px;margin:4px 0}
 .orbits{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;direction:ltr}.orb{width:calc(90px + var(--j)*12px);min-height:110px;border-radius:50% 50% 14px 14px;border:2px solid #4DC6EB;background:#081426;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 14px "Tajawal"}
 .orb.sel,.li.sel{box-shadow:0 0 0 4px #ffd76a}.list{display:flex;flex-direction:column;gap:6px}.li{background:#fff;border:2px solid #d8c9a6;border-radius:12px;padding:10px;text-align:right;font:700 17px "Tajawal";cursor:pointer;color:#10243D}
@@ -163,10 +179,10 @@ details.ev{background:#fff;border-radius:12px;padding:6px 10px;margin:6px 0;bord
 <button class="btn ghost" id="skip" style="color:#fff;border-color:#fff">تخطَّ ⏭</button>
 <div class="ov" id="ov"><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
 
-<script src="orbits/data.js?v=44"></script>
+<script src="orbits/data.js?v=46"></script>
 <script src="orbits/engine.js?v=44"></script>
-<script src="orbits/missions.js?v=44"></script>
-<script src="orbits/vo_list.js?v=44"></script>
+<script src="orbits/missions.js?v=46"></script>
+<script src="orbits/vo_list.js?v=46"></script>
 <script src="orbits/audio.js?v=44"></script>
 <script src="orbits/art.js?v=44"></script>
 <script>addEventListener("resize", resize); start();
