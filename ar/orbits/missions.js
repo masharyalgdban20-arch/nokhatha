@@ -332,28 +332,51 @@ function mPred(practiceMode){
 }
 
 /* ========== قاعة التحقيق العلمي ========== */
+var EV_Q = {1:"أين يقع كل كوكب بالترتيب من الشمس؟", 2:"كم يبعد كل كوكب عن الشمس؟", 3:"كم يومًا يحتاج كل كوكب ليكمل دورة حول الشمس؟", 4:"ماذا شاهدنا عندما قارنّا كوكبين يتحركان في محطة الرصد؟", 5:"كيف يتغير زمن الدورة كلما زاد بُعد الكوكب؟"};
+function hallGuide(){
+  return new Promise(function(res){
+    openOv(mHead("🔍", "كيف تعمل طاولة التحقيق؟", "مُشوِّش سيقول لك جُملًا عن الكواكب. بعضها صحيح وبعضها خاطئ. أنت المحقق!") +
+      '<ol class="hg">' +
+      '<li><b>اقرأ الادعاء</b><small>الجملة التي قالها مُشوِّش.</small></li>' +
+      '<li><b>احكم عليه</b><small>هل هو صحيح ✓ أم خاطئ ✗؟ إن كان خاطئًا فاختر الجملة الصحيحة.</small></li>' +
+      '<li><b>اختر الدليل الداعم</b><small>الدليل الداعم هو الدليل الذي <u>يثبت حكمك</u>. اسأل نفسك: عن أيّ شيء يتحدث الادعاء؟ مسافات؟ أزمنة؟ أم العلاقة بينهما؟ ثم اختر الدليل الذي يتحدث عن الشيء نفسه.</small></li>' +
+      '<li><b>تحقّق</b><small>اضغط «تحقّق من قراري».</small></li></ol>' +
+      '<div class="hex"><b>🧭 مثال محلول (للتوضيح فقط):</b><p>الادعاء: «الأرض أقرب إلى الشمس من المريخ».</p>' +
+      '<p>الحكم: ✓ صحيح. الدليل الداعم: <b>الدليل ٢: بيانات بُعد الكواكب عن الشمس</b>؛ لأن الادعاء يتحدث عن <u>المسافة</u> (الأرض ١٥٠ مليون كم، والمريخ ٢٢٨ مليون كم).</p>' +
+      '<p class="no2">لو اخترت الدليل ٣ (أزمنة الدوران) لكان خطأً؛ لأنه لا يتحدث عن المسافة.</p></div>' +
+      '<div class="row"><button class="btn gold" id="hgGo">فهمت، لنبدأ التحقيق</button></div>');
+    $("hgGo").onclick = res;
+  });
+}
 function mHall(practiceMode){
-  return say("h1").then(function(){ return new Promise(function(res){
+  return say("h1").then(hallGuide).then(function(){ return new Promise(function(res){
     var i = 0, claims = OD.CLAIMS, st = {err:0};
     function show(){
       if (i >= claims.length) { closeOv(); S.hall = true; (practiceMode ? Promise.resolve() : award("hall", null, null)).then(res); return; }
       var c = claims[i], verdict = null, fix = c.ok ? 0 : null, ev = null, open = false;
       function draw(msg, cls){
-        openOv(mHead("🔍", "طاولة التحقيق", "الادعاء " + ar(i + 1) + " من " + ar(claims.length)) +
+        var stepNow = verdict === null ? 2 : (verdict === false && fix === null ? 3 : (ev === null ? 4 : 5));
+        function li(n, html){ return '<li class="' + (n < stepNow ? "ok" : n === stepNow ? "now" : "") + '">' + html + '</li>'; }
+        openOv(mHead("🔍", "طاولة التحقيق", "الادعاء " + ar(i + 1) + " من " + ar(claims.length) + ' · <button class="btn ghost small" id="hgHelp">❓ كيف أحقق؟</button>') +
           '<div class="claim"><img src="' + OD.WHO.mush.av + '" alt="مُشوِّش"><p>«' + c.t + '»</p></div>' +
-          '<ol class="steps"><li>اقرأ الادعاء.</li><li><button class="btn ghost small" id="ob">📒 افحص الأدلة في الدفتر</button>' + (open ? '<div class="evq">' + [1,2,3,4,5].map(function(n){ return '<details><summary>الدليل ' + ar(n) + ': ' + OD.EVIDENCE[n].n + '</summary>' + evidenceBody(n) + '</details>'; }).join("") + '</div>' : '') + '</li>' +
-          '<li>حكمك: <span class="seg"><button class="btn' + (verdict === true ? " on" : "") + '" data-v="1">✓ صحيح</button><button class="btn' + (verdict === false ? " on" : "") + '" data-v="0">✗ خاطئ</button></span></li>' +
-          (verdict === false ? '<li>اختر التصحيح: ' + (c.fix || ["الادعاء صحيح"]).map(function(f, j){ return '<button class="btn opt2' + (fix === j ? " on" : "") + '" data-f="' + j + '">' + f + '</button>'; }).join("") + '</li>' : '') +
-          '<li>الدليل الذي يدعم قرارك: <span class="seg wrap">' + [1,2,3,4,5].map(function(n){ return '<button class="btn' + (ev === n ? " on" : "") + '" data-e="' + n + '">الدليل ' + ar(n) + '</button>'; }).join("") + '</span></li></ol>' +
+          '<ol class="steps hs">' +
+          li(1, '<b>اقرأ الادعاء</b> بتمعّن: عن أيّ شيء يتحدث؟') +
+          li(2, '<b>احكم:</b> هل الادعاء صحيح أم خاطئ؟ <span class="seg"><button class="btn' + (verdict === true ? " on" : "") + '" data-v="1">✓ صحيح</button><button class="btn' + (verdict === false ? " on" : "") + '" data-v="0">✗ خاطئ</button></span>') +
+          (verdict === false ? li(3, '<b>صحّح الادعاء:</b> اختر الجملة الصحيحة. ' + (c.fix || []).map(function(f, j){ return '<button class="btn opt2' + (fix === j ? " on" : "") + '" data-f="' + j + '">' + f + '</button>'; }).join("")) : '') +
+          li(4, '<b>اختر الدليل الداعم:</b> أيّ دليل يثبت حكمك؟ اختر الدليل الذي يتحدث عن موضوع الادعاء نفسه.' +
+            '<div class="evpick">' + [1,2,3,4,5].map(function(n){ return '<button class="evc' + (ev === n ? " on" : "") + '" data-e="' + n + '"><span class="en">الدليل ' + ar(n) + '</span><b>' + OD.EVIDENCE[n].n + '</b><small>يجيب عن: ' + EV_Q[n] + '</small></button>'; }).join("") + '</div>' +
+            '<button class="btn ghost small" id="ob">📒 ' + (open ? "أخفِ" : "اعرض") + ' تفاصيل الأدلة من الدفتر</button>' + (open ? '<div class="evq">' + [1,2,3,4,5].map(function(n){ return '<details><summary>الدليل ' + ar(n) + ': ' + OD.EVIDENCE[n].n + '</summary>' + evidenceBody(n) + '</details>'; }).join("") + '</div>' : '')) +
+          '</ol>' +
           '<div class="row"><button class="btn gold" id="chk"' + (verdict === null || ev === null || (verdict === false && fix === null) ? " disabled" : "") + '>تحقّق من قراري</button></div><div class="fb ' + (cls||"") + '" id="mFb">' + (msg||"") + '</div>');
+        $("hgHelp").onclick = function(){ hallGuide().then(function(){ draw(msg, cls); }); };
         $("ob").onclick = function(){ open = !open; draw(); };
         [].forEach.call(document.querySelectorAll("[data-v]"), function(b){ b.onclick = function(){ verdict = b.dataset.v === "1"; fix = verdict ? 0 : null; draw(); }; });
         [].forEach.call(document.querySelectorAll("[data-f]"), function(b){ b.onclick = function(){ fix = +b.dataset.f; draw(); }; });
         [].forEach.call(document.querySelectorAll("[data-e]"), function(b){ b.onclick = function(){ ev = +b.dataset.e; draw(); }; });
         $("chk").onclick = function(){
           var okV = verdict === c.ok, okF = c.ok || fix === c.fk, okE = ev === c.ev, ok = okV && okF && okE;
-          var why = !okV ? "راجع الحكم: قارن الادعاء بما في الدليل." : (!okF ? "الحكم صحيح، لكن التصحيح لا يتفق مع الدليل." : "الحكم صحيح، لكن الدليل الذي اخترته لا يتحدث عن هذا الموضوع.");
-          feedback("evid", ok, st, [why, why + " الدليل ٢ للمسافات، والدليل ٣ لأزمنة الدوران، والدليل ٤ لمشاهدات الرصد المعزّز، والدليل ٥ للعلاقة بينهما."], "✓ قرار علمي مدعوم بالدليل!").then(function(r){
+          var why = !okV ? "راجع الحكم: قارن الادعاء بما في الأدلة." : (!okF ? "الحكم صحيح، لكن التصحيح لا يتفق مع الأدلة." : "الحكم صحيح 👍 لكن الدليل الذي اخترته لا يتحدث عن موضوع هذا الادعاء. اقرأ «يجيب عن» في كل دليل.");
+          feedback("evid", ok, st, [why, why + " الدليل ٢ للمسافات، والدليل ٣ لأزمنة الدوران، والدليل ٤ لمشاهدات الرصد المعزّز، والدليل ٥ للعلاقة بين البُعد وزمن الدورة."], "✓ قرار علمي مدعوم بالدليل!").then(function(r){
             if (r) setTimeout(function(){ i++; show(); }, FAST ? 10 : 1200);
             else { var m = $("mFb").innerHTML; if (st.renew) { st.renew = false; verdict = null; ev = null; fix = null; m = "حاول من جديد بعد التدريب."; } draw(m, "no"); } });
         };
