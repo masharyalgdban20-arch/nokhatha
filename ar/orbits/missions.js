@@ -332,20 +332,17 @@ function mPred(practiceMode){
 }
 
 /* ========== قاعة التحقيق العلمي ========== */
-var EV_Q = {1:"أين يقع كل كوكب بالترتيب من الشمس؟", 2:"كم يبعد كل كوكب عن الشمس؟", 3:"كم يومًا يحتاج كل كوكب ليكمل دورة حول الشمس؟", 4:"ماذا شاهدنا عندما قارنّا كوكبين يتحركان في محطة الرصد؟", 5:"كيف يتغير زمن الدورة كلما زاد بُعد الكوكب؟"};
+/* ========== طاولة التحقيق: الكواكب تشهد + العدسة تكشف الكلمة الكاذبة ========== */
 function hallGuide(){
   return new Promise(function(res){
-    openOv(mHead("🔍", "كيف تعمل طاولة التحقيق؟", "مُشوِّش سيقول لك جُملًا عن الكواكب. بعضها صحيح وبعضها خاطئ. أنت المحقق!") +
+    openOv(mHead("🔍", "كيف تعمل طاولة التحقيق؟", "مُشوِّش سيقول جُملًا عن الكواكب. بعضها صادق وبعضها فيه كلمة كاذبة!") +
       '<ol class="hg">' +
-      '<li><b>اقرأ الادعاء</b><small>الجملة التي قالها مُشوِّش.</small></li>' +
-      '<li><b>احكم عليه</b><small>هل هو صحيح ✓ أم خاطئ ✗؟ إن كان خاطئًا فاختر الجملة الصحيحة.</small></li>' +
-      '<li><b>اختر الدليل الداعم</b><small>الدليل الداعم هو الدليل الذي <u>يثبت حكمك</u>. اسأل نفسك: عن أيّ شيء يتحدث الادعاء؟ مسافات؟ أزمنة؟ أم العلاقة بينهما؟ ثم اختر الدليل الذي يتحدث عن الشيء نفسه.</small></li>' +
-      '<li><b>تحقّق</b><small>اضغط «تحقّق من قراري».</small></li></ol>' +
-      '<div class="hex"><b>🧭 مثال محلول (للتوضيح فقط):</b><p>الادعاء: «الأرض أقرب إلى الشمس من المريخ».</p>' +
-      '<p>الحكم: ✓ صحيح. الدليل الداعم: <b>الدليل ٢: بيانات بُعد الكواكب عن الشمس</b>؛ لأن الادعاء يتحدث عن <u>المسافة</u> (الأرض ١٥٠ مليون كم، والمريخ ٢٢٨ مليون كم).</p>' +
-      '<p class="no2">لو اخترت الدليل ٣ (أزمنة الدوران) لكان خطأً؛ لأنه لا يتحدث عن المسافة.</p></div>' +
-      '<div class="row"><button class="btn gold" id="hgGo">فهمت، لنبدأ التحقيق</button>' + (window.AUD && AUD.has("hall_g") ? '<button class="btn ghost" id="hgVo">🔊 استمع</button>' : '') + '</div>');
-    if (window.AUD) { AUD.voice("hall_g"); if ($("hgVo")) $("hgVo").onclick = function(){ AUD.voice("hall_g"); }; }
+      '<li><b>👂 استمع إلى شهود الكواكب</b><small>اضغط كل كوكب ليخبرك ببُعده عن الشمس وزمن دورته.</small></li>' +
+      '<li><b>🔍 اكشف الكلمة الكاذبة بالعدسة</b><small>إن كان كلام مُشوِّش يخالف الشهود، شغّل العدسة واضغط الكلمة الكاذبة.</small></li>' +
+      '<li><b>✓ أو صدّق الكلام</b><small>إن اتفق كلامه مع الشهود، اضغط «الكواكب تؤكد كلامه».</small></li></ol>' +
+      '<div class="hex"><b>🧭 مثال:</b><p>مُشوِّش: «الأرض أبعد عن الشمس من المريخ».</p><p>الأرض تشهد: ١٥٠ مليون كم. المريخ يشهد: ٢٢٨ مليون كم.</p><p>إذن كلمة <u>«أبعد»</u> كاذبة، والصحيح: الأرض <b>أقرب</b> إلى الشمس من المريخ.</p></div>' +
+      '<div class="row"><button class="btn gold" id="hgGo">فهمت، لنبدأ التحقيق</button>' + (window.AUD && AUD.has("hall_g2") ? '<button class="btn ghost" id="hgVo">🔊 استمع</button>' : '') + '</div>');
+    if (window.AUD) { AUD.voice("hall_g2"); if ($("hgVo")) $("hgVo").onclick = function(){ AUD.voice("hall_g2"); }; }
     $("hgGo").onclick = function(){ if (window.AUD) AUD.stopVoice(); res(); };
   });
 }
@@ -354,35 +351,52 @@ function mHall(practiceMode){
     var i = 0, claims = OD.CLAIMS, st = {err:0};
     function show(){
       if (i >= claims.length) { closeOv(); S.hall = true; (practiceMode ? Promise.resolve() : award("hall", null, null)).then(res); return; }
-      var c = claims[i], verdict = null, fix = c.ok ? 0 : null, ev = null, open = false;
+      var c = claims[i], heard = {}, lens = false, solved = false, say1 = null, auto = i === 0;
+      /* تقسيم الادعاء: الكلمة الكاذبة قطعة واحدة، والباقي كلمات */
+      var toks = [], t = c.t;
+      if (!c.ok) { var k = t.indexOf(c.w); t.slice(0, k).split(" ").forEach(function(x){ if (x) toks.push({x:x}); }); toks.push({x:c.w, lie:true}); t.slice(k + c.w.length).split(" ").forEach(function(x){ if (x) toks.push({x:x}); }); }
+      else t.split(" ").forEach(function(x){ if (x) toks.push({x:x}); });
+      function allHeard(){ return c.pl.every(function(id){ return heard[id]; }); }
       function draw(msg, cls){
-        var stepNow = verdict === null ? 2 : (verdict === false && fix === null ? 3 : (ev === null ? 4 : 5));
-        function li(n, html){ return '<li class="' + (n < stepNow ? "ok" : n === stepNow ? "now" : "") + '">' + html + '</li>'; }
+        var ready = allHeard();
         openOv(mHead("🔍", "طاولة التحقيق", "الادعاء " + ar(i + 1) + " من " + ar(claims.length) + ' · <button class="btn ghost small" id="hgHelp">❓ كيف أحقق؟</button>') +
-          '<div class="claim"><img src="' + OD.WHO.mush.av + '" alt="مُشوِّش"><p>«' + c.t + '»</p></div>' +
-          '<ol class="steps hs">' +
-          li(1, '<b>اقرأ الادعاء</b> بتمعّن: عن أيّ شيء يتحدث؟') +
-          li(2, '<b>احكم:</b> هل الادعاء صحيح أم خاطئ؟ <span class="seg"><button class="btn' + (verdict === true ? " on" : "") + '" data-v="1">✓ صحيح</button><button class="btn' + (verdict === false ? " on" : "") + '" data-v="0">✗ خاطئ</button></span>') +
-          (verdict === false ? li(3, '<b>صحّح الادعاء:</b> اختر الجملة الصحيحة. ' + (c.fix || []).map(function(f, j){ return '<button class="btn opt2' + (fix === j ? " on" : "") + '" data-f="' + j + '">' + f + '</button>'; }).join("")) : '') +
-          li(4, '<b>اختر الدليل الداعم:</b> أيّ دليل يثبت حكمك؟ اختر الدليل الذي يتحدث عن موضوع الادعاء نفسه.' +
-            '<div class="evpick">' + [1,2,3,4,5].map(function(n){ return '<button class="evc' + (ev === n ? " on" : "") + '" data-e="' + n + '"><span class="en">الدليل ' + ar(n) + '</span><b>' + OD.EVIDENCE[n].n + '</b><small>يجيب عن: ' + EV_Q[n] + '</small></button>'; }).join("") + '</div>' +
-            '<button class="btn ghost small" id="ob">📒 ' + (open ? "أخفِ" : "اعرض") + ' تفاصيل الأدلة من الدفتر</button>' + (open ? '<div class="evq">' + [1,2,3,4,5].map(function(n){ return '<details><summary>الدليل ' + ar(n) + ': ' + OD.EVIDENCE[n].n + '</summary>' + evidenceBody(n) + '</details>'; }).join("") + '</div>' : '')) +
-          '</ol>' +
-          '<div class="row"><button class="btn gold" id="chk"' + (verdict === null || ev === null || (verdict === false && fix === null) ? " disabled" : "") + '>تحقّق من قراري</button></div><div class="fb ' + (cls||"") + '" id="mFb">' + (msg||"") + '</div>');
+          '<div class="claim' + (lens ? " lensing" : "") + (solved ? " solved" : "") + '"><img src="' + OD.WHO.mush.av + '" alt="مُشوِّش"><p>«' +
+            (solved && !c.ok ? c.good.replace(c.fix, '<span class="cw fixed">' + c.fix + '</span>') : toks.map(function(o, j){ return '<span class="cw' + (o.lie && solved ? " fixed" : "") + '" data-w="' + j + '">' + o.x + '</span>'; }).join(" ")) + '»</p></div>' +
+          '<div class="wit"><b>👂 شهود الكواكب</b>' + (ready ? '' : '<small>اضغط كل كوكب لتسمع شهادته</small>') + '<div class="wits">' +
+            c.pl.map(function(id){ var p = OD.pl(id); return '<button class="wp' + (heard[id] ? " heard" : "") + (say1 === id ? " talk" : "") + '" data-p="' + id + '"><img src="../assets/orbits/pl_' + id + '.webp" alt=""><span>' + p.n + '</span>' + (heard[id] ? '<i>✓</i>' : '') + '</button>'; }).join("") +
+          '</div>' + (say1 ? '<div class="bubble"><img src="../assets/orbits/pl_' + say1 + '.webp" alt="">' + OD.TESTIMONY[say1] + '</div>' : '') + '</div>' +
+          (solved ? '' : '<div class="row hallact"><button class="btn' + (lens ? " gold" : "") + '" id="lensB"' + (ready ? "" : " disabled") + '>🔍 ' + (lens ? "العدسة تعمل: اضغط الكلمة الكاذبة" : "شغّل العدسة") + '</button>' +
+            '<button class="btn" id="trueB"' + (ready ? "" : " disabled") + '>✓ الكواكب تؤكد كلامه</button></div>' +
+            (ready ? '' : '<p class="sub" style="text-align:center">استمع إلى كل الشهود أولًا.</p>')) +
+          '<div class="fb ' + (cls||"") + '" id="mFb">' + (msg||"") + '</div>' +
+          (solved ? '<div class="evnote">📒 الدليل الداعم: شهادة ' + c.pl.map(function(id){ return OD.pl(id).n; }).join(" و") + ' — <b>الدليل ' + ar(c.ev) + ': ' + OD.EVIDENCE[c.ev].n + '</b></div><div class="row"><button class="btn gold" id="nxt">' + (i + 1 < claims.length ? "الادعاء التالي ◀" : "إنهاء التحقيق") + '</button></div>' : ''));
         $("hgHelp").onclick = function(){ hallGuide().then(function(){ draw(msg, cls); }); };
-        $("ob").onclick = function(){ open = !open; draw(); };
-        [].forEach.call(document.querySelectorAll("[data-v]"), function(b){ b.onclick = function(){ verdict = b.dataset.v === "1"; fix = verdict ? 0 : null; draw(); }; });
-        [].forEach.call(document.querySelectorAll("[data-f]"), function(b){ b.onclick = function(){ fix = +b.dataset.f; draw(); }; });
-        [].forEach.call(document.querySelectorAll("[data-e]"), function(b){ b.onclick = function(){ ev = +b.dataset.e; draw(); }; });
-        $("chk").onclick = function(){
-          var okV = verdict === c.ok, okF = c.ok || fix === c.fk, okE = ev === c.ev, ok = okV && okF && okE;
-          var why = !okV ? "راجع الحكم: قارن الادعاء بما في الأدلة." : (!okF ? "الحكم صحيح، لكن التصحيح لا يتفق مع الأدلة." : "الحكم صحيح 👍 لكن الدليل الذي اخترته لا يتحدث عن موضوع هذا الادعاء. اقرأ «يجيب عن» في كل دليل.");
-          feedback("evid", ok, st, [why, why + " الدليل ٢ للمسافات، والدليل ٣ لأزمنة الدوران، والدليل ٤ لمشاهدات الرصد المعزّز، والدليل ٥ للعلاقة بين البُعد وزمن الدورة."], "✓ قرار علمي مدعوم بالدليل!").then(function(r){
-            if (r) setTimeout(function(){ i++; show(); }, FAST ? 10 : 1200);
-            else { var m = $("mFb").innerHTML; if (st.renew) { st.renew = false; verdict = null; ev = null; fix = null; m = "حاول من جديد بعد التدريب."; } draw(m, "no"); } });
-        };
+        [].forEach.call(document.querySelectorAll(".wp"), function(b){ b.onclick = function(){ testify(b.dataset.p); }; });
+        if ($("lensB")) $("lensB").onclick = function(){ lens = !lens; SFX.tap(); draw(lens ? "🔍 مرّر العدسة على كلمات مُشوِّش واضغط الكلمة التي تخالف شهادة الكواكب." : ""); };
+        if ($("trueB")) $("trueB").onclick = function(){ judge(c.ok, c.ok ? null : ["استمع جيدًا: هل قالت الكواكب ما قاله مُشوِّش؟ في كلامه كلمة تخالف شهادتهم.", "💡 " + c.h]); };
+        [].forEach.call(document.querySelectorAll(".cw"), function(sp){ sp.onclick = function(){
+          if (!lens) { draw("شغّل العدسة أولًا 🔍، ثم اضغط الكلمة."); return; }
+          var o = toks[+sp.dataset.w];
+          if (o.lie) judge(true, null, true);
+          else judge(false, c.ok ? ["الكواكب أكّدت هذا الكلام! لا توجد فيه كلمة كاذبة.", "💡 " + c.h] : ["هذه الكلمة تتفق مع شهادة الكواكب. ابحث عن الكلمة التي تخالفها.", "💡 " + c.h]);
+        }; });
+        if ($("nxt")) $("nxt").onclick = function(){ i++; show(); };
       }
-      draw();
+      function testify(id){
+        heard[id] = true; say1 = id; SFX.pick();
+        var p = window.AUD ? AUD.voice("pt_" + id) : null;
+        draw();
+        if (auto) { var next = c.pl.filter(function(x){ return !heard[x]; })[0]; if (next) (p || sleep(FAST ? 10 : 2500)).then(function(){ if (!solved && say1 === id) testify(next); }); }
+      }
+      function judge(ok, msgs, viaLens){
+        if (window.AUD) AUD.stopVoice();
+        if (ok) { feedback("evid", true, st, null, ""); solved = true; lens = false; say1 = null;
+          if (viaLens) { SFX.glitch(); }
+          draw(c.ok ? "✓ صدقت! الكواكب تؤكد كلامه هذه المرة." : "✓ كشفتَ التشويش! «" + c.w + "» ← «" + c.fix + "»", "ok"); return; }
+        feedback("evid", false, st, msgs).then(function(r){ var m = $("mFb").innerHTML; if (st.renew) { st.renew = false; lens = false; m = "حاول من جديد بعد التدريب."; } draw(m, "no"); });
+      }
+      draw(auto ? "🤖 مُنذِر: سأُسمعك الشهود في هذا الادعاء الأول. استمع جيدًا!" : "");
+      if (auto) setTimeout(function(){ testify(c.pl[0]); }, FAST ? 10 : 600);
     }
     show();
   }); });
