@@ -5,6 +5,15 @@
   function days(n){ return ar(n) + " " + (n >= 3 && n <= 10 ? "أيام" : (n > 10 ? "يومًا" : "يوم")); }
   function $(id){ return document.getElementById(id); }
   var M, SIM, P, MODE, H, speed = 1;
+  /* الصوت: إعدادات اللعبة نفسها (كتم/أصوات/مؤثرات) */
+  var ST = {}; try { ST = JSON.parse(localStorage.getItem("orbitsSettings")) || {}; } catch(e){}
+  var VO = {st_goal:1, st_pair:1}, vcur = null, AC = null;
+  function vo(k){ if (ST.mute || ST.voice === false || FAST || !VO[k]) return; try { if (vcur) vcur.pause(); vcur = new Audio(AA + "vo_" + k + ".mp3"); var p = vcur.play(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
+  function stopVo(){ try { if (vcur) vcur.pause(); } catch(e){} }
+  function tone(f, d, when, vol){ if (ST.mute || ST.sfx === false || FAST) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var t = AC.currentTime + (when || 0), o = AC.createOscillator(), g = AC.createGain();
+    o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol || .06, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .05); } catch(e){} }
+  function chime(fs){ fs.forEach(function(f, i){ tone(f, .45, i*.08); tone(f*2, .25, i*.08 + .01, .02); }); }
+  function click(){ tone(900, .05, 0, .03); }
   function byId(id){ return P.filter(function(p){ return p.id === id; })[0]; }
   function laps(p){ return Math.floor(SIM.days/p.period); }
   function ui(){
@@ -36,13 +45,15 @@
   }
   function guide(first){
     modal((first ? '<h2>📡 محطة الرصد المعزّز</h2>' : '<h2>❓ كيف ألعب؟</h2>') +
-      '<div class="mun"><img src="' + AA + 'munther_cut.png" alt="مُنذِر"><span>' + GOAL + '</span></div>' +
+      '<div class="mun"><img src="' + AA + 'munther_cut.png" alt="مُنذِر"><span>' + GOAL + ' <button class="st-listen" id="st-lis" type="button" aria-label="استمع إلى المهمة">🔊 استمع</button></span></div>' +
       (first ? (MODE === "ar" ? '<img class="thumb" src="card_thumb.jpg" alt="بطاقة خريطة النوخذة الفضائي">' : '<span class="badge3d">بديل ثلاثي الأبعاد على الشاشة – ليس واقعًا معززًا</span>') : '') +
       stepsHtml() +
       (first && MODE === "ar" ? '<p style="font-size:14px">الكاميرا تعمل داخل جهازك فقط؛ لا تُحفظ صور ولا تُرسل.</p>' : '') +
       '<div class="row"><button class="btn gold" id="st-go">' + (first ? (MODE === "ar" ? "📷 ابدأ الرصد" : "ابدأ الرصد") : "فهمت، أكمل") + '</button>' +
       (first && MODE === "ar" ? '<a class="btn ghost" style="color:#10243D" href="screen.html?mission=1' + (FAST ? "&fast=1" : "") + '">لا تعمل الكاميرا؟</a><a class="btn ghost" style="color:#10243D" href="card.html" target="_blank" rel="noopener">بطاقة الطباعة</a>' : '') + '</div>');
-    $("st-go").onclick = function(){ close(); if (first && MODE === "ar") { $("st-scan").classList.add("on"); if (H && H.start) H.start(); } if (first) render(); else tick(true); };
+    $("st-lis").onclick = function(){ vo("st_goal"); };
+    if (!first) vo("st_goal");
+    $("st-go").onclick = function(){ stopVo(); click(); close(); if (first && MODE === "ar") { $("st-scan").classList.add("on"); if (H && H.start) H.start(); } if (first) render(); else tick(true); };
   }
   function intro(){
     if ($("st-ref")) $("st-ref").onclick = function(){ modal('<h2>🗺️ بطاقة «خريطة النوخذة الفضائي»</h2><img class="bigcard" src="card_thumb.jpg" alt="بطاقة خريطة النوخذة الفضائي"><p>وجّه الكاميرا إلى هذه البطاقة، مطبوعةً أو على شاشة جهاز آخر.</p><div class="row"><button class="btn gold" id="st-ok">رجوع إلى الرصد</button><a class="btn ghost" style="color:#10243D" href="card.html" target="_blank" rel="noopener">افتح البطاقة للطباعة</a></div>'); $("st-ok").onclick = close; };
@@ -65,8 +76,8 @@
   }
   function bind(){
     [].forEach.call(document.querySelectorAll("[data-pl]"), function(b){ b.onclick = function(){ var id = b.dataset.pl, i = M.sel.indexOf(id);
-      if (i >= 0) M.sel.splice(i, 1); else { if (M.sel.length === 2) M.sel.shift(); M.sel.push(id); } SIM.days = 0; SIM.playing = false; firstDone = {}; render(); }; });
-    [].forEach.call(document.querySelectorAll("[data-insp]"), function(b){ b.onclick = function(){ M.insp[b.dataset.insp] = 1; render(); }; });
+      click(); if (i >= 0) M.sel.splice(i, 1); else { if (M.sel.length === 2) M.sel.shift(); M.sel.push(id); } SIM.days = 0; SIM.playing = false; firstDone = {}; render(); }; });
+    [].forEach.call(document.querySelectorAll("[data-insp]"), function(b){ b.onclick = function(){ M.insp[b.dataset.insp] = 1; chime([523, 784]); render(); }; });
     if ($("st-play")) $("st-play").onclick = function(){ SIM.playing = !SIM.playing; this.textContent = SIM.playing ? "⏸" : "▶"; tick(true); };
     if ($("st-reset")) $("st-reset").onclick = function(){ SIM.days = 0; firstDone = {}; tick(true); };
     if ($("st-spd")) $("st-spd").onclick = function(){ speed = speed === 4 ? 1 : speed*2; SIM.daysPerSecond = 36.5*speed*(FAST ? 20 : 1); this.textContent = "×" + ar(speed); };
@@ -83,7 +94,7 @@
     var r = $("st-rec"), seen = MODE !== "ar" || M.ready, insp = M.sel.length === 2 && M.sel.every(function(id){ return M.insp[id]; });
     if (r) r.disabled = !(M.sel.length === 2 && all && insp && seen);
     /* أول كوكب يكمل دورته: تنبيه واضح */
-    M.sel.forEach(function(id){ var p = byId(id); if (laps(p) >= 1 && !firstDone[id]) { firstDone[id] = 1; toast("🎉 أكمل " + p.name + " دورته الأولى بعد " + days(p.period) + "!"); } });
+    M.sel.forEach(function(id){ var p = byId(id); if (laps(p) >= 1 && !firstDone[id]) { firstDone[id] = 1; chime([784, 1175]); if (Object.keys(firstDone).length === 1) vo("st_first"); toast("🎉 أكمل " + p.name + " دورته الأولى بعد " + days(p.period) + "!"); } });
     var step = M.sel.length < 2 ? 0 : (!insp ? 1 : (!all ? 2 : 3));
     var cmp = "المقارنة " + ar(Math.min(M.pairs.length + 1, 2)) + " من ٢ · ";
     var TXT = [M.sel.length ? "اختر كوكبًا ثانيًا لتقارنه بـ" + byId(M.sel[0]).name + "." : "اختر كوكبين من الأزرار في الأسفل.",
@@ -107,13 +118,13 @@
       modal('<h2>سؤال الرصد ' + ar(step + 1) + ' من ٢</h2><p style="font-size:18px;font-weight:700">' + q[0] + '</p><div class="ans">' + [A, B].map(function(p){
         return '<button data-a="' + p.id + '"><img src="' + AA + 'pl_' + p.id + '.webp" alt="">' + p.name + '</button>'; }).join("") + '</div><div class="hintx">' + (msg || "") + '</div>');
       [].forEach.call(document.querySelectorAll("#st-box [data-a]"), function(b){ b.onclick = function(){
-        if (b.dataset.a === q[1].id) { step++; if (step < 2) show(); else done(); } else { b.classList.add("no"); document.querySelector("#st-box .hintx").textContent = "💡 " + q[2]; } }; });
+        if (b.dataset.a === q[1].id) { step++; if (step < 2) show(); else done(); } else { tone(220, .2); b.classList.add("no"); document.querySelector("#st-box .hintx").textContent = "💡 " + q[2]; } }; });
     }
     function done(){
       var key = [A.id, B.id].sort().join("-");
       if (M.pairs.some(function(p){ return [p.a, p.b].sort().join("-") === key; })) { modal('<h2>سجّلت هذه المقارنة من قبل</h2><p>اختر زوجًا مختلفًا من الكواكب للمقارنة التالية.</p><div class="row"><button class="btn gold" id="st-ok">حسنًا</button></div>'); $("st-ok").onclick = function(){ close(); }; return; }
       M.pairs.push({a:A.id, b:B.id, far:far.id, first:first.id, dA:A.dist, dB:B.dist, TA:A.period, TB:B.period});
-      pearls(); M.sel = []; SIM.days = 0; firstDone = {};
+      pearls(); M.sel = []; SIM.days = 0; firstDone = {}; chime([659, 880, 1175, 1568]); vo("st_pair");
       if (M.pairs.length >= 2) modal('<div class="st-pearl"></div><h2>اكتمل دليل الرصد المعزّز!</h2><p>سجّلت ' + ar(M.pairs.length) + ' مقارنات. عُد إلى المركبة ليُنقل الدليل إلى الدفتر.</p><div class="row"><button class="btn gold" id="st-home">🚀 عُد إلى المركبة بالدليل</button><button class="btn ghost" style="color:#10243D" id="st-more">قارن زوجًا آخر</button></div>');
       else modal('<div class="st-pearl"></div><h2>سُجّلت المقارنة الأولى</h2><p>بقيت مقارنة واحدة بزوج مختلف من الكواكب.</p><div class="row"><button class="btn gold" id="st-more">تابع</button></div>');
       if ($("st-home")) $("st-home").onclick = back; $("st-more").onclick = function(){ close(); render(); };

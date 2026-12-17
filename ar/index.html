@@ -31,6 +31,7 @@ body.big{font-size:22px}
 #talk{position:fixed;left:50%;transform:translateX(-50%);bottom:72px;width:min(760px,94vw);background:rgba(8,20,40,.96);border:2px solid var(--gold);border-radius:18px;padding:10px 14px;display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;z-index:70;cursor:pointer}
 #talk img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--pearl)}
 #talk b{color:var(--gold);display:block;font-size:16px}#talk p{margin:0;font-size:19px;line-height:1.55}
+#talk.speaking b::after{content:" 🔊";animation:spk 1s ease-in-out infinite}@keyframes spk{50%{opacity:.3}}
 #talk::after{content:"اضغط للمتابعة";position:absolute;left:12px;bottom:4px;font-size:12px;opacity:.6}
 .toast{position:fixed;top:120px;left:50%;transform:translateX(-50%) translateY(-10px);background:var(--gold);color:var(--navy);font:700 18px "Tajawal";padding:8px 18px;border-radius:999px;z-index:80;opacity:0;transition:.3s;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%)}
@@ -162,10 +163,12 @@ details.ev{background:#fff;border-radius:12px;padding:6px 10px;margin:6px 0;bord
 <button class="btn ghost" id="skip" style="color:#fff;border-color:#fff">تخطَّ ⏭</button>
 <div class="ov" id="ov"><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
 
-<script src="orbits/data.js?v=43"></script>
-<script src="orbits/engine.js?v=43"></script>
-<script src="orbits/missions.js?v=43"></script>
-<script src="orbits/art.js?v=43"></script>
+<script src="orbits/data.js?v=44"></script>
+<script src="orbits/engine.js?v=44"></script>
+<script src="orbits/missions.js?v=44"></script>
+<script src="orbits/vo_list.js?v=44"></script>
+<script src="orbits/audio.js?v=44"></script>
+<script src="orbits/art.js?v=44"></script>
 <script>addEventListener("resize", resize); start();
 window.OG = { S:function(){ return S; }, P:P, ents:function(){ return ents; }, lock:function(){ return inputLock; }, talking:function(){ return talking; },
   tp:function(id){ var e = getEnt(id); P.x = e.x; P.y = e.y + 50; }, use:function(id){ useEnt(getEnt(id)); }, walkable:walkable, roomAt:roomAt };

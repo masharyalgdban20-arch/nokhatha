@@ -130,3 +130,4 @@ body.station #hint{bottom:auto;top:66px}
 }
 @media (max-width:520px){#st-top .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}}
 #st-hud.scan{transform:translateY(110%);pointer-events:none}
+.st-listen{display:inline-block;margin-top:4px;background:#ffd76a;color:#10243D;border:0;border-radius:999px;padding:2px 10px;font:800 13px "Tajawal";cursor:pointer}
