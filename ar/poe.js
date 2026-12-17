@@ -172,22 +172,43 @@
     show();
   }
 
+  /* نموذج النظام الشمسي: صور كواكب Gemini كلوحات تواجه الكاميرا، وهالة وتسمية للكوكبين المختارين */
+  function labelURL(txt){ var c = document.createElement("canvas"); c.width = 256; c.height = 72; var g = c.getContext("2d");
+    g.fillStyle = "rgba(16,36,61,.88)"; g.strokeStyle = "#D4B36A"; g.lineWidth = 5; var r = 30; g.beginPath(); g.moveTo(r, 4); g.arcTo(252, 4, 252, 68, r); g.arcTo(252, 68, 4, 68, r); g.arcTo(4, 68, 4, 4, r); g.arcTo(4, 4, 252, 4, r); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = "#F7F0E3"; g.font = "700 38px Tajawal, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.direction = "rtl"; g.fillText(txt, 128, 38); return c.toDataURL(); }
+  function glowURL(){ var c = document.createElement("canvas"); c.width = c.height = 128; var g = c.getContext("2d"), gr = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+    gr.addColorStop(0, "rgba(255,247,194,1)"); gr.addColorStop(.35, "rgba(255,200,67,.9)"); gr.addColorStop(1, "rgba(255,160,30,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return c.toDataURL(); }
   if (window.AFRAME && !AFRAME.components["solar-sim"]) AFRAME.registerComponent("solar-sim", {
     init: function () {
-      var root = this.el; this.planets = [];
-      var sun = document.createElement("a-sphere"); sun.setAttribute("radius", 0.05);
-      sun.setAttribute("material", "color:#FFC83D; emissive:#FF9F1C; emissiveIntensity:0.9"); root.appendChild(sun);
-      var self = this;
+      var root = this.el, self = this; this.planets = []; this.cam = null; this.v = new THREE.Vector3();
+      var glow = document.createElement("a-image"); glow.setAttribute("src", glowURL()); glow.setAttribute("width", 0.22); glow.setAttribute("height", 0.22);
+      glow.setAttribute("material", "transparent:true; shader:flat; depthWrite:false"); root.appendChild(glow); this.glow = glow;
+      var sun = document.createElement("a-sphere"); sun.setAttribute("radius", 0.045); sun.setAttribute("material", "color:#FFC83D; emissive:#FF9F1C; emissiveIntensity:1"); root.appendChild(sun);
       PLANETS.forEach(function (p) {
-        var ring = document.createElement("a-ring"); ring.setAttribute("radius-inner", p.r - 0.0025); ring.setAttribute("radius-outer", p.r + 0.0025);
-        ring.setAttribute("segments-theta", 96); ring.setAttribute("material", "color:#CFE9FF; opacity:0.75; transparent:true; side:double"); root.appendChild(ring);
-        var s = document.createElement("a-sphere"); s.setAttribute("radius", p.size); s.setAttribute("material", "color:" + p.color + "; roughness:0.8"); root.appendChild(s);
-        self.planets.push({ p: p, el: s });
+        var ring = document.createElement("a-ring"); ring.setAttribute("radius-inner", p.r - 0.002); ring.setAttribute("radius-outer", p.r + 0.002);
+        ring.setAttribute("segments-theta", 128); ring.setAttribute("material", "color:#4DC6EB; opacity:0.55; transparent:true; side:double; shader:flat"); root.appendChild(ring);
+        var holder = document.createElement("a-entity"); root.appendChild(holder);
+        var im = document.createElement("a-image"), sz = p.size*3.2; im.setAttribute("src", "../assets/orbits/pl_" + p.id + ".webp"); im.setAttribute("width", sz); im.setAttribute("height", sz);
+        im.setAttribute("material", "transparent:true; alphaTest:0.2; shader:flat"); holder.appendChild(im);
+        var halo = document.createElement("a-ring"); halo.setAttribute("radius-inner", sz*0.62); halo.setAttribute("radius-outer", sz*0.72); halo.setAttribute("material", "color:#ffd76a; shader:flat; transparent:true; opacity:0.95; side:double"); halo.setAttribute("visible", false); holder.appendChild(halo);
+        var lab = document.createElement("a-image"); lab.setAttribute("src", labelURL(p.name)); lab.setAttribute("width", 0.085); lab.setAttribute("height", 0.024); lab.setAttribute("position", "0 " + (sz*0.75) + " 0.001");
+        lab.setAttribute("material", "transparent:true; shader:flat; depthTest:false"); lab.setAttribute("visible", false); holder.appendChild(lab);
+        self.planets.push({ p: p, el: holder, ring: ring, halo: halo, lab: lab, img: im });
       });
     },
-    tick: function () {
-      this.planets.forEach(function (o) { var a = angleOf(o.p), on = !M.sel.length || M.sel.indexOf(o.p.id) >= 0;
-        o.el.object3D.position.set(o.p.r * Math.cos(a), o.p.r * Math.sin(a), 0.01); o.el.object3D.scale.setScalar(on ? (M.sel.length ? 1.5 : 1) : 0.6); });
+    tick: function (t) {
+      if (!this.cam) { var c = this.el.sceneEl.camera; if (c) this.cam = c; }
+      var cw = null; if (this.cam) { cw = this.v; this.cam.getWorldPosition(cw); }
+      if (cw) this.glow.object3D.lookAt(cw);
+      this.planets.forEach(function (o) {
+        var a = angleOf(o.p), sel = M.sel.length ? M.sel.indexOf(o.p.id) >= 0 : true, pick = M.sel.indexOf(o.p.id) >= 0;
+        o.el.object3D.position.set(o.p.r * Math.cos(a), o.p.r * Math.sin(a), 0.012);
+        o.el.object3D.scale.setScalar(pick ? 1.35 : (sel ? 1 : 0.7));
+        if (cw) o.el.object3D.lookAt(cw);
+        o.halo.object3D.visible = pick; o.lab.object3D.visible = pick || !M.sel.length;
+        o.img.getObject3D("mesh") && (o.img.getObject3D("mesh").material.opacity = sel ? 1 : 0.35);
+        o.ring.getObject3D("mesh") && (o.ring.getObject3D("mesh").material.opacity = pick ? 0.95 : (M.sel.length ? 0.2 : 0.55));
+      });
     }
   });
   window.POE = {

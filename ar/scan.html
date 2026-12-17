@@ -9,6 +9,8 @@
 <script src="../lib/mindar-image-aframe.prod.js"></script>
 <script src="../js/progress.js"></script>
 <script src="poe.js"></script>
+<script src="station.js"></script>
+<link rel="stylesheet" href="station.css">
 <style>
   body{overflow:hidden;background:#000}
   #start{position:fixed;inset:0;z-index:30;overflow:auto;background:linear-gradient(#10243D,#1b2f55 60%,#0e5c68)}
@@ -52,7 +54,7 @@
 </section>
 
 <a-scene id="scene" mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: yes; uiLoading: yes; filterMinCF: 0.0001; filterBeta: 0.001"
-  color-space="sRGB" renderer="colorManagement: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+  color-space="sRGB" renderer="colorManagement: true" vr-mode-ui="enabled: false" xr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
   <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
   <a-light type="ambient" intensity="0.8"></a-light>
   <a-light type="point" intensity="1.6" position="0 0 0.3"></a-light>
@@ -71,12 +73,10 @@ var sheet = document.getElementById("sheet");
 document.getElementById("toggle").onclick = function () { sheet.classList.toggle("min"); };
 var MISSION = /[?&]mission=1/.test(location.search), MH = null;
 if (MISSION) {
-  MH = POE.initMission(sheet, "ar");
-  document.querySelector("#start .tag").textContent = "محطة الرصد المعزّز – لعبة «لغز المدارات المعطّلة»";
-  document.querySelector("#start .munther span").textContent = "يا نوخذة الفضاء، بيانات الملاحة ناقصة! وجّه الكاميرا إلى بطاقة «خريطة النوخذة الفضائي»، واختر كوكبين، وقارن بُعدهما وزمن دورتيهما. نفّذ مقارنتين على الأقل، ثم عُد إلى المركبة بالدليل.";
-  document.querySelector("#start ol li:last-child").textContent = "نفّذ مقارنتين في اللوحة السفلية، ثم اضغط «عُد إلى المركبة بالدليل».";
-  var rb = document.createElement("a"); rb.className = "btn ghost"; rb.href = "index.html?from=ar"; rb.textContent = "↩ عُد إلى المركبة"; document.querySelector("#start .card div").appendChild(rb);
-  document.querySelector('#start a[href="screen.html"]').href = "screen.html?mission=1";
+  var dummy = document.createElement("div"); dummy.hidden = true; document.body.appendChild(dummy);
+  MH = POE.initMission(dummy, "ar");
+  document.getElementById("start").style.display = "none";
+  STATION.init("ar", { start: function(){ var scene = document.getElementById("scene"); var go = function(){ scene.systems["mindar-image-system"].start(); }; if (scene.hasLoaded) go(); else scene.addEventListener("loaded", go); } });
 } else POE.init(sheet, { observeHint: "وجّه الكاميرا إلى البطاقة حتى ترى الكواكب فوقها." });
 
 document.getElementById("go").onclick = function () {
@@ -86,7 +86,7 @@ document.getElementById("go").onclick = function () {
   if (scene.hasLoaded) startAR(); else scene.addEventListener("loaded", startAR);
 };
 var tgt = document.getElementById("target"), seen = document.getElementById("seenTxt");
-tgt.addEventListener("targetFound", function () { seen.textContent = "رائع! ظهرت الكواكب فوق البطاقة."; if (MH) MH.found(); });
+tgt.addEventListener("targetFound", function () { seen.textContent = "رائع! ظهرت الكواكب فوق البطاقة."; if (MH) { MH.found(); STATION.found(); } });
 tgt.addEventListener("targetLost", function () { seen.textContent = "وجّه الكاميرا إلى بطاقة \"خريطة النوخذة الفضائي\""; });
 </script>
 </body>

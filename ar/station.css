@@ -1,0 +1,79 @@
+/* محطة الرصد المعزّز – واجهة اللعبة فوق الواقع المعزز أو البديل ثلاثي الأبعاد */
+body.station{overflow:hidden;background:#050b18}
+body.station #start,body.station #sheet,body.station #toggle,body.station #seen,body.station .topnav,body.station .wrap>*:not(#view){display:none!important}
+body.station .wrap{max-width:none;padding:0}
+body.station #view{position:fixed!important;inset:0;width:100%!important;max-width:none!important;height:100%!important;margin:0!important;border:0!important;border-radius:0!important;
+  background:radial-gradient(1.5px 1.5px at 12% 18%,#fff8,transparent),radial-gradient(1.5px 1.5px at 72% 12%,#fff9,transparent),radial-gradient(1px 1px at 40% 30%,#fff7,transparent),
+  radial-gradient(1.5px 1.5px at 88% 46%,#fff8,transparent),radial-gradient(1px 1px at 22% 62%,#fff6,transparent),radial-gradient(1.5px 1.5px at 60% 70%,#fff7,transparent),
+  radial-gradient(1px 1px at 8% 86%,#fff6,transparent),radial-gradient(1px 1px at 94% 80%,#fff6,transparent),radial-gradient(ellipse at 50% 35%,#16305a 0,#050b18 70%)}
+body.station #hint{bottom:auto;top:66px}
+.a-enter-vr,.a-enter-ar,.a-orientation-modal{display:none!important}
+.st-ic{width:30px;height:30px;vertical-align:middle}
+#st-top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:linear-gradient(#0b1a30f2,#0b1a3000)}
+#st-top .t{font:700 17px "Tajawal";color:#D4B36A;line-height:1.15;flex:1}#st-top .t small{display:block;color:#F7F0E3;font-weight:400;font-size:12px}
+.st-btn{background:rgba(8,20,40,.9);border:2px solid #D4B36A;color:#F7F0E3;border-radius:14px;min-height:46px;padding:4px 10px;font:700 15px "Tajawal";display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.st-btn:focus-visible,.st-big:focus-visible,.st-pl:focus-visible{outline:3px solid #4DC6EB;outline-offset:2px}
+#st-pearls{display:flex;gap:6px;align-items:center;background:rgba(8,20,40,.9);border:2px solid #D4B36A;border-radius:999px;padding:5px 10px;font:700 14px "Tajawal";color:#F7F0E3}
+#st-pearls i{width:18px;height:18px;border-radius:50%;background:#22324d;border:2px solid #556b8c;display:inline-block}
+#st-pearls i.on{background:radial-gradient(circle at 35% 30%,#fff,#7fe3e0 45%,#168C93);border-color:#D4B36A;box-shadow:0 0 10px #4DC6EB}
+/* المسح */
+#st-scan{position:fixed;inset:0;z-index:20;pointer-events:none;display:none;align-items:center;justify-content:center;flex-direction:column}
+#st-scan.on{display:flex}
+#st-scan .frame{position:relative;width:min(78vw,420px);aspect-ratio:3/2}
+#st-scan .frame i{position:absolute;width:44px;height:44px;border:5px solid #D4B36A;filter:drop-shadow(0 0 6px #000)}
+#st-scan .frame i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0}#st-scan .frame i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+#st-scan .frame i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 14px}#st-scan .frame i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
+#st-scan .frame img{position:absolute;inset:14%;width:72%;height:72%;object-fit:cover;opacity:.35;border-radius:10px}
+#st-scan .line{position:absolute;left:6%;right:6%;height:3px;background:linear-gradient(90deg,transparent,#4DC6EB,transparent);animation:scan 2s linear infinite}
+@keyframes scan{0%{top:8%}50%{top:90%}100%{top:8%}}
+#st-scan p{margin-top:14px;background:rgba(8,20,40,.92);border:2px solid #D4B36A;border-radius:999px;padding:6px 16px;font:700 16px "Tajawal";color:#F7F0E3}
+/* اللوحة السفلية */
+#st-hud{position:fixed;left:0;right:0;bottom:0;max-width:780px;margin:0 auto;z-index:30;padding:10px 10px max(10px,env(safe-area-inset-bottom));background:linear-gradient(#0b1a3000,#0b1a30f0 18%);transition:transform .3s}
+#st-hud.min{transform:translateY(calc(100% - 64px))}
+#st-hud .grab{display:block;margin:0 auto 6px;width:60px;height:22px;border:0;background:transparent;cursor:pointer}
+#st-hud .grab::before{content:"";display:block;margin:8px auto;width:46px;height:5px;border-radius:5px;background:#D4B36A}
+.st-pick{display:flex;gap:8px;justify-content:center;margin-bottom:8px}
+.st-pl{position:relative;width:70px;height:78px;border-radius:16px;border:2px solid #556b8c;background:rgba(16,36,61,.92);color:#F7F0E3;font:700 13px "Tajawal";cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+.st-pl img{width:42px;height:42px;object-fit:contain;pointer-events:none}
+.st-pl.on{border-color:#D4B36A;box-shadow:0 0 0 3px rgba(212,179,106,.35),0 0 18px rgba(212,179,106,.4);background:rgba(40,60,90,.95)}
+.st-pl .n{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:#D4B36A;color:#10243D;font:800 14px "Tajawal";display:grid;place-items:center}
+.st-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.st-card{background:#F7F0E3;color:#10243D;border:2px solid #D4B36A;border-radius:16px;padding:8px;display:grid;grid-template-columns:54px 1fr;gap:2px 8px;align-items:center}
+.st-card img{width:54px;height:54px;object-fit:contain;grid-row:1/span 3}
+.st-card b{font-size:17px}.st-card .row2{font-size:14px;line-height:1.4}.st-card .row2 em{font-style:normal;font-weight:800;color:#168C93}
+.st-insp{background:#10243D;color:#ffd76a;border:0;border-radius:10px;padding:2px 8px;font:700 13px "Tajawal";cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:30px}
+.st-insp img{width:20px;height:20px}
+.st-empty{grid-column:1/-1;text-align:center;font:700 15px "Tajawal";color:#F7F0E3;background:rgba(16,36,61,.85);border:2px dashed #556b8c;border-radius:16px;padding:12px}
+.st-ctrl{display:flex;gap:8px;align-items:center;justify-content:center}
+.st-big{width:62px;height:62px;border-radius:50%;border:3px solid #D4B36A;background:#168C93;color:#fff;font:800 24px "Tajawal";cursor:pointer;display:grid;place-items:center}
+.st-big.ghost{background:rgba(16,36,61,.92);width:50px;height:50px;font-size:20px}
+.st-day{background:rgba(16,36,61,.92);border:2px solid #556b8c;border-radius:999px;padding:4px 12px;font:700 14px "Tajawal";color:#F7F0E3;min-width:110px;text-align:center}
+.st-rec{background:#D4B36A;color:#10243D;border:0;border-radius:16px;min-height:56px;padding:6px 14px;font:800 16px "Tajawal";cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.st-rec[disabled]{opacity:.4;cursor:not-allowed}
+.st-rec:not([disabled]){animation:glow 1.2s infinite alternate}@keyframes glow{to{box-shadow:0 0 18px #ffd76a}}
+.st-note{text-align:center;font:400 13px "Tajawal";color:#cfe0f5;margin:4px 0 0}
+/* النوافذ */
+#st-modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(3,10,22,.7)}
+#st-modal.on{display:flex}
+#st-modal .box{background:#F7F0E3;color:#10243D;border:3px solid #D4B36A;border-radius:22px;padding:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+#st-modal h2{margin:.1em 0 .3em;font-size:22px}
+#st-modal .mun{display:flex;gap:10px;align-items:center;text-align:right;background:#0b1a2e;color:#F7F0E3;border:2px solid #4DC6EB;border-radius:16px;padding:8px 12px;margin:8px 0}
+#st-modal .mun img{width:58px;height:58px;object-fit:contain;flex:none}
+#st-modal .steps{display:grid;gap:8px;margin:10px 0;text-align:right}
+#st-modal .steps div{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;background:#fff;border:1px solid #e2d6bb;border-radius:14px;padding:6px 10px;font-size:16px}
+#st-modal .steps .k{width:38px;height:38px;border-radius:50%;background:#10243D;color:#D4B36A;font:800 18px "Tajawal";display:grid;place-items:center}
+#st-modal .thumb{width:100%;max-width:300px;border-radius:12px;border:2px solid #D4B36A}
+#st-modal .ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+#st-modal .ans button{border:3px solid #c9bfa9;background:#fff;border-radius:16px;padding:10px;font:800 17px "Tajawal";color:#10243D;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+#st-modal .ans button img{width:70px;height:70px;object-fit:contain}
+#st-modal .ans button.no{border-color:#CE1126;background:#fdecef}
+#st-modal .hintx{min-height:1.4em;font-weight:700;color:#b3261e}
+#st-modal .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+#st-modal .badge3d{display:inline-block;background:#65529B;color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.st-pearl{width:80px;height:80px;border-radius:50%;margin:6px auto;background:radial-gradient(circle at 35% 30%,#fff,#7fe3e0 40%,#168C93 75%,#0b5a60);box-shadow:0 0 40px #4DC6EB}
+@media (max-height:520px) and (orientation:landscape){
+  #st-hud{left:auto;width:min(420px,52vw);top:56px;bottom:0;background:linear-gradient(90deg,#0b1a3000,#0b1a30f0 10%);overflow:auto}
+  #st-hud.min{transform:translateX(calc(-100% + 40px))}
+  .st-pl{width:58px;height:62px}.st-pl img{width:32px;height:32px}.st-big{width:50px;height:50px}
+}
+@media (prefers-reduced-motion:reduce){#st-scan .line,.st-rec:not([disabled]){animation:none}#st-hud{transition:none}}
