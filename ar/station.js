@@ -14,7 +14,7 @@
       '<div class="t">محطة الرصد المعزّز<small>' + (MODE === "ar" ? "واقع معزز فوق بطاقة «خريطة النوخذة الفضائي»" : "بديل ثلاثي الأبعاد – ليس واقعًا معززًا") + '</small></div>' +
       '<button class="st-btn" id="st-outer" aria-pressed="false" title="أظهر المشتري وزحل للمشاهدة">🔭 البعيدة</button>' +
       '<div id="st-pearls" aria-label="المقارنات المسجلة"><i></i><i></i><span id="st-pc">٠/٢</span></div></div>' +
-      (MODE === "ar" ? '<div id="st-scan"><div class="frame"><i></i><i></i><i></i><i></i><img src="card_thumb.jpg" alt=""><div class="line"></div></div><p>وجّه الكاميرا إلى بطاقة «خريطة النوخذة الفضائي»</p></div>' : '') +
+      (MODE === "ar" ? '<div id="st-scan"><div class="frame"><i></i><i></i><i></i><i></i><div class="line"></div></div><button id="st-ref" type="button" aria-label="كبّر صورة البطاقة"><img src="card_thumb.jpg" alt="بطاقة خريطة النوخذة الفضائي"><span><b>ابحث عن هذه البطاقة</b><small>وجّه الكاميرا إليها حتى تملأ الإطار · اضغط لتكبيرها</small></span></button></div>' : '') +
       '<div id="st-hud"><button class="grab" id="st-grab" aria-label="إظهار أو إخفاء اللوحة"></button><div id="st-body"></div></div>' +
       '<div id="st-modal" role="dialog" aria-modal="true"><div class="box" id="st-box"></div></div>');
     $("st-grab").onclick = function(){ $("st-hud").classList.toggle("min"); };
@@ -32,6 +32,7 @@
       (MODE === "ar" ? '<p style="font-size:14px">الكاميرا تعمل داخل جهازك فقط؛ لا تُحفظ صور ولا تُرسل.</p>' : '') +
       '<div class="row"><button class="btn gold" id="st-go">' + (MODE === "ar" ? "📷 ابدأ الرصد" : "ابدأ الرصد") + '</button>' +
       (MODE === "ar" ? '<a class="btn ghost" style="color:#10243D" href="screen.html?mission=1' + (FAST ? "&fast=1" : "") + '">لا تعمل الكاميرا؟</a><a class="btn ghost" style="color:#10243D" href="card.html" target="_blank" rel="noopener">بطاقة الطباعة</a>' : '') + '</div>');
+    if ($("st-ref")) $("st-ref").onclick = function(){ modal('<h2>🗺️ بطاقة «خريطة النوخذة الفضائي»</h2><img class="bigcard" src="card_thumb.jpg" alt="بطاقة خريطة النوخذة الفضائي"><p>وجّه الكاميرا إلى هذه البطاقة، مطبوعةً أو على شاشة جهاز آخر.</p><div class="row"><button class="btn gold" id="st-ok">رجوع إلى الرصد</button><a class="btn ghost" style="color:#10243D" href="card.html" target="_blank" rel="noopener">افتح البطاقة للطباعة</a></div>'); $("st-ok").onclick = close; };
     $("st-go").onclick = function(){ close(); if (MODE === "ar") { $("st-scan").classList.add("on"); if (H && H.start) H.start(); } render(); };
   }
   function render(){
