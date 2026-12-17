@@ -111,6 +111,15 @@ details.ev{background:#fff;border-radius:12px;padding:6px 10px;margin:6px 0;bord
 .box h2 .ic{width:34px;height:34px;vertical-align:middle}
 @media (max-width:700px){.ttl,.top .pill[title="المهمات المكتملة"]{display:none}.top{gap:5px;padding:6px}.top .pill[title="المهمة الحالية"]{max-width:62vw;overflow:hidden;white-space:nowrap}#mini,#where{top:118px}.zoom{top:262px}.bottom .hb .ic{width:32px;height:32px}}
 @media (max-height:480px){.zoom{top:132px;flex-direction:row}#mini{width:70px;height:82px}}
+
+/* شريط الأدوات العمودي على الجانب الأيمن */
+.bottom{top:50%;bottom:auto;left:auto;right:10px;transform:translateY(-50%);flex-direction:column;flex-wrap:nowrap;gap:8px;padding:0;justify-content:center}
+.bottom .hb{flex-direction:column;gap:2px;width:84px;min-height:70px;padding:6px 4px;font-size:13px;border-radius:18px;line-height:1.2}
+.bottom .hb .ic{width:38px;height:38px}
+#act{right:auto;left:50%;transform:translateX(-50%);bottom:22px}
+#talk{bottom:14px}
+@media (max-width:700px){.bottom .lbl{display:none}.bottom .hb{width:54px;min-height:54px;border-radius:50%;padding:0}.bottom .hb .ic{width:36px;height:36px}.bottom{right:6px}}
+@media (max-height:480px){.bottom{top:96px;transform:none;gap:5px}.bottom .lbl{display:none}.bottom .hb{width:46px;min-height:46px;border-radius:50%;padding:0}.bottom .hb .ic{width:30px;height:30px}#act{bottom:10px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
