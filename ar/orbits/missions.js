@@ -127,7 +127,7 @@ function mDist(practiceMode){
       g.fillStyle = "#081426"; g.fillRect(0,0,400,400);
       var sg = g.createRadialGradient(200,200,2,200,200,30); sg.addColorStop(0,"#fff7c2"); sg.addColorStop(1,"#ffb020"); g.fillStyle = sg; g.beginPath(); g.arc(200,200,22,0,7); g.fill();
       OD.INNER.forEach(function(id){ var p = OD.pl(id), q = pos(id); g.strokeStyle = got[id] ? "rgba(77,198,235,.7)" : "rgba(255,255,255,.3)"; g.lineWidth = 1.5; g.beginPath(); g.arc(200,200,ORB[id],0,7); g.stroke();
-        g.fillStyle = p.col; g.beginPath(); g.arc(q.x, q.y, p.r*.8 + 3, 0, 7); g.fill(); g.fillStyle = "#fff"; g.font = "700 14px Tajawal"; g.textAlign = "center"; g.fillText(p.n, q.x, q.y - 14); });
+        if (!(window.drawPlanetImg && drawPlanetImg(g, id, q.x, q.y, p.r*.9 + 7))) { g.fillStyle = p.col; g.beginPath(); g.arc(q.x, q.y, p.r*.8 + 3, 0, 7); g.fill(); } g.fillStyle = "#fff"; g.font = "700 14px Tajawal"; g.textAlign = "center"; g.fillText(p.n, q.x, q.y - 14); });
       var px = probe.x, py = probe.y;
       if (anim) { anim.t = Math.min(1, anim.t + (FAST ? 1 : .018)); px = 200 + (anim.to.x - 200)*anim.t; py = 200 + (anim.to.y - 200)*anim.t;
         g.strokeStyle = "#ffd76a"; g.setLineDash([6,5]); g.beginPath(); g.moveTo(200,200); g.lineTo(px, py); g.stroke(); g.setLineDash([]);
@@ -181,7 +181,7 @@ function orbitSim(holder, opts){
       if (!on) return;
       var l = Math.floor(days/p.T); if (l !== (laps[id] || 0)) { laps[id] = l; ch = true; if (l >= 1 && !firstLap[id]) { firstLap[id] = p.T; SFX.pick(); if (opts.onLap) opts.onLap(id); } }
       var a = -(days/p.T)*Math.PI*2, x = 210 + Math.cos(a)*R, y = 210 + Math.sin(a)*R;
-      g.fillStyle = p.col; g.beginPath(); g.arc(x, y, p.r*.8 + 3, 0, 7); g.fill(); g.fillStyle = "#fff"; g.font = "700 13px Tajawal"; g.textAlign = "center"; g.fillText(p.n, x, y - 12); });
+      if (!(window.drawPlanetImg && drawPlanetImg(g, id, x, y, p.r*.9 + 7))) { g.fillStyle = p.col; g.beginPath(); g.arc(x, y, p.r*.8 + 3, 0, 7); g.fill(); } g.fillStyle = "#fff"; g.font = "700 13px Tajawal"; g.textAlign = "center"; g.fillText(p.n, x, y - 12); });
     $("sd").textContent = ar(Math.floor(days)); if (ch) table();
     raf = requestAnimationFrame(frame); }
   $("sPlay").onclick = function(){ run = true; holder.dataset.ran = "1"; }; $("sPause").onclick = function(){ run = false; };

@@ -150,8 +150,8 @@ function buildEnts(){
     ent({id:"card_" + pl.id, room:"maps", x:p[0], y:p[1] + 40, kind:"card", pl:pl, label:"التقط بطاقة " + pl.n, r:90, hidden:S.cards.indexOf(pl.id) >= 0,
       use:function(){ this.hidden = true; S.cards.push(pl.id); SFX.pick(); buzz(30); burst(this.x, this.y, pl.col);
         toast("بطاقة " + pl.n + " (" + ar(S.cards.length) + " من ٨)"); save(); if (S.cards.length === 8) return say("m1b"); return Promise.resolve(); }}); });
-  var DEV = {maps:[400,440,"شاشة النظام الشمسي"], dist:[1210,450,"منصة المسبار"], time:[390,850,"جهاز الزمن المحاكى"], data:[1210,850,"لوحة تحليل البيانات"],
-    pred:[390,1250,"جهاز الرصد"], hall:[1210,1360,"طاولة التحقيق"], core:[800,1745,"الحاسوب المركزي"]};
+  var DEV = {maps:[400,480,"شاشة النظام الشمسي"], dist:[1210,490,"منصة المسبار"], time:[390,890,"جهاز الزمن المحاكى"], data:[1210,880,"لوحة تحليل البيانات"],
+    pred:[390,1290,"جهاز الرصد"], hall:[1210,1360,"طاولة التحقيق"], core:[800,1745,"الحاسوب المركزي"]};
   Object.keys(DEV).forEach(function(k){ var d = DEV[k];
     ent({id:"dev_" + k, room:k, x:d[0], y:d[1], kind:k === "hall" ? "table" : (k === "core" ? "core" : "console"), big:true, label:d[2], block:k === "hall" ? 90 : 56, r:150,
       need:function(){ return S.open[k] && !S.done[k]; }, fixed:function(){ return !!S.done[k]; }, use:function(){ return runMission(k); }}); });
@@ -223,7 +223,7 @@ function step(dt){
   cam.x += (P.x - cam.x)*Math.min(1, dt*5); cam.y += (P.y - 50 - cam.y)*Math.min(1, dt*5);
   near = null; var best = 1e9;
   if (!inputLock) ents.forEach(function(e){ if (e.hidden || (e.lensOnly && !lens)) return; var d = Math.hypot(P.x - e.x, P.y - (e.y + 30)); if (d < e.r && d < best) { best = d; near = e; } });
-  var a = $("act"); if (near && !talking) { a.textContent = "✋ " + near.label; a.classList.add("show"); } else a.classList.remove("show");
+  var a = $("act"); if (near && !talking) { a.textContent = near.label; a.classList.add("show"); } else a.classList.remove("show");
   var rm = roomAt(P.x, P.y); if (rm !== step.room) { step.room = rm; if (rm) { $("where").textContent = OD.ROOMS[rm].n; } }
   dust.forEach(function(d){ d.t += dt; }); dust = dust.filter(function(d){ return d.t < .5; });
   parts.forEach(function(p){ p.t += dt; p.x += p.vx*dt; p.y += p.vy*dt; p.vy += 220*dt; }); parts = parts.filter(function(p){ return p.t < .9; });
