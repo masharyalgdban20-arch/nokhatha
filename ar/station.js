@@ -12,12 +12,15 @@
     document.body.insertAdjacentHTML("beforeend",
       '<div id="st-top"><button class="st-btn" id="st-back" aria-label="العودة إلى المركبة"><img class="st-ic" src="' + AA + 'ic_map.webp" alt="">المركبة</button>' +
       '<div class="t">محطة الرصد المعزّز<small>' + (MODE === "ar" ? "واقع معزز فوق بطاقة «خريطة النوخذة الفضائي»" : "بديل ثلاثي الأبعاد – ليس واقعًا معززًا") + '</small></div>' +
+      '<button class="st-btn" id="st-outer" aria-pressed="false" title="أظهر المشتري وزحل للمشاهدة">🔭 البعيدة</button>' +
       '<div id="st-pearls" aria-label="المقارنات المسجلة"><i></i><i></i><span id="st-pc">٠/٢</span></div></div>' +
       (MODE === "ar" ? '<div id="st-scan"><div class="frame"><i></i><i></i><i></i><i></i><img src="card_thumb.jpg" alt=""><div class="line"></div></div><p>وجّه الكاميرا إلى بطاقة «خريطة النوخذة الفضائي»</p></div>' : '') +
       '<div id="st-hud"><button class="grab" id="st-grab" aria-label="إظهار أو إخفاء اللوحة"></button><div id="st-body"></div></div>' +
       '<div id="st-modal" role="dialog" aria-modal="true"><div class="box" id="st-box"></div></div>');
     $("st-grab").onclick = function(){ $("st-hud").classList.toggle("min"); };
     $("st-back").onclick = back;
+    $("st-outer").onclick = function(){ POE.VIEW.outer = !POE.VIEW.outer; this.setAttribute("aria-pressed", POE.VIEW.outer); this.classList.toggle("on", POE.VIEW.outer);
+      if (POE.VIEW.outer && !this.dataset.told) { this.dataset.told = 1; modal('<h2>🔭 الكواكب البعيدة</h2><p>أضفنا المشتري وزحل للمشاهدة فقط. مداراتهما في النموذج مقرّبة جدًا وليست بالمقياس الحقيقي؛ فهما في الحقيقة أبعد بكثير.</p><div class="row"><button class="btn gold" id="st-ok">حسنًا</button></div>'); $("st-ok").onclick = close; } };
   }
   function modal(html){ $("st-box").innerHTML = html; $("st-modal").classList.add("on"); }
   function close(){ $("st-modal").classList.remove("on"); }

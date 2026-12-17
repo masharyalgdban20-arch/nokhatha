@@ -77,3 +77,7 @@ body.station #hint{bottom:auto;top:66px}
   .st-pl{width:58px;height:62px}.st-pl img{width:32px;height:32px}.st-big{width:50px;height:50px}
 }
 @media (prefers-reduced-motion:reduce){#st-scan .line,.st-rec:not([disabled]){animation:none}#st-hud{transition:none}}
+
+#st-outer.on{background:#D4B36A;color:#10243D}
+@media (max-width:420px){#st-outer{font-size:0;padding:4px 8px}#st-outer::before{content:"🔭";font-size:18px}}
+@media (max-width:520px){body.station #hint{top:96px;font-size:12px}}

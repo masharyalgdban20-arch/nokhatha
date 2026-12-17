@@ -178,43 +178,72 @@
     g.fillStyle = "#F7F0E3"; g.font = "700 38px Tajawal, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.direction = "rtl"; g.fillText(txt, 128, 38); return c.toDataURL(); }
   function glowURL(){ var c = document.createElement("canvas"); c.width = c.height = 128; var g = c.getContext("2d"), gr = g.createRadialGradient(64, 64, 4, 64, 64, 64);
     gr.addColorStop(0, "rgba(255,247,194,1)"); gr.addColorStop(.35, "rgba(255,200,67,.9)"); gr.addColorStop(1, "rgba(255,160,30,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return c.toDataURL(); }
+  /* كواكب كروية حقيقية بجلود (خرائط Gemini) تدور حول نفسها، شمس متوهجة، غبار نجوم، وكواكب بعيدة اختيارية */
+  var OUTER = [
+    { id: "jupiter", name: "المشتري", r: 0.36, period: 4333, size: 0.034, dist: 778, tex: "tx_jupiter" },
+    { id: "saturn", name: "زحل", r: 0.44, period: 10759, size: 0.029, dist: 1427, tex: "tx_saturn", ring: true }
+  ];
+  var VIEW = { outer: false };
+  function sunTexURL(){ var c = document.createElement("canvas"); c.width = 256; c.height = 128; var g = c.getContext("2d");
+    g.fillStyle = "#ffb52e"; g.fillRect(0, 0, 256, 128);
+    for (var i = 0; i < 900; i++) { var x = Math.random()*256, y = Math.random()*128, r = Math.random()*6 + 1; g.fillStyle = "rgba(" + (Math.random() < .5 ? "255,240,160" : "230,120,20") + "," + (Math.random()*.35) + ")"; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+    return c.toDataURL(); }
+  function dotTex(){ var c = document.createElement("canvas"); c.width = c.height = 32; var g = c.getContext("2d"), gr = g.createRadialGradient(16,16,0,16,16,16);
+    gr.addColorStop(0,"rgba(255,255,255,1)"); gr.addColorStop(.3,"rgba(255,240,200,.6)"); gr.addColorStop(1,"rgba(255,240,200,0)"); g.fillStyle = gr; g.fillRect(0,0,32,32); return new THREE.CanvasTexture(c); }
+  function ringTexURL(){ var c = document.createElement("canvas"); c.width = 256; c.height = 8; var g = c.getContext("2d");
+    for (var x = 0; x < 256; x++) { var a = .35 + .5*Math.abs(Math.sin(x*.21)) * (x % 37 < 4 ? .2 : 1); g.fillStyle = "rgba(225,205,150," + a.toFixed(2) + ")"; g.fillRect(x, 0, 1, 8); } return c.toDataURL(); }
   if (window.AFRAME && !AFRAME.components["solar-sim"]) AFRAME.registerComponent("solar-sim", {
     init: function () {
       var root = this.el, self = this; this.planets = []; this.cam = null; this.v = new THREE.Vector3();
-      var glow = document.createElement("a-image"); glow.setAttribute("src", glowURL()); glow.setAttribute("width", 0.22); glow.setAttribute("height", 0.22);
-      glow.setAttribute("material", "transparent:true; shader:flat; depthWrite:false"); root.appendChild(glow); this.glow = glow;
-      var sun = document.createElement("a-sphere"); sun.setAttribute("radius", 0.045); sun.setAttribute("material", "color:#FFC83D; emissive:#FF9F1C; emissiveIntensity:1"); root.appendChild(sun);
-      PLANETS.forEach(function (p) {
+      var light = document.createElement("a-entity"); light.setAttribute("light", "type:point; intensity:1.3; distance:0; decay:0; color:#fff3d6"); light.setAttribute("position", "0 0 0.02"); root.appendChild(light);
+      var amb = document.createElement("a-entity"); amb.setAttribute("light", "type:ambient; intensity:0.25; color:#9fb6d9"); root.appendChild(amb);
+      var glow = document.createElement("a-image"); glow.setAttribute("src", glowURL()); glow.setAttribute("width", 0.24); glow.setAttribute("height", 0.24);
+      glow.setAttribute("material", "transparent:true; shader:flat; depthWrite:false; blending:additive"); root.appendChild(glow); this.glow = glow;
+      var sun = document.createElement("a-sphere"); sun.setAttribute("radius", 0.042); sun.setAttribute("segments-width", 32); sun.setAttribute("segments-height", 16);
+      sun.setAttribute("material", { src: sunTexURL(), shader: "flat" }); sun.setAttribute("position", "0 0 0.02"); root.appendChild(sun); this.sun = sun;
+      /* غبار نجوم يطفو فوق البطاقة */
+      var n = 160, pos = new Float32Array(n*3); for (var i = 0; i < n; i++) { pos[i*3] = (Math.random() - .5)*1.0; pos[i*3+1] = (Math.random() - .5)*.66; pos[i*3+2] = Math.random()*.18; }
+      var geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      this.dust = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xfff1c4, size: 0.012, map: dotTex(), transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending })); root.object3D.add(this.dust);
+      function add(p, outer) {
         var ring = document.createElement("a-ring"); ring.setAttribute("radius-inner", p.r - 0.002); ring.setAttribute("radius-outer", p.r + 0.002);
         ring.setAttribute("segments-theta", 128); ring.setAttribute("material", "color:#4DC6EB; opacity:0.55; transparent:true; side:double; shader:flat"); root.appendChild(ring);
         var holder = document.createElement("a-entity"); root.appendChild(holder);
-        var im = document.createElement("a-image"), sz = p.size*3.2; im.setAttribute("src", "../assets/orbits/pl_" + p.id + ".webp"); im.setAttribute("width", sz); im.setAttribute("height", sz);
-        im.setAttribute("material", "transparent:true; alphaTest:0.2; shader:flat"); holder.appendChild(im);
-        var halo = document.createElement("a-ring"); halo.setAttribute("radius-inner", sz*0.62); halo.setAttribute("radius-outer", sz*0.72); halo.setAttribute("material", "color:#ffd76a; shader:flat; transparent:true; opacity:0.95; side:double"); halo.setAttribute("visible", false); holder.appendChild(halo);
-        var lab = document.createElement("a-image"); lab.setAttribute("src", labelURL(p.name)); lab.setAttribute("width", 0.085); lab.setAttribute("height", 0.024); lab.setAttribute("position", "0 " + (sz*0.75) + " 0.001");
-        lab.setAttribute("material", "transparent:true; shader:flat; depthTest:false"); lab.setAttribute("visible", false); holder.appendChild(lab);
-        self.planets.push({ p: p, el: holder, ring: ring, halo: halo, lab: lab, img: im });
-      });
+        var ball = document.createElement("a-sphere"); ball.setAttribute("radius", p.size); ball.setAttribute("segments-width", 36); ball.setAttribute("segments-height", 18);
+        ball.setAttribute("material", "src:../assets/orbits/" + (p.tex || ("tx_" + p.id)) + ".jpg; roughness:0.85; metalness:0; color:" + (p.id === "venus" ? "#e6c98f" : p.id === "saturn" ? "#efd9a2" : "#ffffff")); ball.setAttribute("rotation", "90 0 0"); holder.appendChild(ball);
+        if (p.ring) { var sr = document.createElement("a-ring"); sr.setAttribute("radius-inner", p.size*1.35); sr.setAttribute("radius-outer", p.size*2.3); sr.setAttribute("segments-theta", 64);
+          sr.setAttribute("material", { src: ringTexURL(), transparent: true, side: "double", shader: "flat" }); sr.setAttribute("rotation", "72 0 0"); }
+        var bill = document.createElement("a-entity"); holder.appendChild(bill);
+        if (p.ring) { var tilt = document.createElement("a-entity"); tilt.setAttribute("rotation", "0 0 18"); tilt.appendChild(sr); bill.appendChild(tilt); }
+        var halo = document.createElement("a-ring"); halo.setAttribute("radius-inner", p.size*1.45); halo.setAttribute("radius-outer", p.size*1.7); halo.setAttribute("material", "color:#ffd76a; shader:flat; transparent:true; opacity:0.95; side:double"); halo.setAttribute("visible", false); bill.appendChild(halo);
+        var lab = document.createElement("a-image"); lab.setAttribute("src", labelURL(p.name)); lab.setAttribute("width", 0.085); lab.setAttribute("height", 0.024); lab.setAttribute("position", "0 " + (p.size*2.1) + " 0.002");
+        lab.setAttribute("material", "transparent:true; shader:flat; depthTest:false"); lab.setAttribute("visible", false); bill.appendChild(lab);
+        self.planets.push({ p: p, el: holder, ring: ring, halo: halo, lab: lab, ball: ball, bill: bill, outer: outer, spin: Math.random()*6 });
+      }
+      PLANETS.forEach(function (p) { add(p, false); }); OUTER.forEach(function (p) { add(p, true); });
     },
-    tick: function (t) {
+    tick: function (t, dt) {
       if (!this.cam) { var c = this.el.sceneEl.camera; if (c) this.cam = c; }
       var cw = null; if (this.cam) { cw = this.v; this.cam.getWorldPosition(cw); }
       if (cw) this.glow.object3D.lookAt(cw);
+      this.sun.object3D.rotation.z += (dt || 16)*0.0002;
+      if (this.dust) { this.dust.rotation.z += (dt || 16)*0.00002; this.dust.material.opacity = 0.55 + 0.25*Math.sin(t*0.002); }
       this.planets.forEach(function (o) {
-        var a = angleOf(o.p), sel = M.sel.length ? M.sel.indexOf(o.p.id) >= 0 : true, pick = M.sel.indexOf(o.p.id) >= 0;
-        o.el.object3D.position.set(o.p.r * Math.cos(a), o.p.r * Math.sin(a), 0.012);
-        o.el.object3D.scale.setScalar(pick ? 1.35 : (sel ? 1 : 0.7));
-        if (cw) o.el.object3D.lookAt(cw);
+        var vis = !o.outer || VIEW.outer; o.el.object3D.visible = vis; o.ring.object3D.visible = vis; if (!vis) return;
+        var a = angleOf(o.p), pick = M.sel.indexOf(o.p.id) >= 0, sel = !M.sel.length || pick;
+        o.el.object3D.position.set(o.p.r * Math.cos(a), o.p.r * Math.sin(a), 0.02 + o.p.size*0.6);
+        o.el.object3D.scale.setScalar(pick ? 1.3 : (sel ? 1 : 0.75));
+        o.spin += (dt || 16)*0.0012; o.ball.object3D.rotation.y = o.spin;
+        if (cw) o.bill.object3D.lookAt(cw);
         o.halo.object3D.visible = pick; o.lab.object3D.visible = pick || !M.sel.length;
-        o.img.getObject3D("mesh") && (o.img.getObject3D("mesh").material.opacity = sel ? 1 : 0.35);
-        o.ring.getObject3D("mesh") && (o.ring.getObject3D("mesh").material.opacity = pick ? 0.95 : (M.sel.length ? 0.2 : 0.55));
+        var rm = o.ring.getObject3D("mesh"); if (rm) rm.material.opacity = pick ? 0.95 : (M.sel.length ? 0.2 : 0.55);
       });
     }
   });
   window.POE = {
     PLANETS: PLANETS, SIM: SIM, ar: ar, angleOf: angleOf, laps: laps,
     onFrame: function (f) { listeners.push(f); },
-    M: M,
+    M: M, VIEW: (typeof VIEW !== "undefined" ? VIEW : {}), OUTER: (typeof OUTER !== "undefined" ? OUTER : []),
     isSel: function (id) { return !M.sel.length || M.sel.indexOf(id) >= 0; },
     initMission: function (panel, mode) {
       M.mode = mode; listeners.push(function () { mUpdate(); }); mRender(panel); requestAnimationFrame(loop);
