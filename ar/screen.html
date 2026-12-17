@@ -3,43 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>"كنوز السماء بين يديك" – النسخة البديلة (بدون كاميرا) | نوخذة الفضاء</title>
+<title>"كنوز السماء بين يديك" – البديل ثلاثي الأبعاد (بدون كاميرا) | نوخذة الفضاء</title>
 <link rel="stylesheet" href="../css/theme.css">
+<script src="../lib/aframe-v1.5.0.min.js"></script>
 <script src="../js/progress.js"></script>
 <script src="poe.js"></script>
-<style>
-  canvas{display:block;width:100%;max-width:640px;margin:0 auto;border-radius:18px;border:2px solid var(--gold);background:#0b1a2e}
-</style>
 <script src="../js/nav.js"></script>
+<style>
+  #view{position:relative;width:100%;max-width:640px;height:min(60vh,440px);margin:0 auto;border-radius:18px;border:2px solid var(--gold);overflow:hidden;background:#0b1a2e;touch-action:none}
+  #view a-scene{width:100%;height:100%}
+  #hint{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:14px;color:#F7F0E3;pointer-events:none;opacity:.85}
+  .badge3d{display:inline-block;background:#65529B;color:#fff;border-radius:999px;padding:4px 12px;font-weight:700}
+</style>
 </head>
 <body>
 <nav class="topnav" id="nav"></nav>
 <div class="wrap">
-  <span class="tag">بديل تعليمي عند تعذّر استخدام الكاميرا – محاكاة على الشاشة، وليست واقعًا معززًا</span>
+  <span class="badge3d">بديل ثلاثي الأبعاد على الشاشة – ليس واقعًا معززًا</span>
   <h1>"كنوز السماء بين يديك"</h1>
-  <canvas id="c" width="640" height="420" role="img" aria-label="محاكاة للشمس وأربعة كواكب تدور حولها: عطارد والزهرة والأرض والمريخ"></canvas>
+  <p class="note">استخدم هذا البديل عندما لا تعمل الكاميرا. اسحب النموذج بإصبعك لتراه من زوايا مختلفة.</p>
+  <div id="view">
+    <a-scene embedded vr-mode-ui="enabled: false" renderer="colorManagement: true; antialias: true" background="color: #0b1a2e" loading-screen="enabled: false">
+      <a-entity camera position="0 0 0.75" look-controls="enabled: false" wasd-controls="enabled: false"></a-entity>
+      <a-light type="ambient" intensity="0.8"></a-light>
+      <a-light type="point" intensity="1.6" position="0 0 0.3"></a-light>
+      <a-entity id="model" rotation="-55 0 0"><a-entity solar-sim></a-entity></a-entity>
+    </a-scene>
+    <div id="hint">↔ اسحب لتدوير النموذج</div>
+  </div>
   <p class="note" style="text-align:center">الأزمنة بنسبها الحقيقية، أما الأحجام والمسافات فليست بمقياس حقيقي.</p>
   <section id="sheet" style="border:2px solid var(--gold);border-radius:18px;padding:14px;margin:14px 0" aria-label="لوحة المهمة"></section>
-  <div style="text-align:center"><a class="btn ghost" href="index.html">العودة إلى نسخة الواقع المعزز</a></div>
+  <div style="text-align:center"><a class="btn ghost" id="toAR" href="scan.html">العودة إلى نسخة الواقع المعزز</a></div>
 </div>
 <script>
-var c = document.getElementById("c"), g = c.getContext("2d");
-var stars = []; for (var i = 0; i < 120; i++) stars.push([Math.random() * 640, Math.random() * 420, Math.random() * 1.6 + .3]);
-var SCALE = 720, CX = 320, CY = 210;
-POE.onFrame(function () {
-  g.clearRect(0, 0, 640, 420);
-  g.fillStyle = "#fff"; stars.forEach(function (s) { g.globalAlpha = .7; g.beginPath(); g.arc(s[0], s[1], s[2], 0, 7); g.fill(); });
-  g.globalAlpha = 1;
-  var grd = g.createRadialGradient(CX, CY, 4, CX, CY, 40); grd.addColorStop(0, "#FFF3B0"); grd.addColorStop(1, "#FF9F1C");
-  g.fillStyle = grd; g.beginPath(); g.arc(CX, CY, 30, 0, 7); g.fill();
-  POE.PLANETS.forEach(function (p) {
-    var R = p.r * SCALE;
-    g.strokeStyle = "rgba(207,233,255,.6)"; g.lineWidth = 1.5; g.beginPath(); g.arc(CX, CY, R, 0, 7); g.stroke();
-    var a = POE.angleOf(p), x = CX + R * Math.cos(a), y = CY - R * Math.sin(a);
-    g.fillStyle = p.color; g.beginPath(); g.arc(x, y, p.size * 420, 0, 7); g.fill();
-  });
-});
-POE.init(document.getElementById("sheet"), { observeHint: "راقب الكواكب وهي تدور حول الشمس في الصورة." });
+var MISSION = /[?&]mission=1/.test(location.search);
+if (MISSION) { POE.initMission(document.getElementById("sheet"), "3d"); document.getElementById("toAR").href = "scan.html?mission=1"; }
+else POE.init(document.getElementById("sheet"), { observeHint: "راقب الكواكب وهي تدور حول الشمس في النموذج." });
+(function(){
+  var v = document.getElementById("view"), m = document.getElementById("model"), drag = null, rx = -55, ry = 0;
+  v.addEventListener("pointerdown", function(e){ drag = {x:e.clientX, y:e.clientY, rx:rx, ry:ry}; v.setPointerCapture(e.pointerId); });
+  v.addEventListener("pointermove", function(e){ if (!drag) return; ry = drag.ry + (e.clientX - drag.x)*.4; rx = Math.max(-90, Math.min(0, drag.rx + (e.clientY - drag.y)*.4));
+    m.setAttribute("rotation", rx + " " + ry + " 0"); });
+  v.addEventListener("pointerup", function(){ drag = null; });
+})();
 </script>
 <script>buildNav("meet");</script>
 </body>
