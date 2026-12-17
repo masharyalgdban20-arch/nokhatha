@@ -2,859 +2,145 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>"في أثر سهيل" – الإبحار بين الكواكب | نوخذة الفضاء</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>"لغز المدارات المعطّلة" – الإبحار بين الكواكب | نوخذة الفضاء</title>
 <link rel="stylesheet" href="../css/theme.css">
 <script src="../js/progress.js"></script>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#06101f}
+html,body{margin:0;height:100%;overflow:hidden;background:#050b18;color:var(--pearl)}
+body.big{font-size:22px}
 #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;direction:ltr}
-.hud{position:fixed;top:8px;left:8px;right:8px;display:flex;gap:8px;align-items:center;z-index:20;pointer-events:none;flex-wrap:wrap}
-.hud>*{pointer-events:auto}
-.pill{background:rgba(8,20,40,.82);border:2px solid var(--gold);border-radius:999px;padding:4px 12px;font:700 16px "Tajawal";color:var(--pearl);display:flex;align-items:center;gap:6px;min-height:40px}
-.pill img{height:30px}
-.hbtn{background:rgba(8,20,40,.85);border:2px solid var(--gold);color:var(--pearl);border-radius:14px;min-width:46px;min-height:46px;font:700 20px "Tajawal";cursor:pointer}
-.stars i{font-style:normal;color:#3a4a63}.stars i.on{color:#ffd76a}
-#mini{position:fixed;top:62px;left:10px;width:190px;height:107px;border:2px solid var(--gold);border-radius:10px;z-index:19;background:#000;display:none}
-#talk{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(760px,94vw);background:rgba(8,20,40,.94);border:2px solid var(--gold);border-radius:18px;padding:10px 14px;display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;z-index:70;cursor:pointer}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:linear-gradient(#0b1a30ee,#0b1a3000);pointer-events:none}
+.top>*{pointer-events:auto}
+.ttl{font:700 17px "Tajawal";color:var(--gold);line-height:1.2}.ttl small{display:block;color:var(--pearl);font-weight:400;font-size:13px}
+.pill{background:rgba(8,20,40,.85);border:2px solid var(--gold);border-radius:999px;padding:3px 12px;font:700 15px "Tajawal";color:var(--pearl);display:flex;align-items:center;gap:6px;min-height:40px}
+#enWrap{min-width:150px}#enWrap .bar{flex:1;height:12px;background:#22324d;border-radius:8px;overflow:hidden;min-width:70px}
+#enBar{display:block;height:100%;width:20%;background:linear-gradient(90deg,#168C93,#4DC6EB);transition:width 1s}
+#enWrap.pulse{animation:pulse 1s 2}@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(77,198,235,.35)}}
+.hb{background:rgba(8,20,40,.88);border:2px solid var(--gold);color:var(--pearl);border-radius:14px;min-width:46px;min-height:46px;font:700 19px "Tajawal";cursor:pointer}
+.hb:focus-visible,.btn:focus-visible,.tool:focus-visible{outline:3px solid #4DC6EB;outline-offset:2px}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;gap:6px;justify-content:center;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));pointer-events:none;flex-wrap:wrap}
+.bottom .hb{pointer-events:auto;font-size:15px;padding:0 10px}
+#mini{position:fixed;top:66px;left:10px;width:96px;height:113px;border:2px solid var(--gold);border-radius:10px;z-index:19;background:#000}
+#where{position:fixed;top:66px;right:10px;z-index:19;background:rgba(8,20,40,.8);border-radius:10px;padding:2px 10px;font:700 15px "Tajawal";color:var(--gold)}
+#joy{position:fixed;left:18px;bottom:70px;width:124px;height:124px;border-radius:50%;border:3px solid rgba(255,255,255,.5);background:rgba(8,20,40,.35);z-index:21;touch-action:none}
+#joy i{position:absolute;left:37px;top:37px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.75)}
+@media (hover:hover) and (pointer:fine){#joy{opacity:.55}}
+#act{position:fixed;right:18px;bottom:78px;z-index:21;min-height:64px;min-width:150px;max-width:46vw;font-size:19px;display:none;border-radius:18px}
+#act.show{display:inline-flex}
+#talk{position:fixed;left:50%;transform:translateX(-50%);bottom:72px;width:min(760px,94vw);background:rgba(8,20,40,.96);border:2px solid var(--gold);border-radius:18px;padding:10px 14px;display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;z-index:70;cursor:pointer}
 #talk img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--pearl)}
 #talk b{color:var(--gold);display:block;font-size:16px}#talk p{margin:0;font-size:19px;line-height:1.55}
-#joy{position:fixed;left:22px;bottom:22px;width:130px;height:130px;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(8,20,40,.35);z-index:21;touch-action:none;display:none}
-#joy i{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.75)}
-#act{position:fixed;right:22px;bottom:40px;z-index:21;min-height:64px;min-width:150px;font-size:22px;display:none}
-.ov{position:fixed;inset:0;background:rgba(3,10,22,.86);z-index:50;display:none;align-items:center;justify-content:center;padding:12px;overflow:auto}
+#talk::after{content:"اضغط للمتابعة";position:absolute;left:12px;bottom:4px;font-size:12px;opacity:.6}
+.toast{position:fixed;top:120px;left:50%;transform:translateX(-50%) translateY(-10px);background:var(--gold);color:var(--navy);font:700 18px "Tajawal";padding:8px 18px;border-radius:999px;z-index:80;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.ov{position:fixed;inset:0;background:rgba(3,10,22,.82);z-index:50;display:none;align-items:center;justify-content:center;padding:10px;overflow:auto}
 .ov.show{display:flex}
-.box{background:var(--pearl);color:var(--navy);border:3px solid var(--gold);border-radius:22px;padding:16px 18px;max-width:900px;width:100%;max-height:94vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-.box h2{margin:.1em 0 .4em;color:var(--navy);font-size:24px}
-.box .btn.ghost{color:var(--navy)}
-.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.ship{border:3px solid #c9bfa9;border-radius:16px;background:#fff;padding:8px;width:170px;text-align:center;cursor:pointer;font:700 17px "Tajawal";color:var(--navy)}
-.ship img{width:150px;height:86px;object-fit:contain}
-.ship.sel{border-color:var(--teal);box-shadow:0 0 0 4px rgba(22,140,147,.3)}
-.ship .d{font-size:26px;color:var(--teal)}
-#chartWrap{position:relative;width:min(100%,calc(52vh*5/4));margin:0 auto;aspect-ratio:5/4;border-radius:14px;overflow:hidden;direction:ltr}
-#chart{width:100%;height:100%;display:block;touch-action:none}
-.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
-.tool{min-height:50px}.tool.on{background:var(--gold);color:var(--navy)}
-.note{background:#fff8e6;border:2px dashed var(--gold);border-radius:14px;padding:10px 14px;margin:8px 0}
-.clue{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:6px 10px;margin:6px 0;border:1px solid #e2d6bb}
-.clue img{width:44px;height:44px;border-radius:50%;object-fit:cover}
-.scale{display:flex;gap:8px;justify-content:center;margin:8px 0}
-.scale span{width:30px;height:30px;border-radius:50%;border:2px solid var(--gold);background:#e9e1cf}
-.scale span.on{background:radial-gradient(circle at 35% 30%,#fff,#e8e2f5 55%,#b9aed6)}
-.opt{display:block;width:100%;text-align:right;margin:6px 0}
-.fb{min-height:1.6em;font-weight:700;margin:6px 0}
-.fb.ok{color:#127a50}.fb.no{color:#b3261e}
-.cover{position:fixed;inset:0;z-index:45;display:none;background:#000 center/cover no-repeat}
-.cover.show{display:block}
-.colors{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.colors button{background:#fff;border:3px solid #c9bfa9;border-radius:18px;padding:6px;cursor:pointer}
-.colors img{height:150px}
-.colors button.sel{border-color:var(--teal)}
-select{font:700 18px "Tajawal";padding:6px 8px;border-radius:10px;border:2px solid var(--gold)}
-#found{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:75;background:rgba(8,20,40,.92);border:3px solid var(--gold);border-radius:22px;padding:12px 18px;text-align:center;pointer-events:none;transition:transform .35s,opacity .35s;color:var(--pearl);font:700 20px "Tajawal"}
-#found.show{transform:translate(-50%,-50%) scale(1);opacity:1}#found img{height:90px;display:block;margin:0 auto 6px}
-.gapbar{width:90px;height:12px;background:#22324d;border-radius:8px;overflow:hidden;direction:ltr}.gapbar i{display:block;height:100%;background:linear-gradient(90deg,#4DC6EB,#ffd76a);transition:width .8s}
-.ev{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.slot{background:#efe6d2;border:3px dashed #c9a96a;border-radius:14px;min-height:110px;padding:6px;cursor:pointer}
-.slot h4{margin:0 0 4px;font-size:15px;color:var(--navy)}.slot.x{border-color:#b3261e}.card{background:#fff;border:2px solid #d8c9a6;border-radius:10px;padding:6px 8px;margin:4px 0;font-size:16px;cursor:pointer;box-shadow:0 2px 0 #d8c9a6}
-.card.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(22,140,147,.35)}.strip{background:#fff6df;border:2px solid #c9a96a;border-radius:6px;padding:10px;margin:6px 0;cursor:pointer;font-size:19px;clip-path:polygon(0 8%,4% 0,10% 9%,18% 1%,26% 8%,35% 0,44% 9%,55% 2%,63% 9%,72% 0,82% 8%,90% 1%,100% 7%,100% 93%,94% 100%,86% 92%,76% 100%,66% 93%,56% 100%,46% 92%,36% 100%,26% 93%,16% 100%,8% 92%,0 99%)}
-@media (max-width:640px){.ev{grid-template-columns:1fr}}
-.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);font:700 20px "Tajawal";padding:8px 18px;border-radius:999px;z-index:80;display:none}
-@media (max-height:520px) and (orientation:landscape){.cgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;align-items:start}.cgrid #chartWrap{width:min(100%,calc(74vh*5/4))}.box{max-width:98vw}}
-@media (max-height:520px){.ship{width:130px;padding:4px}.ship img{width:110px;height:52px}.ship .d{font-size:20px}.box{padding:10px 12px}.box h2{font-size:20px}}
-@media (max-width:640px){#mini{width:130px;height:73px}.pill{font-size:14px}#act{min-width:120px;right:14px}#joy{width:116px;height:116px}#joy i{left:33px;top:33px}}
+.box{background:#F7F0E3;color:#10243D;border:3px solid var(--gold);border-radius:22px;padding:14px 18px;max-width:900px;width:100%;max-height:94vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.box h2{margin:.1em 0 .3em;color:#10243D;font-size:24px}.box h3{margin:.5em 0 .3em;font-size:18px;color:#10243D}
+.box .btn.ghost{color:#10243D}.sub{margin:0 0 .4em;color:#4a3a20}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.fb{min-height:1.5em;font-weight:700;margin:6px 0}.fb.ok{color:#127a50}.fb.no{color:#b3261e}
+.small{font-size:14px;opacity:.85}.note{background:#fff8e6;border:2px dashed var(--gold);border-radius:14px;padding:8px 12px;margin:8px 0;font-size:16px}
+.tb{width:100%;border-collapse:collapse;margin:6px 0;font-size:16px}.tb td,.tb th{border-bottom:1px solid #e2d6bb;padding:5px 8px;text-align:right}.tb th{background:#10243D;color:#fff}
+.reward{text-align:center}.reward .big{font-size:56px}.lead{font-size:19px}
+.pearl{width:90px;height:90px;border-radius:50%;margin:0 auto;background:radial-gradient(circle at 35% 30%,#fff,#7fe3e0 40%,#168C93 75%,#0b5a60);box-shadow:0 0 40px #4DC6EB;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 70px #4DC6EB}}
+.opts{display:flex;flex-direction:column;gap:6px}.opt{justify-content:flex-start;text-align:right;min-height:52px}
+.opt.right{background:#127a50}.opt.wrong{background:#8a3a3a}.prog{font-size:14px;color:#7a5b20}
+.q p{font-size:19px;font-weight:700;margin:.4em 0}
+/* الخريطة */
+.solar{display:flex;align-items:center;gap:4px;direction:ltr;background:#081426;border-radius:16px;padding:12px 8px;overflow-x:auto;position:relative}
+.sun{flex:none;width:52px;height:52px;border-radius:50%;background:radial-gradient(#fff7c2,#ffb020);display:grid;place-items:center;color:#7a4e00;font-size:26px;box-shadow:0 0 24px #ffb020}
+.slot{flex:none;width:calc(54px + var(--i)*4px);min-height:90px;border:2px dashed rgba(255,255,255,.35);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer;position:relative}
+.slot .num{position:absolute;top:2px;font-size:12px;opacity:.7}.slot.got{border-style:solid;border-color:#4DC6EB;background:rgba(77,198,235,.12)}
+.slot.hover{background:rgba(255,215,106,.2)}.slot.next{border-color:#ffd76a;box-shadow:0 0 0 3px rgba(255,215,106,.5)}
+.slot.pop{animation:pop .5s}@keyframes pop{40%{transform:scale(1.15)}}
+.slot b,.pcard b{font-size:13px}
+.axis{display:flex;justify-content:space-between;direction:ltr;font-size:13px;color:#7a5b20;margin:2px 4px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.pcard,.vcard{background:#fff;border:2px solid #d8c9a6;border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:grab;font:700 15px "Tajawal";color:#10243D;min-width:64px;min-height:48px;touch-action:none}
+.pcard.sel,.vcard.sel{border-color:#168C93;box-shadow:0 0 0 3px rgba(22,140,147,.35)}
+.pcard.ghost{position:fixed;transform:translate(-50%,-50%);z-index:999;pointer-events:none;opacity:.9}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pl{display:block;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,var(--c) 45%);position:relative}
+.pl.ring::after{content:"";position:absolute;left:-30%;right:-30%;top:40%;height:20%;border:2px solid #b99a55;border-radius:50%}
+.lab,.two,.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+#sim{width:100%;max-width:min(400px,62vh);border-radius:14px;touch-action:none;display:block;margin:0 auto}
+.tasks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.chip{background:#fff;border:1px solid #d8c9a6;border-radius:999px;padding:4px 10px;font-size:15px}
+.race{display:flex;gap:16px;justify-content:center;margin:8px 0}.clock{text-align:center;width:150px}.clock svg{width:110px;height:110px;transform:rotate(-90deg)}
+.clock .bg{fill:none;stroke:#e2d6bb;stroke-width:10}.clock .fg{fill:none;stroke:#168C93;stroke-width:10;stroke-dasharray:264;stroke-dashoffset:264;stroke-linecap:round}
+.clock b{display:block;font-size:15px}.clock.fin .fg{stroke:#D4B36A}.clock.fin b::after{content:" ✓"}
+.cell{cursor:pointer;background:#fffaf0;text-align:center!important;font-weight:700}.cell.ok{background:#dff3ec;cursor:default}
+.bar{display:grid;grid-template-columns:110px 1fr 46px;gap:6px;align-items:center;margin:4px 0;font-size:14px}.bar i{display:block;height:16px;border-radius:8px}
+.claim{display:flex;gap:10px;align-items:center;background:#1b1535;color:#fff;border-radius:14px;padding:8px 12px}.claim img{width:56px;height:56px;border-radius:12px}.claim p{margin:0;font-size:19px;font-weight:700}
+.steps li{margin:6px 0}.seg{display:inline-flex;gap:6px;flex-wrap:wrap}.btn.on{background:var(--gold);color:#10243D}.opt2{display:block;margin:4px 0;width:100%;text-align:right}
+.evq details{background:#fff;border-radius:10px;padding:4px 8px;margin:4px 0}
+.orbits{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;direction:ltr}.orb{width:calc(90px + var(--j)*12px);min-height:110px;border-radius:50% 50% 14px 14px;border:2px solid #4DC6EB;background:#081426;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 14px "Tajawal"}
+.orb.sel,.li.sel{box-shadow:0 0 0 4px #ffd76a}.list{display:flex;flex-direction:column;gap:6px}.li{background:#fff;border:2px solid #d8c9a6;border-radius:12px;padding:10px;text-align:right;font:700 17px "Tajawal";cursor:pointer;color:#10243D}
+.keys{display:flex;gap:10px;justify-content:center;margin:10px 0}.keys span{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#ddd;color:#888;font-weight:700;transition:.4s}
+.keys span.on{background:linear-gradient(#ffe39a,#D4B36A);color:#10243D}.keys span.in{transform:translateY(-14px) scale(1.15);box-shadow:0 0 20px #ffd76a}.keys.big span{width:60px;height:60px;font-size:24px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.tool{background:#fff;border:2px solid #d8c9a6;border-radius:14px;padding:8px;text-align:center;cursor:pointer;font:16px "Tajawal";color:#10243D;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tool .ic{font-size:30px}.tool small{font-size:13px;color:#6b5a3a}.tool:disabled,.tool.dim{opacity:.5;cursor:default}
+details.ev{background:#fff;border-radius:12px;padding:6px 10px;margin:6px 0;border:1px solid #e2d6bb}details.ev summary{font-weight:700;cursor:pointer}details.ev.locked{opacity:.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:#081426;color:#fff;border-radius:999px;padding:3px 10px;font-size:14px}
+.mapgrid{display:grid;grid-template-columns:1fr 70px 1fr;grid-template-areas:". c ." "d h m" "a h t" "l h p" ". k .";gap:8px}
+.mapgrid::before{content:"";grid-area:h;background:#3a4d63;border-radius:8px}
+.mroom{border:2px solid #d8c9a6;border-radius:12px;padding:12px 6px;font:700 15px "Tajawal";cursor:pointer;color:#fff}.mroom.lock{background:#8b8b96;cursor:default}.mroom.done{background:#168C93}.mroom.todo{background:#b3261e}
+.r-cockpit{grid-area:c;grid-column:1/4}.r-maps{grid-area:m}.r-dist{grid-area:d}.r-time{grid-area:t}.r-data{grid-area:a}.r-pred{grid-area:p}.r-hall{grid-area:l}.r-core{grid-area:k;grid-column:1/4}
+.mlist{font-size:18px}.mlist .done{color:#127a50}.mlist .now{font-weight:700}
+.set label{display:flex;gap:10px;align-items:center;font-size:18px;margin:8px 0;cursor:pointer}.set input{width:24px;height:24px}
+.munther-tip{background:#e6f6f7;border-radius:14px;padding:10px 14px;font-size:18px}
+.log{max-height:170px;overflow:auto;font-size:15px}
+#cine{position:fixed;inset:0;z-index:45;display:none;background:#000 center/cover no-repeat;transition:background-image .6s}
+#cine.show{display:block}#cine.alarm::after{content:"";position:absolute;inset:0;background:rgba(206,17,38,.18);animation:al 2s infinite}
+@keyframes al{50%{background:rgba(206,17,38,.05)}}
+#cine.glitch{animation:gl .4s 3}@keyframes gl{30%{filter:hue-rotate(80deg) contrast(1.3);transform:translateX(-4px)}60%{transform:translateX(4px)}}
+#cine.calmglow::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 40%,rgba(77,198,235,.25))}
+#skip{position:fixed;top:14px;left:14px;z-index:75;display:none}
+@media (max-width:700px){#mini,#where{top:150px}.bottom .lbl{display:none}.bottom .hb{font-size:20px;min-width:52px}.lab,.two,.split{grid-template-columns:1fr}.ttl small{display:none}#enWrap{min-width:120px}.top .pill{font-size:13px;min-height:36px}.hb{min-width:42px;min-height:42px}#act{min-width:120px;font-size:16px}.bottom .hb{font-size:13px}}
+@media (max-height:480px){#mini{top:56px;width:60px;height:70px}#where{top:56px}#joy{width:104px;height:104px;bottom:56px}#joy i{left:27px;top:27px}#act{bottom:60px;min-height:52px}#talk{bottom:56px}.bottom{padding:4px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="game" aria-label="لعبة في أثر سهيل: امشِ في السفينة والمحطات واجمع الأدلة"></canvas>
+<canvas id="game" aria-label="سفينة اللؤلؤ الفضائية: تحرّك بين الغرف وتفاعل مع الأجهزة"></canvas>
 <canvas id="mini" aria-hidden="true"></canvas>
+<div id="where" aria-live="polite">قمرة القيادة</div>
 
-<div class="hud" id="hud" style="display:none">
-  <span class="pill" title="دورك في الطاقم"><img id="badge" src="../assets/suhail/badge_1.webp" alt=""><span id="rank">الرضيف</span></span>
-  <span class="pill stars" id="stars" aria-label="النجوم"></span>
-  <span class="pill" aria-label="أيام المطاردة">⏳ <span id="days">٠</span> يوم</span>
-  <span class="pill" aria-label="المسافة بينك وبين سهيل"><img src="../assets/suhail/av_suhail.jpg" alt="" style="height:26px;border-radius:50%"><span class="gapbar"><i id="gap" style="width:80%"></i></span></span>
+<div class="top">
+  <div class="ttl">نوخذة الفضاء<small>لغز المدارات المعطّلة</small></div>
+  <span class="pill" title="المهمة الحالية">🎯 <span id="mission"></span></span>
+  <span class="pill" id="enWrap" title="طاقة المركبة">⚡ <span class="bar"><i id="enBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="طاقة المركبة"></i></span><span id="enTxt">٢٠٪</span></span>
+  <span class="pill" title="المهمات المكتملة">✓ <span id="doneN">٠ / ٧</span></span>
   <span style="flex:1"></span>
-  <button class="hbtn" id="bookBtn" aria-label="دفتر الأدلة">📒</button>
-  <button class="hbtn" id="hintBtn" aria-label="مساعدة">🎯</button>
-  <button class="hbtn" id="muteBtn" aria-label="الصوت">🔊</button>
+  <button class="hb" id="setBtn" aria-label="الإعدادات">⚙️</button>
+  <button class="hb" id="muteBtn" aria-label="الصوت">🔊</button>
+  <button class="hb" id="pauseBtn" aria-label="إيقاف مؤقت (Esc)">⏸️</button>
+</div>
+
+<div class="bottom">
+  <button class="hb" id="mapBtn" aria-label="الخريطة">🗺️<span class="lbl"> الخريطة</span></button>
+  <button class="hb" id="bookBtn" aria-label="دفتر الأدلة">📒<span class="lbl"> دفتر الأدلة</span></button>
+  <button class="hb" id="bagBtn" aria-label="الحقيبة">🎒<span class="lbl"> الحقيبة</span></button>
+  <button class="hb" id="taskBtn" aria-label="المهمات">📋<span class="lbl"> المهمات</span></button>
+  <button class="hb" id="helpBtn" aria-label="مساعدة مُنذِر">🤖<span class="lbl"> مساعدة مُنذِر</span></button>
 </div>
 
 <div id="joy" aria-hidden="true"><i></i></div>
-<button class="btn gold" id="act"></button>
+<button class="btn gold" id="act" aria-live="polite">✋ تفاعل</button>
 <div id="talk" role="status" aria-live="polite"><img id="tAv" alt=""><div><b id="tWho"></b><p id="tTxt"></p></div></div>
-<div class="toast" id="toast"></div><div id="found"><img id="fImg" alt=""><span id="fTxt"></span></div>
-<div class="cover" id="cover"></div>
-<div class="ov" id="ov"><div class="box" id="box"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="cine" role="img" aria-label="مشهد سينمائي"></div>
+<button class="btn ghost" id="skip" style="color:#fff;border-color:#fff">تخطَّ ⏭</button>
+<div class="ov" id="ov"><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
 
-<script>
-"use strict";
-var Q = new URLSearchParams(location.search), FAST = Q.has("fast");
-var A = "../assets/suhail/";
-function ar(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
-function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-function sleep(ms){ return new Promise(function(r){ setTimeout(r, FAST ? Math.min(ms, 40) : ms); }); }
-function stuName(){ try { return (NokhathaProgress.get().studentName || "").trim(); } catch(e){ return ""; } }
-
-/* ---------- الصور ---------- */
-var IMG = {};
-function img(k, src){ var i = new Image(); i.src = src; IMG[k] = i; return i; }
-["bg_ship","bg_pearl","bg_shell","bg_star","bg_table"].forEach(function(k){ img(k, A + k + ".jpg"); });
-["det_blue","det_red","det_yellow","det_purple","spr_mishari","spr_suhail","spr_tawash","spr_diver","spr_saib","spr_nahham","spr_guard",
- "ship_boom","ship_sambuk","ship_jalibut","it_note","it_dana","it_cloth","it_feather","it_shell","badge_1","badge_2","badge_3","badge_4","badge_5"].forEach(function(k){ img(k, A + k + ".webp"); });
-["st_venus","st_earth","st_mars","st_mercury"].forEach(function(k){ img(k, "../assets/n7/" + k + ".png"); });
-
-/* ---------- الشخصيات والأصوات ---------- */
-var WHO = {
-  mishari:{n:"مشاري", av:"../assets/n7/av_mishari.jpg"}, munther:{n:"مُنذِر", av:"../assets/munther.png"},
-  tawash:{n:"الطواش", av:A+"av_tawash.jpg"}, suhail:{n:"سهيل", av:A+"av_suhail.jpg"},
-  diver:{n:"الغيص", av:A+"av_diver.jpg"}, saib:{n:"السيب", av:A+"av_saib.jpg"},
-  nahham:{n:"النهّام", av:A+"av_nahham.jpg"}, guard:{n:"حارس المحطة", av:A+"av_guard.jpg"}
-};
-var L = {
-  s_tw1:["tawash","يا ويلي! الدانة… أكبر لؤلؤة عند جدّك، اختفت من الصندوق! وهذي ورقة مكانها!"],
-  s_su1:["suhail","إن كنت نوخذة صدق… الحقني! وأنا أترك لك أثري في كل محطة. سهيل."],
-  s_mi1:["mishari","سهيل! أصغر بحّار عندنا، ويموت في الألغاز. يا {N}، اسأل البحّارة في السفينة، وبنلحقه!"],
-  s_mo1:["munther","امشِ بعصا التحكم أو بالأسهم، واقترب من البحّار واضغط «تحدّث». أدلتك تنحفظ في الدفتر."],
-  s_dv1:["diver","رأيت سهيل يركب المركب اللي رحلته أقصر من رحلة البوم."],
-  s_sb1:["saib","سمعته يقول: رايح المحطة اللي تدور مع كوكب أبعد عن الشمس من الزهرة."],
-  s_nh1:["nahham","لوح المراكب في سطح المراكب فوق، وحبل الغوّاص في المخزن. الدليل يبي له عين!"],
-  s_rp:["munther","أخذت حبل الغوّاص! بتمدّه من الشمس لكل محطة على طاولة الخرائط وتعدّ العُقد."],
-  s_mo2:["munther","جمعت الأدلة! روح لطاولة الخرائط واختر المركب والمحطة."],
-  s_need:["munther","باقي أدلة ما جمعتها. اضغط 🎯 وأدلّك."],
-  s_mo3:["munther","قارن الأيام في اللوح، وقِس البُعد بحبل الغوّاص من الشمس، ثم اختر واضغط «أبحر»."],
-  s_ok1:["munther","قرار نوخذة! انطلق!"],
-  s_gd0:["guard","سهيل؟ ما شفناه هني! راجع أدلتك يا نوخذة."],
-  s_mo4:["munther","انتبه: المركب اللي اخترته مو اللي في الدليل. قارن الأيام بالأيام مرة ثانية."],
-  s_mo5:["munther","البُعد نقيسه من الشمس، مو من مكانك. عدّ العُقد."],
-  s_gd1:["guard","مرّ ولد مستعجل… قال إنه يبي محطة كوكبها أقرب إلى الشمس من كوكبنا، الأرض."],
-  s_mi2:["mishari","اكتملت ورقة سهيل! تقول: «ركبتُ أطول رحلة!»"],
-  s_gd2:["guard","قال لي: كوكب محطتي الجاية أبعد عن الشمس من الأرض."],
-  s_wd1:["munther","ريح الشمال! طارت ورقة الأثر، الحقها!"],
-  s_mi3:["mishari","اكتملت الورقة: «رحلتي أطول من رحلة الجالبوت وأقصر من رحلة السنبوك.»"],
-  note2:["suhail","ركبتُ أطول رحلة!"], note3:["suhail","رحلتي أطول من رحلة الجالبوت وأقصر من رحلة السنبوك."],
-  s_pc:["munther","قطعة من ورقة ممزقة! سهيل مزّق أثره… دوّر على باقي القطع."],
-  s_mg3:["mishari","أظن سهيل راح محطة المرجانة… شكلها أبعد وحدة عن الشمس!"],
-  s_ev:["munther","قبل الإبحار، رتّب أدلتك على اللوح: أي دليل يحدد المركب؟ وأيها يحدد المحطة؟ وهل فيه دليل مشكوك فيه؟"],
-  s_run:["suhail","هههه! الحقني إن قدرت!"],
-  s_nr:["mishari","شوف! المركب اللي يطلع… فيه سهيل! فاتنا بدقيقة!"],
-  s_ch1:["suhail","مو بهالسهولة يا نوخذة!"],
-  s_brd:["munther","هذا لوح المراكب: كل الأيام هنا لنفس المشوار، فقارن الأيام بالأيام."],
-  s_dock:["munther","هنا مرسى سفينتك. اجمع أدلة المحطة أولًا، ثم ارجع هنا لتختار وجهتك."],
-  s_su2:["suhail","هههه! أدركتني يا نوخذة! حلّ لغزي الأخير وخذ الدانة."],
-  s_su3:["suhail","تستاهلها! بس عندي سؤال ما أعرف جوابه: الكواكب نفسها، تحتاج كلها نفس الزمن عشان تدور حول الشمس؟"],
-  s_mi4:["mishari","هذا لغز الملتقى! هيا يا {N}!"],
-  s_tw2:["tawash","رجعت الدانة! يا نوخذة، خذ ختمي على جدول الملاحة."],
-  s_tw3:["tawash","قبل ما تروح، جاوب عن أسئلتي الخمسة. كل جواب صح لؤلؤة على ميزاني."],
-  s_tw4:["tawash","ميزاني مليان! لؤلؤة المعرفة لك."],
-  s_tw5:["tawash","قربت! راجع اللي فاتك وتعال جرّب مرة ثانية."],
-  s_mo6:["munther","صرت أنت سهيل! اختر محطة ومركبًا سرًّا، واكتب دليلين، وأعطِ الجهاز لزميلك."],
-  s_mo7:["munther","دليلك يحتمل أكثر من جواب، أو ما ينطبق على اختيارك. جرّب جملة ثانية."],
-  s_mst:["munther","وصلت! بس خلّنا نتأكد من مهارتك بسؤال سريع."],
-  s_trap:["munther","اخترت المحطة القريبة منك على الخريطة، لكن الدليل يسأل عن البُعد من الشمس. عدّ العُقد من الشمس."],
-  s_xd:["munther","مهمة إضافية لك: درّب عينك على المسافات. قِس بالحبل وقارن."],
-  s_xt:["munther","مهمة إضافية لك: سباق المراكب! توقّع من يصل أولًا."],
-  s_xh:["munther","أنت متقن! أدلة المحطة القادمة أصعب… ركّز!"],
-  s_f1:["munther","أحسنت!"], s_f2:["munther","قرار صحيح!"], s_f3:["munther","قريب… حاول مرة ثانية."]
-};
-var muted = false, curAudio = null, lastKey = null, talking = false;
-function lineText(k){ var n = stuName() || "يا نوخذة"; return L[k][1].replace("{N}", n); }
-function say(k){
-  lastKey = k; var who = WHO[L[k][0]], txt = lineText(k);
-  $("tAv").src = who.av; $("tWho").textContent = who.n; $("tTxt").textContent = txt;
-  $("talk").style.display = "grid"; talking = true;
-  return new Promise(function(res){
-    var done = false, t;
-    function fin(){ if (done) return; done = true; clearTimeout(t); try { if (curAudio) curAudio.pause(); } catch(e){}
-      $("talk").style.display = "none"; talking = false; $("talk").onclick = null; res(); }
-    $("talk").onclick = fin;
-    var ms = FAST ? 60 : Math.max(2600, txt.length * 75);
-    function timed(){ t = setTimeout(fin, ms); }
-    if (muted || FAST) { timed(); return; }
-    var a = new Audio("../audio/suhail/" + k + ".mp3"); curAudio = a;
-    a.onended = function(){ setTimeout(fin, 350); };
-    a.onerror = timed;
-    a.play().then(function(){ t = setTimeout(fin, 30000); }).catch(timed);
-  });
-}
-function sfx(f){ if (muted || FAST) return; try { var a = new Audio("../audio/" + f); a.volume = .6; a.play().catch(function(){}); } catch(e){} }
-var toastT;
-function toast(s){ $("toast").textContent = s; $("toast").style.display = "block"; clearTimeout(toastT); toastT = setTimeout(function(){ $("toast").style.display = "none"; }, 1800); }
-
-/* ---------- العوالم (إحداثيات الصورة الأصلية ٢٥٧٦×١٤٤٩) ---------- */
-function R(x0,y0,x1,y1){ return {r:[x0,y0,x1,y1]}; }
-function E(cx,cy,rx,ry){ return {e:[cx,cy,rx,ry]}; }
-var WORLDS = {
-  ship:{bg:"bg_ship", start:[1170,975], walk:[R(720,330,1760,470),R(800,470,930,820),R(1640,470,1800,820),R(300,770,830,1010),R(230,870,330,960),R(820,850,1000,1000),E(1290,945,330,85),R(1110,760,1470,900),R(1080,990,1480,1170),R(1590,850,1780,1000),R(1760,690,2320,790),R(1760,780,1840,1130),R(2100,780,2320,1130),R(1760,1080,2320,1140)]},
-  pearl:{bg:"bg_pearl", start:[1300,1300], walk:[E(1300,790,480,280),R(1120,1000,1480,1440),E(470,820,230,180),E(2130,820,230,180),R(680,640,840,800),R(1760,640,1920,800)]},
-  shell:{bg:"bg_shell", start:[1290,1300], walk:[E(1290,780,520,300),R(1100,1040,1480,1440),E(450,830,260,170),E(2130,830,260,170),R(660,830,800,1000),R(1780,830,1920,1000)]},
-  star:{bg:"bg_star", start:[1290,1300], walk:[R(890,620,1700,1050),R(1120,1040,1480,1440),R(330,690,790,930),R(1810,690,2300,930),R(760,640,900,900),R(1700,640,1840,900)]}
-};
-var MW = 2576, MH = 1449;
-function walkable(w, x, y){
-  return w.walk.some(function(s){
-    if (s.r) return x >= s.r[0] && x <= s.r[2] && y >= s.r[1] && y <= s.r[3];
-    var dx = (x - s.e[0]) / s.e[2], dy = (y - s.e[1]) / s.e[3]; return dx*dx + dy*dy <= 1;
-  });
-}
-
-/* ---------- بيانات المطاردة ---------- */
-var SHIPS = {jalibut:"الجالبوت", boom:"البوم", sambuk:"السنبوك"};
-var STATIONS = { shell:{n:"المحارة",pl:"الزهرة",img:"st_venus",k:4,ang:160}, pearl:{n:"اللؤلؤة",pl:"الأرض",img:"st_earth",k:5,ang:330}, star:{n:"النجمة",pl:"المريخ",img:"st_mars",k:8,ang:348}, coral:{n:"المرجانة",pl:"عطارد",img:"st_mercury",k:2,ang:228} };
-function stN(id){ return STATIONS[id].n + " (" + STATIONS[id].pl + ")"; }
-var STEPS = {
-  1:{from:"ship", to:"pearl", show:["shell","pearl"], you:{ang:100,k:9.4}, ships:["boom","jalibut"],
-     V:[{boom:20,jalibut:12},{boom:17,jalibut:9},{boom:24,jalibut:15}], ans:function(d){ return "jalibut"; }},
-  2:{from:"pearl", to:"shell", show:["shell","pearl","star"], you:{st:"pearl"}, ships:["jalibut","boom","sambuk"],
-     V:[{jalibut:18,boom:21,sambuk:25},{jalibut:26,boom:22,sambuk:19},{jalibut:20,boom:27,sambuk:23}],
-     ans:function(d){ return Object.keys(d).sort(function(a,b){ return d[b]-d[a]; })[0]; }},
-  3:{from:"shell", to:"star", show:["shell","pearl","star","coral"], you:{st:"shell"}, ships:["jalibut","boom","sambuk"],
-     V:[{jalibut:16,boom:19,sambuk:23},{jalibut:14,boom:17,sambuk:20},{jalibut:18,boom:21,sambuk:24}], ans:function(d){ return "boom"; }}
-};
-var CLUEDEF = { s_dv1:"t", s_sb1:"d", s_gd1:"d", note2:"t", s_gd2:"d", note3:"t", s_mg3:"x" };
-var STEPCLUES = {1:["s_dv1","s_sb1"], 2:["s_gd1","note2"], 3:["s_gd2","note3","s_mg3"]};
-var FOOT = { ship:[[1170,975],[1290,900],[1290,700],[860,640],[860,480],[1100,420],[1250,390]], pearl:[[1300,1300],[1300,1000],[1500,850],[1800,720],[2100,820]], shell:[[1290,1300],[1290,1000],[1000,900],[700,900],[450,830]], star:[[1290,1300],[1290,1000],[1290,800]] };
-var RANKS = [["الرضيف",1],["السيب",2],["الغيص",3],["النهّام",4],["النوخذة",5]];
-
-/* ---------- حالة اللعبة ---------- */
-var KEY = "sailHunt";
-var G = { pieces:0, gap:.8, evDone:false, step:1, color:"blue", days:0, stars:{}, clues:[], seen:{}, rope:false, v:0, wrong:0, hint:false, measured:{}, rank:0, err:{d:0,t:0}, extra:null,
-  tot:{d:0, t:0, hints:0, trap:0, riddle:0, mastery:0, quiz:[], extra:[]} };
-function saveG(){ try { NokhathaProgress.set(KEY, {step:G.step, color:G.color, days:G.days, stars:G.stars, rank:G.rank, at:new Date().toISOString()}); } catch(e){} }
-function setRank(i){ G.rank = Math.max(G.rank, i); $("rank").textContent = RANKS[G.rank][0]; $("badge").src = A + "badge_" + RANKS[G.rank][1] + ".webp"; }
-function renderHud(){
-  var tot = 0; Object.keys(G.stars).forEach(function(k){ tot += G.stars[k]; });
-  $("stars").innerHTML = '<i class="on">★</i> ' + ar(tot) + ' / ٩'; if ($("gap")) $("gap").style.width = Math.round(G.gap*100) + "%"; $("days").textContent = ar(G.days);
-}
-
-/* ---------- الكانفس والكاميرا ---------- */
-var cv = $("game"), cx = cv.getContext("2d"), mini = $("mini"), mx = mini.getContext("2d");
-var DPR = 1, VW = 0, VH = 0, SC = 1;
-function resize(){
-  DPR = Math.min(2, window.devicePixelRatio || 1); VW = innerWidth; VH = innerHeight;
-  cv.width = VW * DPR; cv.height = VH * DPR; SC = Math.max(VW / 1150, VH / 760);
-  mini.width = mini.clientWidth * DPR; mini.height = mini.clientHeight * DPR;
-}
-addEventListener("resize", resize);
-
-var camOv = null, puffs = [], dust = [], puffT = 0, W = null, P = {x:0,y:0,dir:1,moving:false,t:0}, M = {x:0,y:0,dir:1}, trail = [], ents = [], cam = {x:0,y:0}, target = null, focusEnt = null, inputLock = true, playing = false;
-function loadWorld(id, at){
-  W = WORLDS[id]; W.id = id; var s = at || W.start; P.x = s[0]; P.y = s[1]; M.x = P.x - 90; M.y = P.y + 10; trail = [];
-  cam.x = P.x; cam.y = P.y; target = null; buildEnts(id);
-}
-function ent(o){ o.r = o.r || 170; o.h = o.h || 180; ents.push(o); return o; }
-function buildEnts(id){
-  ents = []; var st = G.step;
-  if (id === "ship") {
-    ent({id:"diver", x:560, y:930, spr:"spr_diver", label:"تحدّث", need:true, use:function(){ return clue("s_dv1","diver"); }});
-    ent({id:"saib", x:2220, y:960, spr:"spr_saib", label:"تحدّث", need:true, use:function(){ return clue("s_sb1","saib"); }});
-    ent({id:"nahham", x:1290, y:840, spr:"spr_nahham", label:"تحدّث", use:function(){ return say("s_nh1"); }});
-    ent({id:"rope", x:390, y:930, item:true, label:"خذ الحبل", need:true, h:0, use:function(){ G.rope = true; sfx("fx_lantern.mp3"); return say("s_rp"); }});
-    ent({id:"board", x:1250, y:380, item:true, label:"اقرأ اللوح", need:true, h:0, use:function(){ return showBoard(); }});
-    ent({id:"table", x:1965, y:960, item:true, label:"افتح الخريطة", final:true, r:200, h:0, use:function(){ return decide(); }});
-  } else {
-    var bx = 1170, by = 1160;
-    ent({id:"board", x:bx, y:by, item:true, label:"اقرأ اللوح", need:true, h:0, use:function(){ return showBoard(); }});
-    ent({id:"dock", x:1300, y:1390, item:true, label:"إلى الخريطة", final:true, r:150, h:0, use:function(){ return decide(); }});
-    if (id !== "star" && (G.extra === "dist" || G.extra === "time")) ent({id:"extra", x:1430, y:1160, item:true, label:"مهمة إضافية", need:true, h:0, use:function(){ return extraTask(G.extra); }});
-    if (id === "pearl") {
-      ent({id:"guard", x:1010, y:780, spr:"spr_guard", label:"تحدّث", need:true, use:function(){ return clue("s_gd1","guard"); }});
-      ent({id:"trace", x:2180, y:860, spr:"it_cloth", h:70, label:"التقط", need:true, use:function(){ hideEnt("trace"); return piece("it_cloth", "منديل سهيل… وفيه قطعة ورقة!"); }});
-      spot("sp1", 1300, 520, true); spot("sp2", 2010, 650, true); spot("sp3", 330, 940, false); spot("sp4", 1620, 590, false);
-    }
-    if (id === "shell") {
-      ent({id:"guard", x:1560, y:740, spr:"spr_guard", label:"تحدّث", need:true, use:function(){ return clue("s_gd2","guard").then(wind); }});
-      ent({id:"trace", x:1600, y:760, spr:"it_feather", h:80, label:"التقط", need:true, hidden:true, use:function(){ hideEnt("trace"); return piece("it_feather", "ريشة نورس… وفيها قطعة ورقة!"); }});
-      spot("sp1", 2250, 860, true); spot("sp2", 1290, 680, true); spot("sp3", 300, 880, false); spot("sp4", 1960, 720, false);
-    }
-    if (id === "star") {
-      ents = [];
-      ent({id:"suhail", x:1290, y:760, spr:"spr_suhail", h:165, label:"تحدّث", need:true, final:true, flee:[[2120,820],[560,820],[1290,720]], fi:0, use:function(){ return climax(); }});
-    }
-  }
-}
-var EMPTY = ["لا شيء هنا… إلا رائحة البخور!", "لا شيء… مجرد وسائد ناعمة.", "فارغ! سهيل ماكر."];
-function spot(id, x, y, has){
-  ent({id:id, x:x, y:y, item:true, h:0, r:150, label:"🔍 افحص", look:true, use:function(){
-    if (this.done) return Promise.resolve(); this.done = true;
-    if (has) return piece("it_note", "قطعة من ورقة ممزقة!");
-    toast(EMPTY[Math.floor(Math.random()*EMPTY.length)]); return Promise.resolve(); }});
-}
-function piece(imgk, txt){
-  G.pieces++; found(A + imgk + ".webp", txt + " (" + ar(G.pieces) + " من ٣)"); buzz(60); sfx("fx_lantern.mp3");
-  var p = sleep(1300);
-  if (G.pieces === 1) p = p.then(function(){ return say("s_pc"); });
-  if (G.pieces >= 3) p = p.then(assemble);
-  return p;
-}
-function assemble(){
-  var key = G.step === 2 ? "note2" : "note3", full = L[key][1], words = full.split(" "), n = words.length, cut = [Math.ceil(n/3), Math.ceil(2*n/3)];
-  var parts = [words.slice(0,cut[0]).join(" "), words.slice(cut[0],cut[1]).join(" "), words.slice(cut[1]).join(" ")];
-  return new Promise(function(res){
-    var order = [], idx = [0,1,2].sort(function(){ return Math.random() - .5; });
-    if (idx.join() === "0,1,2") idx = [2,0,1];
-    function draw(msg, cls){
-      openOv('<h2>ركّب ورقة سهيل</h2><p>اضغط القطع بالترتيب الصحيح لتقرأ الرسالة (من أولها).</p>' +
-        idx.map(function(i){ var k = order.indexOf(i); return '<div class="strip" data-i="' + i + '" style="' + (k >= 0 ? "opacity:.45" : "") + '">' + (k >= 0 ? ar(k+1) + " – " : "") + parts[i] + '</div>'; }).join("") +
-        '<div class="note" style="min-height:2em">' + order.map(function(i){ return parts[i]; }).join(" ") + '</div><div class="fb ' + (cls||"") + '">' + (msg||"") + '</div>');
-      [].forEach.call(document.querySelectorAll(".strip"), function(b){ b.onclick = function(){ var i = +b.dataset.i; if (order.indexOf(i) >= 0) return; order.push(i);
-        if (order.length === 3) { if (order.join() === "0,1,2") { draw("اكتملت الرسالة!", "ok"); setTimeout(function(){ closeOv(); G.clues.push(key);
-              say(G.step === 2 ? "s_mi2" : "s_mi3").then(res); }, FAST ? 10 : 1000); return; }
-          order = []; draw("الجملة غير مفهومة… جرّب ترتيبًا آخر.", "no"); return; }
-        draw(); }; });
-    }
-    draw();
-  });
-}
-function found(src, txt){ $("fImg").src = src; $("fTxt").textContent = txt; var f = $("found"); f.classList.add("show"); clearTimeout(found.t); found.t = setTimeout(function(){ f.classList.remove("show"); }, FAST ? 50 : 1500); }
-function buzz(ms){ try { if (navigator.vibrate) navigator.vibrate(ms); } catch(e){} }
-function getEnt(id){ for (var i = 0; i < ents.length; i++) if (ents[i].id === id) return ents[i]; return null; }
-function hideEnt(id){ var e = getEnt(id); if (e) e.hidden = true; }
-function clue(k, who){ G.seen[k] = 1; if (G.clues.indexOf(k) < 0) G.clues.push(k); buzz(40); return say(k); }
-function wind(){
-  var e = getEnt("trace"); sfx("fx_storm.mp3"); shake = 1; buzz([80,60,120]);
-  return say("s_wd1").then(function(){
-    e.hidden = false; e.fly = {x0:1560,y0:720,x1:420,y1:860,t:0};
-  });
-}
-function needsLeft(){ var l = ents.filter(function(e){ return e.need && !e.used && !e.final; });
-  if ((W.id === "pearl" || W.id === "shell") && G.pieces < 3) ents.forEach(function(e){ if (e.look && !e.done && l.indexOf(e) < 0) l.push(e); });
-  return l; }
-
-/* ---------- الإدخال ---------- */
-var keys = {}, joyV = {x:0,y:0}, joyOn = false;
-addEventListener("keydown", function(e){ keys[e.key] = true; if ((e.key === "Enter" || e.key === " ") && focusEnt && !inputLock) { e.preventDefault(); useEnt(focusEnt); } });
-addEventListener("keyup", function(e){ keys[e.key] = false; });
-var joy = $("joy"), knob = joy.querySelector("i");
-function joyMove(ev){ var r = joy.getBoundingClientRect(), x = ev.clientX - r.left - r.width/2, y = ev.clientY - r.top - r.height/2, d = Math.hypot(x,y), m = r.width/2 - 20;
-  if (d > m) { x *= m/d; y *= m/d; } knob.style.transform = "translate(" + x + "px," + y + "px)"; joyV = {x:x/m, y:y/m}; }
-joy.addEventListener("pointerdown", function(e){ joyOn = true; joy.setPointerCapture(e.pointerId); joyMove(e); target = null; });
-joy.addEventListener("pointermove", function(e){ if (joyOn) joyMove(e); });
-function joyEnd(){ joyOn = false; joyV = {x:0,y:0}; knob.style.transform = ""; }
-joy.addEventListener("pointerup", joyEnd); joy.addEventListener("pointercancel", joyEnd);
-cv.addEventListener("pointerdown", function(e){
-  if (inputLock || !W) return;
-  var wx = cam.x + (e.clientX - VW/2) / SC, wy = cam.y + (e.clientY - VH/2) / SC;
-  for (var i = 0; i < ents.length; i++) { var en = ents[i]; if (en.hidden) continue;
-    if (Math.hypot(wx - en.x, wy - (en.y - en.h/2)) < Math.max(70, en.h/2)) { if (Math.hypot(P.x - en.x, P.y - en.y) < en.r) { useEnt(en); return; } target = {x:en.x, y:en.y + 30, ent:en}; return; } }
-  target = {x:wx, y:wy};
-});
-$("act").addEventListener("click", function(){ if (focusEnt && !inputLock) useEnt(focusEnt); });
-
-function useEnt(en){
-  if (inputLock || talking) return; inputLock = true; target = null; $("act").style.display = "none";
-  if (en.final) { var left = needsLeft(); if (left.length) { return say("s_need").then(function(){ inputLock = false; }); } }
-  Promise.resolve(en.use()).then(function(){ en.used = true; inputLock = false;
-    if (!en.final && !needsLeft().length && W.id !== "star" && !G.toldDone) { G.toldDone = true; inputLock = true; say("s_mo2").then(function(){ inputLock = false; }); }
-  });
-}
-
-/* ---------- الحلقة ---------- */
-var last = 0, shake = 0;
-function step(dt){
-  if (!W) return;
-  var vx = 0, vy = 0;
-  if (!inputLock) {
-    if (keys.ArrowLeft || keys.a) vx -= 1; if (keys.ArrowRight || keys.d) vx += 1;
-    if (keys.ArrowUp || keys.w) vy -= 1; if (keys.ArrowDown || keys.s) vy += 1;
-    if (joyOn) { vx = joyV.x; vy = joyV.y; }
-    if (!vx && !vy && target) { var dx = target.x - P.x, dy = target.y - P.y, d = Math.hypot(dx,dy);
-      if (d < 18) { var te = target.ent; target = null; if (te && Math.hypot(P.x - te.x, P.y - te.y) < te.r) useEnt(te); } else { vx = dx/d; vy = dy/d; } }
-  }
-  var len = Math.hypot(vx, vy); P.moving = len > .1;
-  if (P.moving) {
-    if (len > 1) { vx /= len; vy /= len; }
-    var sp = 420 * dt, nx = P.x + vx*sp, ny = P.y + vy*sp;
-    if (walkable(W, nx, ny)) { P.x = nx; P.y = ny; }
-    else if (walkable(W, nx, P.y)) P.x = nx; else if (walkable(W, P.x, ny)) P.y = ny; else target = null;
-    if (Math.abs(vx) > .2) P.dir = vx > 0 ? 1 : -1; P.t += dt;
-    trail.push([P.x, P.y]); if (trail.length > 22) { var q = trail.shift(); M.dir = q[0] > M.x ? 1 : (q[0] < M.x ? -1 : M.dir); M.x = q[0]; M.y = q[1]; }
-  }
-  ents.forEach(function(e){ if (e.run) { var r = e.run, tx = r.pts[r.i][0], ty = r.pts[r.i][1], ddx = tx - e.x, ddy = ty - e.y, dd = Math.hypot(ddx, ddy), v = 700*dt;
-      if (Math.abs(ddx) > 1) e.dir = ddx > 0 ? 1 : -1;
-      if (dd <= v) { e.x = tx; e.y = ty; r.i++; if (r.i >= r.pts.length) { e.run = null; if (r.end) r.end(e); } } else { e.x += ddx/dd*v; e.y += ddy/dd*v; } }
-    if (e.flee && !e.run && e.fi < e.flee.length - 1 && !inputLock && Math.hypot(P.x - e.x, P.y - e.y) < 330) { var nxt = e.flee[e.fi]; e.fi++; e.run = {pts:[nxt], i:0}; toast("هههه! " + (e.fi === 1 ? "الحقني!" : "مو بهالسهولة!")); buzz(40); }
-  });
-  ents.forEach(function(e){ if (e.fly) { e.fly.t += dt / 1.6; var t = Math.min(1, e.fly.t);
-    e.x = e.fly.x0 + (e.fly.x1 - e.fly.x0) * t; e.y = e.fly.y0 + (e.fly.y1 - e.fly.y0) * t - Math.sin(t*Math.PI) * 260; if (t >= 1) e.fly = null; } });
-  var fx = P.x, fy = P.y - 60; if (camOv) { fx = camOv.x; fy = camOv.y; }
-  cam.x += (fx - cam.x) * Math.min(1, dt*(camOv ? 3 : 6)); cam.y += (fy - cam.y) * Math.min(1, dt*(camOv ? 3 : 6));
-  if (P.moving) { puffT += dt; if (puffT > .22) { puffT = 0; puffs.push({x:P.x + (Math.random()-.5)*20, y:P.y - 4, t:0}); } }
-  puffs.forEach(function(p){ p.t += dt; }); puffs = puffs.filter(function(p){ return p.t < .6; });
-  if (dust.length < 40) dust.push({x:cam.x + (Math.random()-.5)*1400, y:cam.y + (Math.random()-.5)*800, vx:(Math.random()-.5)*12, vy:-6 - Math.random()*10, a:Math.random()*6});
-  dust.forEach(function(d){ d.x += d.vx*dt; d.y += d.vy*dt; d.a += dt; }); dust = dust.filter(function(d){ return Math.abs(d.x - cam.x) < 900 && Math.abs(d.y - cam.y) < 600; });
-  var hw = VW/2/SC, hh = VH/2/SC; cam.x = Math.max(hw, Math.min(MW - hw, cam.x)); cam.y = Math.max(hh, Math.min(MH - hh, cam.y));
-  if (shake > 0) shake = Math.max(0, shake - dt);
-  // أقرب عنصر
-  focusEnt = null; var best = 1e9;
-  if (!inputLock) ents.forEach(function(e){ if (e.hidden || e.fly || e.run || (e.flee && e.fi < e.flee.length - 1)) return; var d = Math.hypot(P.x - e.x, P.y - e.y); if (d < e.r && d < best) { best = d; focusEnt = e; } });
-  var act = $("act");
-  if (focusEnt) { act.textContent = focusEnt.label; act.style.display = "inline-flex"; } else act.style.display = "none";
-}
-function drawSpr(k, x, y, h, dir, bob){
-  var im = IMG[k]; if (!im || !im.complete || !im.naturalWidth) return;
-  var w = im.naturalWidth * h / im.naturalHeight;
-  cx.save(); cx.translate(x, y + (bob||0)); if (dir < 0) cx.scale(-1, 1);
-  cx.fillStyle = "rgba(0,0,0,.28)"; cx.beginPath(); cx.ellipse(0, -4, w*.32, 10, 0, 0, 7); cx.fill();
-  cx.drawImage(im, -w/2, -h, w, h); cx.restore();
-}
-function ring(x, y, rr, t, col){
-  cx.save(); cx.strokeStyle = col || "rgba(255,215,106,.95)"; cx.lineWidth = 6; cx.shadowColor = "#ffd76a"; cx.shadowBlur = 18;
-  cx.globalAlpha = .55 + .45 * Math.sin(t*4); cx.beginPath(); cx.ellipse(x, y, rr, rr*.42, 0, 0, 7); cx.stroke(); cx.restore();
-}
-var hintPing = null;
-function render(now){
-  var t = now / 1000;
-  if (mini.style.display === "block" && mini.width !== Math.round(mini.clientWidth*DPR)) { mini.width = Math.round(mini.clientWidth*DPR); mini.height = Math.round(mini.clientHeight*DPR); }
-  cx.setTransform(DPR,0,0,DPR,0,0); cx.fillStyle = "#06101f"; cx.fillRect(0,0,VW,VH);
-  if (!W) return;
-  var sx = shake ? (Math.random()-.5)*14 : 0;
-  cx.setTransform(DPR*SC,0,0,DPR*SC, DPR*(VW/2 - cam.x*SC + sx), DPR*(VH/2 - cam.y*SC));
-  var bg = IMG[W.bg]; if (bg.complete) cx.drawImage(bg, 0, 0, MW, MH);
-  ents.forEach(function(e){ if (e.hidden || e.fly) return; if (e.need && !e.used) ring(e.x, e.y, e.item ? 70 : 62, t); else if (e.final) ring(e.x, e.y, 80, t, "rgba(77,198,235,.9)"); });
-  // آثار الأقدام
-  var fp = FOOT[W.id]; if (fp && W.id !== "star") { cx.fillStyle = "rgba(255,215,106," + (.35 + .2*Math.sin(t*3)) + ")"; var cnt = 0;
-    for (var i = 0; i < fp.length - 1; i++) { var a0 = fp[i], a1 = fp[i+1], sl = Math.hypot(a1[0]-a0[0], a1[1]-a0[1]), nn = Math.floor(sl/70);
-      for (var j = 0; j < nn; j++) { var u = j/nn, px = a0[0] + (a1[0]-a0[0])*u, py = a0[1] + (a1[1]-a0[1])*u, nx2 = -(a1[1]-a0[1])/sl, ny2 = (a1[0]-a0[0])/sl, side = (cnt++ % 2) ? 1 : -1;
-        cx.beginPath(); cx.ellipse(px + nx2*12*side, py + ny2*12*side, 9, 5, Math.atan2(a1[1]-a0[1], a1[0]-a0[0]), 0, 7); cx.fill(); } } }
-  puffs.forEach(function(p){ cx.fillStyle = "rgba(255,240,210," + (.35*(1 - p.t/.6)) + ")"; cx.beginPath(); cx.arc(p.x, p.y, 8 + p.t*30, 0, 7); cx.fill(); });
-  if (hintPing) { var hp = hintPing; ring(hp.x, hp.y, 110 + 20*Math.sin(t*6), t, "rgba(255,255,255,.95)"); }
-  var list = ents.filter(function(e){ return !e.hidden && e.spr; }).map(function(e){ return {y:e.y, f:function(){ var dd = e.run ? e.dir : (e.x > P.x ? -1 : 1);
-    drawSpr(e.spr, e.x, e.y, e.h, dd, e.fly ? 0 : (e.run ? -Math.abs(Math.sin(t*14))*10 : Math.sin(t*2 + e.x)*2)); }}; });
-  list.push({y:M.y, f:function(){ drawSpr("spr_mishari", M.x, M.y, 128, M.dir, 0); }});
-  list.push({y:P.y, f:function(){ drawSpr("det_" + G.color, P.x, P.y, 150, P.dir, P.moving ? -Math.abs(Math.sin(P.t*10))*8 : 0); }});
-  list.sort(function(a,b){ return a.y - b.y; }).forEach(function(o){ o.f(); });
-  ents.forEach(function(e){ if (e.hidden || !e.spr || !e.need || e.used || e.item || e.run) return; var by = e.y - e.h - 26 + Math.sin(t*4)*5;
-    cx.fillStyle = "#ffd76a"; cx.beginPath(); cx.arc(e.x, by, 20, 0, 7); cx.fill(); cx.fillStyle = "#10243D"; cx.font = "900 30px Tajawal"; cx.textAlign = "center"; cx.fillText("!", e.x, by + 11); });
-  ents.forEach(function(e){ if (!e.look || e.done || e.hidden) return; cx.font = "30px sans-serif"; cx.textAlign = "center"; cx.globalAlpha = .55 + .35*Math.sin(t*3 + e.x); cx.fillText("🔍", e.x, e.y - 30); cx.globalAlpha = 1; });
-  dust.forEach(function(d){ cx.fillStyle = "rgba(255,236,180," + (.18 + .15*Math.sin(d.a*2)) + ")"; cx.beginPath(); cx.arc(d.x, d.y, 2.2, 0, 7); cx.fill(); });
-  // الخريطة الصغيرة
-  var mw = mini.width, mh = mini.height; mx.setTransform(1,0,0,1,0,0);
-  if (bg.complete) mx.drawImage(bg, 0, 0, mw, mh);
-  var k = mw / MW; mx.strokeStyle = "#fff"; mx.lineWidth = 2*DPR; var hw = VW/2/SC, hh = VH/2/SC;
-  mx.strokeRect((cam.x-hw)*k, (cam.y-hh)*k, hw*2*k, hh*2*k);
-  ents.forEach(function(e){ if (e.hidden || !e.need || e.used) return; mx.fillStyle = "#ffd76a"; mx.beginPath(); mx.arc(e.x*k, e.y*k, 4*DPR, 0, 7); mx.fill(); });
-  mx.fillStyle = "#4DC6EB"; mx.beginPath(); mx.arc(P.x*k, P.y*k, 5*DPR, 0, 7); mx.fill();
-}
-function loop(now){ var dt = Math.min(.05, (now - last)/1000 || 0); last = now; step(dt); render(now); requestAnimationFrame(loop); }
-
-/* ---------- النوافذ ---------- */
-function openOv(html){ $("box").innerHTML = html; $("ov").classList.add("show"); inputLock = true; }
-function closeOv(){ $("ov").classList.remove("show"); }
-function boardDays(){ return STEPS[G.step].V[G.v]; }
-function showBoard(){
-  return new Promise(function(res){
-    var d = boardDays(), s = STEPS[G.step];
-    openOv('<h2>لوح مواعيد المراكب</h2><div class="note">كل المراكب في هذا اللوح تذهب في المشوار نفسه. الأيام تعني مدة الرحلة.</div><div class="row">' +
-      s.ships.map(function(id){ return '<div class="ship"><img src="' + A + 'ship_' + id + '.webp" alt=""><div>' + SHIPS[id] + '</div><div class="d">' + ar(d[id]) + ' يومًا</div></div>'; }).join("") +
-      '</div><div class="row" style="margin-top:10px"><button class="btn gold" id="ok">فهمت</button></div>');
-    G.seen.board = 1;
-    $("ok").onclick = function(){ closeOv(); if (!G.toldBoard) { G.toldBoard = 1; say("s_brd").then(res); } else res(); };
-  });
-}
-function showBook(){
-  var d = boardDays(), s = STEPS[G.step];
-  var h = '<h2>📒 دفتر الأدلة</h2>';
-  var cl = G.clues.filter(function(k){ return !G.oldClues || G.oldClues.indexOf(k) < 0; });
-  if (!cl.length) h += '<p>لم تجمع أدلة بعد في هذه المرحلة. امشِ وتحدّث مع من حولك.</p>';
-  cl.forEach(function(k){ var w = WHO[L[k][0]]; h += '<div class="clue"><img src="' + w.av + '" alt=""><div><b>' + w.n + ':</b> ' + esc(lineText(k)) + '</div></div>'; });
-  if (G.seen.board) h += '<div class="note">لوح المراكب: ' + s.ships.map(function(id){ return SHIPS[id] + ' ' + ar(d[id]) + ' يومًا'; }).join("، ") + '</div>';
-  var ms = Object.keys(G.measured); if (ms.length) h += '<div class="note">حبل الغوّاص: ' + ms.map(function(id){ return stN(id) + ' ' + ar(STATIONS[id].k) + ' عُقد'; }).join("، ") + '</div>';
-  h += '<div class="row"><button class="btn gold" id="ok">رجوع</button></div>';
-  openOv(h); $("ok").onclick = function(){ closeOv(); inputLock = false; };
-}
-$("bookBtn").onclick = function(){ if (!talking && !$("ov").classList.contains("show")) showBook(); };
-$("muteBtn").onclick = function(){ muted = !muted; this.textContent = muted ? "🔇" : "🔊"; if (muted && curAudio) curAudio.pause(); };
-$("hintBtn").onclick = function(){
-  if ($("ov").classList.contains("show") || talking) return;
-  openOv('<h2>🎯 مساعدة</h2><div class="row"><button class="btn" id="h1">أرني الهدف</button><button class="btn" id="h2">أعد الجملة</button><button class="btn ghost" id="h3">رجوع</button></div><p style="font-size:15px">«أرني الهدف» يُنقص نجمة من هذه المرحلة.</p>');
-  $("h1").onclick = function(){ closeOv(); inputLock = false; G.hint = true; G.tot.hints++; var n = needsLeft()[0] || ents.filter(function(e){ return e.final; })[0];
-    if (n) { hintPing = {x:n.x, y:n.y}; setTimeout(function(){ hintPing = null; }, 5000); toast("اتبع الدائرة البيضاء"); } };
-  $("h2").onclick = function(){ closeOv(); if (lastKey) { inputLock = true; say(lastKey).then(function(){ inputLock = false; }); } else inputLock = false; };
-  $("h3").onclick = function(){ closeOv(); inputLock = false; };
-};
-
-
-/* ---------- لوح الأدلة ---------- */
-function decide(){ return (G.evDone ? Promise.resolve() : evidence()).then(openChart); }
-function evidence(){
-  return say("s_ev").then(function(){ return new Promise(function(res){
-    var cards = STEPCLUES[G.step].filter(function(k){ return G.clues.indexOf(k) >= 0; }), place = {}, sel = null;
-    var SL = {t:"⛵ يحدد المركب (الأيام)", d:"🪐 يحدد المحطة (البُعد عن الشمس)", x:"✗ دليل مشكوك فيه"};
-    var WHY = {t:"هذا الدليل يقارن الأيام، فهو يحدد المركب.", d:"هذا الدليل يقارن البُعد عن الشمس، فهو يحدد المحطة.", x:"هذا ظنّ بلا قياس! عطارد أقرب الكواكب إلى الشمس، فالمرجانة ليست الأبعد. نتحقق بالحبل قبل أن نصدّق."};
-    function cardH(k){ var w = WHO[L[k][0]]; return '<div class="card' + (sel === k ? " sel" : "") + '" data-k="' + k + '"><b>' + w.n + ':</b> ' + esc(lineText(k)) + '</div>'; }
-    function draw(msg, cls){
-      var free = cards.filter(function(k){ return !place[k]; });
-      openOv('<h2>🧵 لوح الأدلة</h2><p>اضغط الدليل ثم اضغط الخانة المناسبة له.</p>' +
-        '<div>' + free.map(cardH).join("") + '</div>' +
-        '<div class="ev">' + ["t","d"].concat(G.step === 3 ? ["x"] : []).map(function(t){ return '<div class="slot' + (t === "x" ? " x" : "") + '" data-s="' + t + '"><h4>' + SL[t] + '</h4>' +
-          cards.filter(function(k){ return place[k] === t; }).map(function(k){ return '<div class="card" style="cursor:default">' + esc(lineText(k)) + '</div>'; }).join("") + '</div>'; }).join("") + '</div>' +
-        '<div class="fb ' + (cls||"") + '">' + (msg||"") + '</div><div class="row">' + (free.length ? '' : '<button class="btn gold" id="evok">إلى طاولة الخرائط ←</button>') + '</div>');
-      [].forEach.call(document.querySelectorAll(".card[data-k]"), function(c){ c.onclick = function(){ sel = c.dataset.k; draw(msg, cls); }; });
-      [].forEach.call(document.querySelectorAll(".slot"), function(sl){ sl.onclick = function(){ if (!sel) { draw("اختر دليلًا أولًا.", "no"); return; }
-        var t = CLUEDEF[sel], want = sl.dataset.s;
-        if (t === want) { place[sel] = t; var m = WHY[t]; sel = null; draw(m, "ok"); }
-        else { if (t === "x" || want === "x") G.tot.d++; else if (t === "d") G.tot.d++; else G.tot.t++;
-          var m2 = t === "x" ? "تمهّل! هل قاس مشاري بالحبل؟ هذا ظنّ، ضعه حيث يستحق." : "ليس هنا. " + WHY[t]; sel = null; draw(m2, "no"); } }; });
-      if ($("evok")) $("evok").onclick = function(){ G.evDone = true; closeOv(); res(); };
-    }
-    draw();
-  }); });
-}
-
-/* ---------- طاولة الخرائط ---------- */
-var CH = null;
-var OX = .508, OY = .478, KR = .045;
-function stPos(id, w, h){ var s = STATIONS[id], r = s.k * KR * h, a = s.ang * Math.PI/180; return {x:w*OX + Math.cos(a)*r, y:h*OY - Math.sin(a)*r, r:r}; }
-function youPos(w, h){ var y = STEPS[G.step].you; if (y.st) return stPos(y.st, w, h); var a = y.ang*Math.PI/180, r = y.k*KR*h; return {x:w*OX + Math.cos(a)*r, y:h*OY - Math.sin(a)*r}; }
-function openChart(){
-  return new Promise(function(res){
-    var s = STEPS[G.step], d = boardDays();
-    CH = {ship:null, st:null, rope:false, anim:null, res:res};
-    openOv('<h2>طاولة الخرائط</h2><div class="cgrid"><div id="chartWrap"><canvas id="chart"></canvas></div><div>' +
-      '<div class="tools"><button class="btn tool" id="ropeT">🪢 حبل الغوّاص</button><span id="chs" style="align-self:center;font-weight:700"></span></div>' +
-      '<div class="row" id="shipsRow">' + s.ships.map(function(id){ return '<button class="ship" data-id="' + id + '"><img src="' + A + 'ship_' + id + '.webp" alt=""><div>' + SHIPS[id] + '</div><div class="d">' + ar(d[id]) + ' يومًا</div></button>'; }).join("") + '</div>' +
-      '<div class="row" style="margin-top:8px"><button class="btn gold" id="sail" disabled>⛵ أبحر</button><button class="btn ghost" id="back">رجوع</button></div></div></div>');
-    if (!G.rope) $("ropeT").style.display = "none";
-    $("ropeT").onclick = function(){ CH.rope = !CH.rope; this.classList.toggle("on", CH.rope); upd(); };
-    [].forEach.call(document.querySelectorAll("#shipsRow .ship"), function(b){ b.onclick = function(){ CH.ship = b.dataset.id;
-      [].forEach.call(document.querySelectorAll("#shipsRow .ship"), function(x){ x.classList.toggle("sel", x === b); }); upd(); }; });
-    $("back").onclick = function(){ closeOv(); CH = null; inputLock = false; res(); };
-    $("sail").onclick = function(){ sailGo(); };
-    var c = $("chart");
-    c.onpointermove = function(e){ if (!CH.drag) return; var r = c.getBoundingClientRect(); CH.drag.x = e.clientX - r.left; CH.drag.y = e.clientY - r.top; };
-    c.onpointerup = function(e){ if (!CH.drag) return; var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, hit = null;
-      s.show.forEach(function(id){ var p = stPos(id, r.width, r.height); if (Math.hypot(x - p.x, y - p.y) < Math.max(34, r.height*.06)) hit = id; });
-      CH.drag = null; if (hit) { CH.anim = {id:hit, t:1, n:STATIONS[hit].k}; G.measured[hit] = 1; sfx("fx_lantern.mp3"); buzz(30); } upd(); };
-    c.onpointerdown = function(e){ var r = c.getBoundingClientRect(), x = (e.clientX - r.left), y = (e.clientY - r.top), best = null;
-      if (CH.rope && Math.hypot(x - r.width*OX, y - r.height*OY) < r.height*.09) { CH.drag = {x:x, y:y}; CH.anim = null; c.setPointerCapture(e.pointerId); return; }
-      s.show.forEach(function(id){ var p = stPos(id, r.width, r.height); if (Math.hypot(x - p.x, y - p.y) < Math.max(34, r.height*.06)) best = id; });
-      if (!best) return;
-      if (CH.rope) { CH.anim = {id:best, t:0, n:0}; G.measured[best] = 1; }
-      else CH.st = best;
-      upd(); };
-    function upd(){
-      $("sail").disabled = !(CH.ship && CH.st);
-      $("chs").textContent = CH.rope ? "اسحب الحبل من الشمس إلى المحطة (أو اضغط المحطة)" : ((CH.st ? "الوجهة: " + stN(CH.st) : "اضغط على المحطة التي ستبحر إليها") + (CH.ship ? " · المركب: " + SHIPS[CH.ship] : ""));
-    }
-    upd(); if (!G.toldChart) { G.toldChart = 1; inputLock = true; say("s_mo3"); }
-    requestAnimationFrame(drawChart);
-  });
-}
-function drawChart(now){
-  var c = $("chart"); if (!c || !CH) return;
-  var r = c.getBoundingClientRect(), w = r.width, h = r.height, dp = Math.min(2, devicePixelRatio || 1);
-  if (c.width !== Math.round(w*dp)) { c.width = Math.round(w*dp); c.height = Math.round(h*dp); }
-  var g = c.getContext("2d"); g.setTransform(dp,0,0,dp,0,0); g.clearRect(0,0,w,h);
-  var ti = IMG.bg_table; if (ti.complete) g.drawImage(ti, ti.naturalWidth*.18, ti.naturalHeight*.05, ti.naturalWidth*.64, ti.naturalHeight*.9, 0, 0, w, h);
-  var s = STEPS[G.step], ox = w*OX, oy = h*OY, t = (now||0)/1000;
-  s.show.forEach(function(id){ var p = stPos(id, w, h); g.strokeStyle = "rgba(247,240,227,.45)"; g.setLineDash([5,6]); g.lineWidth = 1.5; g.beginPath(); g.arc(ox, oy, p.r, 0, 7); g.stroke(); g.setLineDash([]); });
-  var sg = g.createRadialGradient(ox, oy, 2, ox, oy, h*.07); sg.addColorStop(0, "#fff7c2"); sg.addColorStop(.4, "#ffc843"); sg.addColorStop(1, "rgba(255,170,40,0)");
-  g.fillStyle = sg; g.beginPath(); g.arc(ox, oy, h*.07, 0, 7); g.fill();
-  g.font = "700 " + Math.round(h*.04) + "px Tajawal"; g.textAlign = "center"; g.fillStyle = "#fff";
-  g.fillText("الشمس", ox, oy + h*.075);
-  // الحبل
-  if (CH.drag) { var dx = CH.drag.x - ox, dy = CH.drag.y - oy, L2 = Math.hypot(dx, dy), unit = KR*h, nk = Math.floor(L2/unit);
-    g.strokeStyle = "#d9b98a"; g.lineWidth = 4; g.beginPath(); g.moveTo(ox, oy); g.lineTo(CH.drag.x, CH.drag.y); g.stroke();
-    for (var q = 1; q <= nk; q++) { g.fillStyle = "#7a4e26"; g.beginPath(); g.arc(ox + dx*q*unit/L2, oy + dy*q*unit/L2, 6, 0, 7); g.fill(); }
-    if (nk !== CH.lastK) { CH.lastK = nk; if (nk) sfx("fx_lantern.mp3"); }
-    g.fillStyle = "#ffd76a"; g.font = "700 " + Math.round(h*.045) + "px Tajawal"; g.fillText(ar(nk) + " عُقد", CH.drag.x, CH.drag.y - 16); }
-  if (CH.anim) { var a = CH.anim, p = stPos(a.id, w, h), k = STATIONS[a.id].k; a.t = Math.min(1, a.t + .02);
-    var ex = ox + (p.x - ox)*a.t, ey = oy + (p.y - oy)*a.t;
-    g.strokeStyle = "#d9b98a"; g.lineWidth = 4; g.beginPath(); g.moveTo(ox, oy); g.lineTo(ex, ey); g.stroke();
-    var shown = Math.floor(a.t * k + 1e-6);
-    for (var i = 1; i <= shown; i++) { var f = i / k; g.fillStyle = "#7a4e26"; g.beginPath(); g.arc(ox + (p.x-ox)*f, oy + (p.y-oy)*f, 6, 0, 7); g.fill(); }
-    if (shown > a.n) { a.n = shown; sfx("fx_lantern.mp3"); }
-    if (a.t >= 1) { g.fillStyle = "#ffd76a"; g.font = "700 " + Math.round(h*.045) + "px Tajawal"; g.fillText(ar(k) + " عُقد", (ox+p.x)/2, (oy+p.y)/2 - 12); }
-  }
-  s.show.forEach(function(id){ var p = stPos(id, w, h), sel = CH.st === id, im = IMG[STATIONS[id].img], rr = h*.045;
-    if (sel) { g.strokeStyle = "#4DC6EB"; g.lineWidth = 4; g.beginPath(); g.arc(p.x, p.y, rr + 6, 0, 7); g.stroke(); }
-    if (im && im.complete && im.naturalWidth) g.drawImage(im, p.x - rr, p.y - rr, rr*2, rr*2); else { g.fillStyle = "#F7F0E3"; g.beginPath(); g.arc(p.x, p.y, 12, 0, 7); g.fill(); }
-    g.fillStyle = "#fff"; g.font = "700 " + Math.round(h*.036) + "px Tajawal"; g.fillText(STATIONS[id].n, p.x, p.y - rr - 18);
-    g.fillStyle = "#ffd76a"; g.font = "700 " + Math.round(h*.03) + "px Tajawal"; g.fillText(STATIONS[id].pl, p.x, p.y - rr - 4); });
-  var yp = youPos(w, h); g.fillStyle = "#CE1126"; g.beginPath(); g.moveTo(yp.x, yp.y + 10); g.lineTo(yp.x - 10, yp.y - 8); g.lineTo(yp.x + 10, yp.y - 8); g.fill();
-  g.fillStyle = "#ffb3b3"; g.font = "700 " + Math.round(h*.035) + "px Tajawal"; g.fillText("أنت هنا", yp.x, yp.y + h*.06);
-  if (CH.voy) { var v = CH.voy, q = stPos(v.to, w, h); v.t = Math.min(1, v.t + .006); var bx = yp.x + (q.x - yp.x)*v.t, by = yp.y + (q.y - yp.y)*v.t - Math.sin(v.t*Math.PI)*h*.08;
-    var im = IMG["ship_" + v.ship]; if (im.complete) { var iw = h*.16, ih = iw * im.naturalHeight / im.naturalWidth; g.drawImage(im, bx - iw/2, by - ih/2, iw, ih); }
-    g.fillStyle = "rgba(8,20,40,.85)"; g.fillRect(w*.02, h*.03, w*.2, h*.1); g.fillStyle = "#ffd76a"; g.font = "700 " + Math.round(h*.05) + "px Tajawal";
-    g.fillText("⏳ " + ar(Math.round(v.days*v.t)) + " يوم", w*.12, h*.1);
-    if (v.t >= 1 && !v.done) { v.done = true; setTimeout(v.cb, FAST ? 10 : 500); } }
-  requestAnimationFrame(drawChart);
-}
-function sailGo(){
-  var s = STEPS[G.step], d = boardDays(), ship = CH.ship, st = CH.st, okShip = ship === s.ans(d), okSt = st === s.to;
-  $("sail").disabled = true; $("back").disabled = true;
-  CH.voy = {ship:ship, to:st, t:FAST ? .99 : 0, days:d[ship], cb:function(){
-    G.days += d[ship]; renderHud(); var res = CH.res;
-    if (okShip && okSt) { G.gap = Math.max(.08, G.gap - .25); renderHud(); closeOv(); CH = null; say("s_ok1").then(function(){ arrive(); res(); }); return; }
-    G.wrong++; G.gap = Math.min(1, G.gap + .1); renderHud(); var trap = false;
-    if (!okSt) { G.err.d++; G.tot.d++; var c = $("chart").getBoundingClientRect(), yp = youPos(c.width, c.height), near = null, nd = 1e9;
-      s.show.forEach(function(id){ var q = stPos(id, c.width, c.height), dd = Math.hypot(q.x - yp.x, q.y - yp.y); if (dd < nd) { nd = dd; near = id; } });
-      if (near === st && st !== s.to && G.step > 1) { trap = true; G.tot.trap++; } }
-    if (!okShip) { G.err.t++; G.tot.t++; }
-    var p = !okSt ? say("s_gd0").then(function(){ return say(trap ? "s_trap" : "s_mo5"); }) : say("s_mo4");
-    p.then(function(){ var r2 = CH.res; closeOv(); CH = null; inputLock = false; openChart().then(r2); });
-  }};
-}
-
-/* ---------- الانتقال بين المراحل ---------- */
-function stepStars(){ return Math.max(1, 3 - (G.wrong ? 1 : 0) - (G.hint ? 1 : 0)); }
-function arrive(){
-  var s = STEPS[G.step], st = stepStars();
-  var go = function(){
-    G.stars[G.step] = Math.max(G.stars[G.step] || 0, st); renderHud(); setRank(G.step);
-    G.extra = G.err.d ? "dist" : (G.err.t ? "time" : "hard");
-    G.oldClues = G.clues.slice(); G.evDone = false; G.pieces = 0; G.step++; G.wrong = 0; G.hint = false; G.seen = {}; G.toldDone = false; G.measured = {}; G.err = {d:0,t:0};
-    if (STEPS[G.step]) { var V = STEPS[G.step].V; if (G.extra === "hard") { var bi = 0, bs = 1e9; V.forEach(function(v, i){ var vals = Object.keys(v).map(function(k){ return v[k]; }).sort(function(a,b){ return a-b; }), sp = 1e9;
-        for (var j = 1; j < vals.length; j++) sp = Math.min(sp, vals[j] - vals[j-1]); if (sp < bs) { bs = sp; bi = i; } }); G.v = bi; } else G.v = Math.floor(Math.random()*V.length); }
-    saveG();
-    fadeTo(s.to);
-  };
-  if (st < 2) { mastery().then(function(){ st = 2; go(); }); } else go();
-}
-function mastery(){
-  return say("s_mst").then(function(){ return new Promise(function(res){
-    var a = 10 + Math.floor(Math.random()*8), b = a + 2 + Math.floor(Math.random()*5), longer = Math.random() < .5;
-    var opts = [ar(a) + " يومًا", ar(b) + " يومًا", "متساويتان"], right = longer ? 1 : 0;
-    openOv('<h2>سؤال الإتقان</h2><p>مركب رحلته ' + ar(a) + ' يومًا، وآخر رحلته ' + ar(b) + ' يومًا. أيّ الرحلتين ' + (longer ? "أطول" : "أقصر") + '؟</p>' +
-      opts.map(function(o,i){ return '<button class="choice opt" data-i="' + i + '">' + o + '</button>'; }).join("") + '<div class="fb" id="fb"></div>');
-    [].forEach.call(document.querySelectorAll(".opt"), function(b){ b.onclick = function(){
-      if (+b.dataset.i === right) { $("fb").className = "fb ok"; $("fb").textContent = "أحسنت! نقارن الأيام بالأيام."; setTimeout(function(){ closeOv(); res(); }, FAST ? 10 : 1100); }
-      else { G.tot.mastery++; $("fb").className = "fb no"; $("fb").textContent = "قارن العددين: أيهما أكبر؟ الأكبر أطول رحلة."; } }; });
-  }); });
-}
-function glimpse(id){
-  var G2 = { ship:{from:[900,420], pts:[[1300,390],[1720,360]]}, pearl:{from:[2080,800], pts:[[2300,720],[2420,640]]}, shell:{from:[560,800], pts:[[300,760],[150,700]]} }[id];
-  if (!G2) return Promise.resolve();
-  var e = ent({id:"suhailRun", x:G2.from[0], y:G2.from[1], spr:"spr_suhail", h:160, label:"", r:0});
-  camOv = {x:G2.from[0], y:G2.from[1] - 60}; inputLock = true;
-  return sleep(900).then(function(){ return say("s_run"); }).then(function(){ return new Promise(function(res){ e.run = {pts:G2.pts, i:0, end:function(en){ en.hidden = true; res(); }}; }); })
-    .then(function(){ return sleep(400); }).then(function(){ camOv = null; ents = ents.filter(function(x){ return x !== e; }); });
-}
-function fadeTo(id){
-  var c = $("cover"); c.style.background = "#000"; c.classList.add("show"); inputLock = true;
-  setTimeout(function(){ loadWorld(id); c.classList.remove("show"); c.style.background = "";
-    var p = id === "star" ? Promise.resolve() : (id === "pearl" ? say("s_nr").then(function(){ return glimpse(id); }) : glimpse(id)).then(function(){ return say("s_dock"); });
-    if (id === "shell") p = p.then(function(){ G.clues.push("s_mg3"); return say("s_mg3"); });
-    if (id !== "star") p = p.then(function(){ return say(G.extra === "dist" ? "s_xd" : (G.extra === "time" ? "s_xt" : "s_xh")); });
-    p.then(function(){ inputLock = false; }); }, FAST ? 20 : 700);
-}
-
-/* ---------- الذروة ---------- */
-function climax(){
-  buzz([100,50,100]);
-  return say("s_su2").then(finalRiddle).then(function(){
-    var c = $("cover"); c.style.backgroundImage = "url(" + A + "sc_climax.jpg)"; c.classList.add("show");
-    return say("s_su3").then(function(){ return say("s_mi4"); }).then(function(){ return say("s_tw2"); });
-  }).then(function(){ setRank(4); $("cover").classList.remove("show"); return quiz(); });
-}
-function finalRiddle(){
-  return new Promise(function(res){
-    var order = [], ids = ["star","shell","pearl"];
-    function draw(msg, cls){
-      openOv('<h2>لغز سهيل الأخير</h2><p>رتّب المحطات التي زرتها من <b>الأقرب</b> إلى الشمس إلى <b>الأبعد</b>. (اضغط بالترتيب)</p>' +
-        '<div class="row">' + ids.map(function(id){ var i = order.indexOf(id); return '<button class="choice" data-id="' + id + '" style="width:auto">' + (i >= 0 ? ar(i+1) + ' – ' : '') + stN(id) + '</button>'; }).join("") + '</div>' +
-        '<div class="fb ' + (cls||"") + '" id="fb">' + (msg||"") + '</div><div class="row"><button class="btn ghost" id="rs">إعادة</button></div>');
-      [].forEach.call(document.querySelectorAll("[data-id]"), function(b){ b.onclick = function(){ if (order.indexOf(b.dataset.id) < 0) order.push(b.dataset.id);
-        if (order.length === 3) { if (order.join() === "shell,pearl,star") { draw("صحيح! الزهرة ثم الأرض ثم المريخ: كلما اتسع المدار زاد البُعد عن الشمس.", "ok"); setTimeout(function(){ closeOv(); res(); }, FAST ? 10 : 1600); return; }
-          order = []; G.tot.riddle++; draw("ليس بعد. تذكّر عُقد حبل الغوّاص: الزهرة ٤، الأرض ٥، المريخ ٨.", "no"); return; }
-        draw(); }; });
-      $("rs").onclick = function(){ order = []; draw(); };
-    }
-    draw();
-  });
-}
-
-/* ---------- أسئلة الطواش ---------- */
-var QS = [
-  {q:'<svg viewBox="0 0 220 120" width="220" aria-label="الشمس ومداران"><circle cx="110" cy="60" r="12" fill="#ffc843"/><circle cx="110" cy="60" r="32" fill="none" stroke="#10243D" stroke-dasharray="4 4"/><circle cx="110" cy="60" r="56" fill="none" stroke="#10243D" stroke-dasharray="4 4"/><circle cx="142" cy="60" r="7" fill="#168C93"/><text x="142" y="48" font-size="14" text-anchor="middle">أ</text><circle cx="54" cy="60" r="7" fill="#65529B"/><text x="54" y="48" font-size="14" text-anchor="middle">ب</text></svg><br>أيّ المحطتين أبعد عن الشمس؟',
-   o:["المحطة ب","المحطة أ","متساويتان"], a:0, f:"المدار الأوسع يحتاج عُقدًا أكثر من الشمس، فمحطته أبعد."},
-  {q:"كوكب مداره أوسع من مدار كوكب آخر. ماذا نستنتج عن بُعده عن الشمس؟", o:["أبعد عن الشمس","أقرب إلى الشمس","لا نستطيع أن نعرف"], a:0, f:"كلما اتسع المدار زاد البُعد عن الشمس."},
-  {q:"أيّ هذه الكواكب أقرب إلى الشمس؟ (الزهرة ٤ عُقد، الأرض ٥ عُقد، المريخ ٨ عُقد)", o:["الزهرة","الأرض","المريخ"], a:0, f:"العُقد الأقل تعني بُعدًا أقل عن الشمس."},
-  {q:"مركب يصل في ١٨ يومًا، وآخر يصل في ٢١ يومًا. أيّ الرحلتين أقصر؟", o:["رحلة ١٨ يومًا","رحلة ٢١ يومًا","متساويتان"], a:0, f:"نقارن الأيام بالأيام: ١٨ أقل من ٢١."},
-  {q:"رتّب الرحلات من الأقصر إلى الأطول: ٢٥ يومًا، ١٦ يومًا، ٢٠ يومًا", o:["١٦، ٢٠، ٢٥","٢٥، ٢٠، ١٦","٢٠، ١٦، ٢٥"], a:0, f:"نبدأ بأقل عدد من الأيام."}
-];
-function quiz(){
-  return say("s_tw3").then(function(){ return new Promise(function(res){
-    var i = 0, score = 0;
-    function scale(){ var s = '<div class="scale" aria-label="ميزان الطواش">'; for (var j = 0; j < 5; j++) s += '<span class="' + (j < score ? "on" : "") + '"></span>'; return s + '</div>'; }
-    function show(){
-      var q = QS[i];
-      openOv('<h2>أسئلة الطواش (' + ar(i+1) + ' من ٥)</h2>' + scale() + '<p>' + q.q + '</p>' +
-        q.o.map(function(o,k){ return '<button class="choice opt" data-k="' + k + '">' + o + '</button>'; }).join("") + '<div class="fb" id="fb"></div><div class="row"><button class="btn gold" id="nx" style="display:none">التالي</button></div>');
-      [].forEach.call(document.querySelectorAll(".opt"), function(b){ b.onclick = function(){
-        [].forEach.call(document.querySelectorAll(".opt"), function(x){ x.disabled = true; });
-        var ok = +b.dataset.k === q.a; if (ok) score++; G.tot.quiz[i] = ok;
-        $("fb").className = "fb " + (ok ? "ok" : "no"); $("fb").textContent = (ok ? "أحسنت! " : "ليست هذه. ") + q.f;
-        $("nx").style.display = "inline-flex"; }; });
-      $("nx").onclick = function(){ i++; if (i < QS.length) show(); else end(); };
-    }
-    function end(){
-      var pass = score >= 4;
-      NokhathaProgress.set("sailChallenge", {score:score, of:5, pass:pass, days:G.days, stars:G.stars, at:new Date().toISOString(), inScene:true});
-      openOv('<h2>ميزان الطواش</h2>' + scale() + '<p style="font-size:22px;text-align:center">' + ar(score) + ' من ٥</p>');
-      if (pass) { NokhathaProgress.award("exploration"); NokhathaProgress.award("knowledge"); setRank(4);
-        say("s_tw4").then(function(){ closeOv(); res(); }); }
-      else say("s_tw5").then(function(){ i = 0; score = 0; show(); });
-    }
-    show();
-  }); }).then(riddleMaker);
-}
-
-/* ---------- دورك الآن ---------- */
-var RM_SHIPS = {jalibut:16, boom:19, sambuk:23}, RM_ST = ["shell","pearl","star"];
-function riddleMaker(){
-  return say("s_mo6").then(function(){ return new Promise(function(res){
-    var ch = {st:"star", sh:"boom"};
-    function opt(list, sel, lab){ return list.map(function(v){ return '<option value="' + v + '"' + (v === sel ? " selected" : "") + '>' + lab(v) + '</option>'; }).join(""); }
-    function make(msg){
-      openOv('<h2>دورك الآن: اصنع لغزًا لزميلك</h2>' +
-        '<div class="note"><b>١. اختر سرًّا:</b> المحطة <select id="cs">' + opt(RM_ST, ch.st, function(v){ return stN(v) + " – " + ar(STATIONS[v].k) + " عُقد"; }) + '</select> والمركب <select id="cp">' +
-        opt(Object.keys(RM_SHIPS), ch.sh, function(v){ return SHIPS[v] + " (" + ar(RM_SHIPS[v]) + " يومًا)"; }) + '</select></div>' +
-        '<div class="note"><b>٢. اكتب دليلين:</b><br>المحطة التي ذهبتُ إليها مدارها <select id="a1"><option value="w">أوسع</option><option value="s">أصغر</option></select> من مدار <select id="a2">' + opt(RM_ST, "pearl", function(v){ return stN(v); }) + '</select> <select id="a3"><option value="">—</option><option value="w">وأوسع</option><option value="s">وأصغر</option></select> من مدار <select id="a4">' + opt(RM_ST, "shell", function(v){ return stN(v); }) + '</select>.<br>' +
-        'المركب الذي ركبته رحلته <select id="b1"><option value="s">أقصر</option><option value="l">أطول</option></select> من رحلة <select id="b2">' + opt(Object.keys(RM_SHIPS), "jalibut", function(v){ return SHIPS[v]; }) + '</select> <select id="b3"><option value="">—</option><option value="s">وأقصر</option><option value="l">وأطول</option></select> من رحلة <select id="b4">' + opt(Object.keys(RM_SHIPS), "sambuk", function(v){ return SHIPS[v]; }) + '</select>.<br><small>الجزء الثاني (—) اختياري، تحتاجه إذا كان اختيارك في الوسط.</small></div>' +
-        '<div class="fb no" id="fb">' + (msg||"") + '</div><div class="row"><button class="btn gold" id="chk">جاهز؟ تحقّق من لغزي</button><button class="btn ghost" id="skip">تخطَّ</button></div>');
-      $("cs").onchange = function(){ ch.st = this.value; }; $("cp").onchange = function(){ ch.sh = this.value; };
-      $("skip").onclick = function(){ closeOv(); res(); };
-      $("chk").onclick = function(){
-        var a1 = $("a1").value, a2 = $("a2").value, a3 = $("a3").value, a4 = $("a4").value, b1 = $("b1").value, b2 = $("b2").value, b3 = $("b3").value, b4 = $("b4").value;
-        function cmpSt(s, op, ref){ var d = STATIONS[s].k - STATIONS[ref].k; return op === "w" ? d > 0 : d < 0; }
-        function cmpSh(s, op, ref){ var d = RM_SHIPS[s] - RM_SHIPS[ref]; return op === "s" ? d < 0 : d > 0; }
-        var stOk = RM_ST.filter(function(s){ return cmpSt(s, a1, a2) && (!a3 || cmpSt(s, a3, a4)); });
-        var shOk = Object.keys(RM_SHIPS).filter(function(s){ return cmpSh(s, b1, b2) && (!b3 || cmpSh(s, b3, b4)); });
-        if (stOk.length !== 1 || stOk[0] !== ch.st || shOk.length !== 1 || shOk[0] !== ch.sh) { say("s_mo7"); make("دليلك يحتمل أكثر من جواب، أو لا ينطبق على اختيارك. غيّر الجملة."); return; }
-        var t1 = "المحطة التي ذهبتُ إليها مدارها " + (a1 === "w" ? "أوسع" : "أصغر") + " من مدار " + stN(a2) + (a3 ? (a3 === "w" ? " وأوسع" : " وأصغر") + " من مدار " + stN(a4) : "") + ".";
-        var t2 = "المركب الذي ركبته رحلته " + (b1 === "s" ? "أقصر" : "أطول") + " من رحلة " + SHIPS[b2] + (b3 ? (b3 === "s" ? " وأقصر" : " وأطول") + " من رحلة " + SHIPS[b4] : "") + ".";
-        openOv('<h2>لغزك جاهز! 🎉</h2><p style="font-size:22px">أعطِ الجهاز لزميلك الآن.</p><div class="row"><button class="btn gold" id="go">أنا الزميل: أرني اللغز</button></div>');
-        $("go").onclick = function(){ solve(t1, t2); };
-      };
-    }
-    function solve(t1, t2){
-      var pick = {st:null, sh:null};
-      function draw(msg, cls){
-        openOv('<h2>لغز من زميلك</h2><div class="note">' + t1 + '<br>' + t2 + '</div>' +
-          '<p><b>المحطات:</b> ' + RM_ST.map(function(s){ return '<button class="btn ' + (pick.st === s ? "gold" : "ghost") + '" data-st="' + s + '" style="color:var(--navy)">' + stN(s) + ' – ' + ar(STATIONS[s].k) + ' عُقد</button>'; }).join("") + '</p>' +
-          '<p><b>المراكب:</b> ' + Object.keys(RM_SHIPS).map(function(s){ return '<button class="btn ' + (pick.sh === s ? "gold" : "ghost") + '" data-sh="' + s + '" style="color:var(--navy)">' + SHIPS[s] + ' (' + ar(RM_SHIPS[s]) + ' يومًا)</button>'; }).join("") + '</p>' +
-          '<div class="fb ' + (cls||"") + '" id="fb">' + (msg||"") + '</div><div class="row"><button class="btn gold" id="ans">هذا جوابي</button></div>');
-        [].forEach.call(document.querySelectorAll("[data-st]"), function(b){ b.onclick = function(){ pick.st = b.dataset.st; draw(); }; });
-        [].forEach.call(document.querySelectorAll("[data-sh]"), function(b){ b.onclick = function(){ pick.sh = b.dataset.sh; draw(); }; });
-        $("ans").onclick = function(){ if (pick.st === ch.st && pick.sh === ch.sh) { NokhathaProgress.set("sailRiddle", {made:true, solved:true, at:new Date().toISOString()});
-            draw("أحسنت! حللت لغز زميلك.", "ok"); setTimeout(function(){ closeOv(); res(); }, FAST ? 10 : 1500); }
-          else draw("ليس بعد. اقرأ الدليلين مرة ثانية وقارن.", "no"); };
-      }
-      draw();
-    }
-    make();
-  }); }).then(endCard);
-}
-
-/* ---------- المهام الإضافية (التكيّف) ---------- */
-function extraTask(type){
-  return new Promise(function(res){
-    if (type === "dist") {
-      var ids = ["coral","shell","pearl","star"].sort(function(){ return Math.random() - .5; }).slice(0,2), shown = {};
-      function card(id){ return '<div class="ship" style="cursor:default"><img src="../assets/n7/' + STATIONS[id].img + '.png" alt="" style="height:70px"><div>' + stN(id) + '</div>' +
-        (shown[id] ? '<div class="d">' + ar(STATIONS[id].k) + ' عُقد</div>' : '<button class="btn tool" data-m="' + id + '">🪢 مدّ الحبل</button>') + '</div>'; }
-      function draw(msg, cls){
-        openOv('<h2>مهمة إضافية: قِس وقارن</h2><p>مدّ حبل الغوّاص من الشمس إلى كوكب كل محطة، ثم أجب.</p><div class="row">' + ids.map(card).join("") + '</div>' +
-          (shown[ids[0]] && shown[ids[1]] ? '<p><b>أيّ الكوكبين أبعد عن الشمس؟</b></p><div class="row">' + ids.map(function(id){ return '<button class="choice" data-a="' + id + '" style="width:auto">' + STATIONS[id].pl + '</button>'; }).join("") + '</div>' : '') +
-          '<div class="fb ' + (cls||"") + '">' + (msg||"") + '</div>');
-        [].forEach.call(document.querySelectorAll("[data-m]"), function(b){ b.onclick = function(){ shown[b.dataset.m] = 1; sfx("fx_lantern.mp3"); draw(); }; });
-        [].forEach.call(document.querySelectorAll("[data-a]"), function(b){ b.onclick = function(){
-          var far = STATIONS[ids[0]].k > STATIONS[ids[1]].k ? ids[0] : ids[1];
-          if (b.dataset.a === far) { G.tot.extra.push("dist"); draw("أحسنت! عُقد أكثر = أبعد عن الشمس.", "ok"); setTimeout(function(){ closeOv(); res(); }, FAST ? 10 : 1400); }
-          else { G.tot.d++; draw("قارن عدد العُقد: الأكثر عُقدًا هو الأبعد.", "no"); } }; });
-      }
-      draw();
-    } else {
-      var a = 9 + Math.floor(Math.random()*8), b = a + 3 + Math.floor(Math.random()*6), names = ["jalibut","sambuk"].sort(function(){ return Math.random() - .5; });
-      var D = {}; D[names[0]] = a; D[names[1]] = b; var guess = null;
-      function draw2(msg, cls, race){
-        openOv('<h2>مهمة إضافية: سباق المراكب</h2><p>مركبان يبحران إلى <b>المحطة نفسها</b>. أيهما يصل أولًا؟</p>' +
-          names.map(function(n){ return '<div style="display:flex;align-items:center;gap:8px;margin:8px 0"><b style="width:90px">' + SHIPS[n] + ' (' + ar(D[n]) + ' يومًا)</b><div style="flex:1;height:44px;background:#10243D;border-radius:10px;position:relative;overflow:hidden;direction:ltr"><img id="rc_' + n + '" src="' + A + 'ship_' + n + '.webp" alt="" style="height:40px;position:absolute;left:0;top:2px;transition:left ' + (FAST ? .05 : D[n]/6) + 's linear"><span style="position:absolute;right:6px;top:8px">🏁</span></div></div>'; }).join("") +
-          (race ? '' : '<div class="row">' + names.map(function(n){ return '<button class="choice" data-g="' + n + '" style="width:auto">' + SHIPS[n] + '</button>'; }).join("") + '</div>') +
-          '<div class="fb ' + (cls||"") + '" id="fb">' + (msg||"") + '</div>');
-        [].forEach.call(document.querySelectorAll("[data-g]"), function(bt){ bt.onclick = function(){ guess = bt.dataset.g; draw2("لنرَ السباق…", "", true);
-          setTimeout(function(){ names.forEach(function(n){ $("rc_" + n).style.left = "calc(100% - 70px)"; }); }, 50);
-          var first = D[names[0]] < D[names[1]] ? names[0] : names[1];
-          setTimeout(function(){ var ok = guess === first; if (ok) G.tot.extra.push("time"); else G.tot.t++;
-            $("fb").className = "fb " + (ok ? "ok" : "no"); $("fb").textContent = (ok ? "توقّع صحيح! " : "وصل " + SHIPS[first] + " أولًا. ") + "الرحلة الأقل أيامًا تصل أولًا.";
-            setTimeout(function(){ closeOv(); res(); }, FAST ? 10 : 1800); }, FAST ? 100 : Math.max(D[names[0]], D[names[1]]) / 6 * 1000 + 300); }; });
-      }
-      draw2();
-    }
-  });
-}
-
-/* ---------- تقرير المعلم ---------- */
-function level(e){ return e === 0 ? "متقن" : (e <= 2 ? "قريب من الإتقان" : "يحتاج دعمًا"); }
-function report(){
-  var q = G.tot.quiz, qd = [0,1,2].filter(function(i){ return q[i] === false; }).length, qt = [3,4].filter(function(i){ return q[i] === false; }).length;
-  var ed = G.tot.d + G.tot.riddle + qd, et = G.tot.t + G.tot.mastery + qt;
-  var r = {dist:{err:ed, level:level(ed)}, time:{err:et, level:level(et)}, trap:G.tot.trap, hints:G.tot.hints, days:G.days, stars:G.stars, extra:G.tot.extra, quiz:q.filter(Boolean).length, at:new Date().toISOString()};
-  NokhathaProgress.set("sailReport", r); return r;
-}
-function showReport(){
-  var r = report(), stTot = 0; Object.keys(r.stars).forEach(function(k){ stTot += r.stars[k]; });
-  var tip = [];
-  if (r.dist.level !== "متقن") tip.push("يحتاج تدريبًا على مقارنة بُعد كوكبين عن الشمس (المدار الأوسع = أبعد)" + (r.trap ? "، ويخلط أحيانًا بين القرب على الشاشة والقرب من الشمس" : "") + ".");
-  if (r.time.level !== "متقن") tip.push("يحتاج تدريبًا على مقارنة مدتين بالوحدة نفسها (الأيام بالأيام).");
-  if (!tip.length) tip.push("أتقن المهارتين؛ جاهز لاستنتاج العلاقة في \"ملتقى نواخذة الفضاء\".");
-  openOv('<h2>📋 تقرير المعلم</h2><table style="width:100%;border-collapse:collapse;font-size:17px">' +
-    '<tr style="background:#10243D;color:#fff"><th style="padding:6px">المهارة</th><th>الأخطاء</th><th>المستوى</th></tr>' +
-    '<tr><td style="padding:6px">٣-١ مقارنة بُعد كوكبين عن الشمس</td><td style="text-align:center">' + ar(r.dist.err) + '</td><td style="text-align:center"><b>' + r.dist.level + '</b></td></tr>' +
-    '<tr><td style="padding:6px">٣-٢ مقارنة مدتين زمنيتين</td><td style="text-align:center">' + ar(r.time.err) + '</td><td style="text-align:center"><b>' + r.time.level + '</b></td></tr></table>' +
-    '<div class="note">أسئلة الطواش: ' + ar(r.quiz) + ' من ٥ · النجوم: ' + ar(stTot) + ' من ٩ · التلميحات: ' + ar(r.hints) + ' · أيام المطاردة: ' + ar(r.days) + ' · مهام إضافية: ' + ar(r.extra.length) + '</div>' +
-    '<div class="note"><b>توصية:</b> ' + tip.join(" ") + '</div><div class="row"><button class="btn gold" id="rb">رجوع</button></div>');
-  $("rb").onclick = endCard;
-}
-
-function endCard(){
-  var n = stuName();
-  openOv('<h2>أحسنت يا نوخذة ' + esc(n) + '! 🏅</h2><div class="row"><img src="' + A + 'it_dana.webp" alt="الدانة" style="height:120px"><img src="' + A + 'badge_5.webp" alt="وسام النوخذة" style="height:110px"></div>' +
-    '<p>أعدت الدانة إلى صندوق الطواش في <b>' + ar(G.days) + '</b> يومًا من المطاردة، وتعلّمت كيف تقارن بُعد المحطات عن الشمس، وكيف تقارن الأيام بالأيام.</p>' +
-    '<div class="note">سؤال سهيل ما زال ينتظرك: هل تحتاج الكواكب كلها الزمن نفسه لتدور حول الشمس؟</div>' +
-    '<div class="row"><a class="btn gold" href="../ar/index.html">إلى "ملتقى نواخذة الفضاء" ←</a><a class="btn ghost" href="../logbook.html" style="color:var(--navy)">📖 دفتر النوخذة</a><button class="btn ghost" id="again" style="color:var(--navy)">العب مرة أخرى</button><button class="btn ghost" id="rep" style="color:var(--navy)">📋 تقرير المعلم</button></div>');
-  setRank(4); NokhathaProgress.set(KEY, {step:4, done:true, days:G.days, stars:G.stars, color:G.color, at:new Date().toISOString()});
-  $("again").onclick = function(){ NokhathaProgress.set(KEY, {}); location.reload(); };
-  $("rep").onclick = showReport; report();
-}
-
-/* ---------- البداية ---------- */
-function intro(){
-  var prev = (NokhathaProgress.get()[KEY] || {});
-  var cont = prev.step >= 2 && prev.step <= 3 && !prev.done;
-  var c = $("cover"); c.style.backgroundImage = "url(" + A + "sc_start.jpg)"; c.classList.add("show");
-  openOv('<h2>في أثر سهيل</h2><p>صباح اليوم التالي لليلة الفوانيس… شيء ثمين اختفى من صندوق الطواش!</p>' +
-    '<div class="row"><button class="btn gold" id="st">ابدأ المطاردة ⛵</button>' + (cont ? '<button class="btn ghost" id="ct" style="color:var(--navy)">أكمل من المحطة التي وصلتها</button>' : '') + '</div>');
-  $("ov").style.background = "rgba(3,10,22,.35)";
-  $("st").onclick = function(){ closeOv(); $("ov").style.background = ""; begin(); };
-  if (cont) $("ct").onclick = function(){ closeOv(); $("ov").style.background = ""; G.step = prev.step; G.stars = prev.stars || {}; G.days = prev.days || 0; G.color = prev.color || "blue"; G.rope = true; setRank(G.step - 1);
-    c.classList.remove("show"); startPlay(STEPS[G.step].from); };
-}
-function begin(){
-  say("s_tw1").then(function(){ return say("s_su1"); }).then(function(){
-    return new Promise(function(res){
-      openOv('<h2>اختر لون بدلتك يا محقق</h2><div class="colors">' + ["blue","red","yellow","purple"].map(function(k){ return '<button data-c="' + k + '"' + (k === G.color ? ' class="sel"' : '') + '><img src="' + A + 'det_' + k + '.webp" alt=""></button>'; }).join("") +
-        '</div><div class="row" style="margin-top:10px"><button class="btn gold" id="cc">هذا أنا!</button></div>');
-      [].forEach.call(document.querySelectorAll("[data-c]"), function(b){ b.onclick = function(){ G.color = b.dataset.c; [].forEach.call(document.querySelectorAll("[data-c]"), function(x){ x.classList.toggle("sel", x === b); }); }; });
-      $("cc").onclick = function(){ closeOv(); res(); };
-    });
-  }).then(function(){ $("cover").classList.remove("show"); startPlay("ship"); return say("s_mi1"); }).then(function(){ return glimpse("ship"); }).then(function(){ return say("s_mo1"); }).then(function(){ inputLock = false; });
-}
-function startPlay(id){
-  loadWorld(id); $("hud").style.display = "flex"; $("mini").style.display = "block"; $("joy").style.display = "block"; renderHud();
-  if (id !== "ship") { inputLock = true; say("s_dock").then(function(){ inputLock = false; }); }
-}
-resize(); requestAnimationFrame(loop); setRank(0); renderHud(); intro();
-
-/* أدوات الفحص */
-window.SH = { G:G, P:P, ents:function(){ return ents; }, world:function(){ return W && W.id; }, lock:function(){ return inputLock; },
-  cdef:CLUEDEF, extra:function(){ return G.extra; }, tot:function(){ return G.tot; },
-  tp:function(id){ var e = getEnt(id); P.x = e.x; P.y = e.y + 20; }, use:function(id){ useEnt(getEnt(id)); }, ans:function(){ var s = STEPS[G.step]; return {ship:s.ans(boardDays()), st:s.to}; },
-  walkable:function(x,y){ return walkable(W,x,y); },
-  stp:function(id){ var c = $("chart").getBoundingClientRect(), p = stPos(id, c.width, c.height); return [c.left + p.x, c.top + p.y]; } };
+<script src="orbits/data.js"></script>
+<script src="orbits/engine.js"></script>
+<script src="orbits/missions.js"></script>
+<script>start();
+window.OG = { S:function(){ return S; }, P:P, ents:function(){ return ents; }, lock:function(){ return inputLock; }, talking:function(){ return talking; },
+  tp:function(id){ var e = getEnt(id); P.x = e.x; P.y = e.y + 50; }, use:function(id){ useEnt(getEnt(id)); }, walkable:walkable, roomAt:roomAt };
 </script>
 </body>
 </html>
