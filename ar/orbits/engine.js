@@ -369,6 +369,7 @@ function award(k, ev, part){
   if (k === "time") logEv("فُتحت «محطة الرصد المعزّز» في مختبر الزمن.");
   WALK = rectsWalk(); renderHud(); save(); burst(P.x, P.y - 60);
   var b = OD.BADGES[k];
+  if (ev && SFX.evidence) SFX.evidence(); else SFX.ok();
   return new Promise(function(res){
     openOv('<div class="reward"><div class="big">' + (b ? b.ic : "✨") + '</div><h2>أُصلح الجهاز!</h2>' +
       (ev ? '<p>📒 حصلت على <b>الدليل ' + ar(ev) + ': ' + OD.EVIDENCE[ev].n + '</b></p>' : '') +
@@ -484,10 +485,17 @@ function helpPanel(){
 }
 function pauseMenu(){
   openOv('<h2>⏸️ إيقاف مؤقت</h2><div class="set"><label><input type="checkbox" id="sMute"' + (SET.mute ? " checked" : "") + '> كتم الأصوات</label>' +
+    '<label><input type="checkbox" id="sMus"' + (SET.music !== false ? " checked" : "") + '> 🎵 موسيقى وأجواء المركبة</label>' +
+    '<label><input type="checkbox" id="sVo"' + (SET.voice !== false ? " checked" : "") + '> 🗣️ أصوات الشخصيات</label>' +
+    '<label><input type="checkbox" id="sFx"' + (SET.sfx !== false ? " checked" : "") + '> ✨ المؤثرات الصوتية</label>' +
     '<label><input type="checkbox" id="sCalm"' + (SET.calm ? " checked" : "") + '> تقليل الحركة والاهتزاز</label>' +
     '<label><input type="checkbox" id="sBig"' + (SET.big ? " checked" : "") + '> تكبير النصوص</label></div>' +
+    '<p class="credits" style="font-size:12px;opacity:.75;margin:6px 0">أصوات الشخصيات: مولّدة بـ ElevenLabs · الصور: مولّدة بـ Gemini · بيانات الكواكب: NASA</p>' +
     '<div class="row"><button class="btn gold" id="res">متابعة</button><button class="btn ghost" id="intro">🎬 إعادة المقدمة</button><button class="btn ghost" id="rep">📋 تقرير المعلم</button><button class="btn ghost" id="new">رحلة جديدة</button></div>', "pause");
-  $("sMute").onchange = function(){ SET.mute = this.checked; saveSet(); renderHud(); }; $("sCalm").onchange = function(){ SET.calm = this.checked; saveSet(); };
+  $("sMute").onchange = function(){ SET.mute = this.checked; saveSet(); renderHud(); if (window.AUD) AUD.refresh(); };
+  $("sMus").onchange = function(){ SET.music = this.checked; saveSet(); if (window.AUD) AUD.refresh(); };
+  $("sVo").onchange = function(){ SET.voice = this.checked; saveSet(); if (window.AUD) AUD.refresh(); };
+  $("sFx").onchange = function(){ SET.sfx = this.checked; saveSet(); }; $("sCalm").onchange = function(){ SET.calm = this.checked; saveSet(); };
   $("sBig").onchange = function(){ SET.big = this.checked; saveSet(); renderHud(); };
   $("res").onclick = closeOv; $("intro").onclick = function(){ closeOv(); inputLock = true; cinematic(true).then(function(){ inputLock = false; }); };
   $("rep").onclick = function(){ teacherReport(); };
@@ -501,7 +509,7 @@ $("taskBtn").onclick = function(){ if (!inputLock) { inputLock = true; missionsP
 $("helpBtn").onclick = function(){ if (!inputLock) { inputLock = true; helpPanel().then(function(){ inputLock = false; }); } };
 $("pauseBtn").onclick = function(){ if (!inputLock) pauseMenu(); };
 $("setBtn").onclick = function(){ if (!inputLock) pauseMenu(); };
-$("muteBtn").onclick = function(){ SET.mute = !SET.mute; saveSet(); renderHud(); };
+$("muteBtn").onclick = function(){ SET.mute = !SET.mute; saveSet(); renderHud(); if (window.AUD) AUD.refresh(); };
 var _say = say; say = function(k){ if (k !== "_tmp" && OD.L[k] && OD.L[k][0] === "munther") OD.L._last = k; return _say(k); };
 
 /* ---------- تقرير المعلم ---------- */
@@ -537,6 +545,7 @@ function showGoal(){ return new Promise(function(res){ openOv('<div class="rewar
 function finale(){
   S.finished = true; save();
   try { NokhathaProgress.award("exploration"); } catch(e){}
+  if (SFX.pearl) SFX.pearl();
   var cv2 = $("cine"); cv2.style.backgroundImage = "url(../assets/scene_return.jpg)"; cv2.classList.add("show","calmglow");
   return say("c3").then(function(){ cv2.classList.remove("show","calmglow"); return endSummary(); });
 }

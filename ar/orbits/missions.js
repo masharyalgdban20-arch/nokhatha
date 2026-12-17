@@ -14,9 +14,9 @@ function revisit(k){ return new Promise(function(res){
 function feedback(skill, ok, st, msgs, okMsg){
   var lvl = ITS.attempt(skill, ok, ok ? 0 : ++st.err);
   var fb = $("mFb");
-  if (ok) { SFX.ok(); fb.className = "fb ok"; fb.innerHTML = okMsg || pick(["أحسنت! 🌟", "ممتاز يا نوخذة!", "إجابة علمية دقيقة!"]); st.err = 0; return Promise.resolve(true); }
+  if (ok) { SFX.ok(); if (window.AUD) AUD.pickVoice(["r_ok1","r_ok2","r_ok3"]); fb.className = "fb ok"; fb.innerHTML = okMsg || pick(["أحسنت! 🌟", "ممتاز يا نوخذة!", "إجابة علمية دقيقة!"]); st.err = 0; return Promise.resolve(true); }
   SFX.no(); buzz(60); fb.className = "fb no";
-  if (lvl === 1) { fb.innerHTML = "💡 " + msgs[0]; return Promise.resolve(false); }
+  if (lvl === 1) { if (window.AUD) AUD.pickVoice(["r_no1","r_no2"]); fb.innerHTML = "💡 " + msgs[0]; return Promise.resolve(false); }
   if (lvl === 2) { ITS.hint(skill); fb.innerHTML = "📘 " + msgs[1]; return Promise.resolve(false); }
   ITS.hint(skill); fb.innerHTML = "🎯 لنتدرّب قليلًا ثم نحاول بموقف جديد…";
   var html = $("box").innerHTML;
@@ -344,8 +344,9 @@ function hallGuide(){
       '<div class="hex"><b>🧭 مثال محلول (للتوضيح فقط):</b><p>الادعاء: «الأرض أقرب إلى الشمس من المريخ».</p>' +
       '<p>الحكم: ✓ صحيح. الدليل الداعم: <b>الدليل ٢: بيانات بُعد الكواكب عن الشمس</b>؛ لأن الادعاء يتحدث عن <u>المسافة</u> (الأرض ١٥٠ مليون كم، والمريخ ٢٢٨ مليون كم).</p>' +
       '<p class="no2">لو اخترت الدليل ٣ (أزمنة الدوران) لكان خطأً؛ لأنه لا يتحدث عن المسافة.</p></div>' +
-      '<div class="row"><button class="btn gold" id="hgGo">فهمت، لنبدأ التحقيق</button></div>');
-    $("hgGo").onclick = res;
+      '<div class="row"><button class="btn gold" id="hgGo">فهمت، لنبدأ التحقيق</button>' + (window.AUD && AUD.has("hall_g") ? '<button class="btn ghost" id="hgVo">🔊 استمع</button>' : '') + '</div>');
+    if (window.AUD) { AUD.voice("hall_g"); if ($("hgVo")) $("hgVo").onclick = function(){ AUD.voice("hall_g"); }; }
+    $("hgGo").onclick = function(){ if (window.AUD) AUD.stopVoice(); res(); };
   });
 }
 function mHall(practiceMode){
@@ -434,7 +435,7 @@ function mCore(){
         '<div class="keys big">' + [1,2,3,4,5].map(function(i){ return '<span class="' + (S.keys.indexOf(i) >= 0 ? "on" : "") + '">' + ar(i) + '</span>'; }).join("") + '</div>' +
         (S.keys.length >= 5 ? '<div class="row"><button class="btn gold" id="ins">🔑 ركّب المفتاح</button></div>' : '<p class="fb no">ينقصك ' + ar(5 - S.keys.length) + ' من أجزاء المفتاح. أكمل المهمات.</p><div class="row"><button class="btn" id="cl">إغلاق</button></div>'));
       if ($("cl")) $("cl").onclick = function(){ closeOv(); res(); };
-      if ($("ins")) $("ins").onclick = function(){ [].forEach.call(document.querySelectorAll(".keys span"), function(s, i){ setTimeout(function(){ s.classList.add("in"); SFX.pick(); }, i*(FAST ? 1 : 250)); });
+      if ($("ins")) $("ins").onclick = function(){ [].forEach.call(document.querySelectorAll(".keys span"), function(s, i){ setTimeout(function(){ s.classList.add("in"); (SFX.key || SFX.pick)(); }, i*(FAST ? 1 : 250)); });
         setTimeout(function(){ closeOv(); S.core = true; var m = getEnt("mush"); if (m) m.hidden = true; award("core", null, null).then(function(){ return say("c2"); }).then(function(){ return finale(); }).then(res); }, FAST ? 20 : 1600); };
     }
     next();
