@@ -117,7 +117,7 @@ details.ev{background:#fff;border-radius:12px;padding:6px 10px;margin:6px 0;bord
 .munther-tip{background:#e6f6f7;border-radius:14px;padding:10px 14px;font-size:18px}
 .log{max-height:170px;overflow:auto;font-size:15px}
 #cine{position:fixed;inset:0;z-index:45;display:none;background:#000 center/cover no-repeat;transition:background-image .6s}
-#cine.show{display:block}#cine.alarm::after{content:"";position:absolute;inset:0;background:rgba(206,17,38,.18);animation:al 2s infinite}
+#cine.show{display:block}#cine.canvas{background-image:none!important}#cineCv{position:absolute;inset:0;display:block}#cine:not(.canvas) #cineCv{display:none}#cine.alarm::after{content:"";position:absolute;inset:0;background:rgba(206,17,38,.18);animation:al 2s infinite}
 @keyframes al{50%{background:rgba(206,17,38,.05)}}
 #cine.glitch{animation:gl .4s 3}@keyframes gl{30%{filter:hue-rotate(80deg) contrast(1.3);transform:translateX(-4px)}60%{transform:translateX(4px)}}
 #cine.calmglow::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 40%,rgba(77,198,235,.25))}
@@ -185,6 +185,7 @@ details.ev{background:#fff;border-radius:12px;padding:6px 10px;margin:6px 0;bord
 <script src="orbits/vo_list.js?v=46"></script>
 <script src="orbits/audio.js?v=44"></script>
 <script src="orbits/art.js?v=44"></script>
+<script src="orbits/cine.js?v=47"></script>
 <script>addEventListener("resize", resize); start();
 window.OG = { S:function(){ return S; }, P:P, ents:function(){ return ents; }, lock:function(){ return inputLock; }, talking:function(){ return talking; },
   tp:function(id){ var e = getEnt(id); P.x = e.x; P.y = e.y + 50; }, use:function(id){ useEnt(getEnt(id)); }, walkable:walkable, roomAt:roomAt };
