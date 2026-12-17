@@ -100,6 +100,17 @@ details.ev{background:#fff;border-radius:12px;padding:6px 10px;margin:6px 0;bord
 #skip{position:fixed;top:14px;left:14px;z-index:75;display:none}
 @media (max-width:700px){#mini,#where{top:150px}.bottom .lbl{display:none}.bottom .hb{font-size:20px;min-width:52px}.lab,.two,.split{grid-template-columns:1fr}.ttl small{display:none}#enWrap{min-width:120px}.top .pill{font-size:13px;min-height:36px}.hb{min-width:42px;min-height:42px}#act{min-width:120px;font-size:16px}.bottom .hb{font-size:13px}}
 @media (max-height:480px){#mini{top:56px;width:60px;height:70px}#where{top:56px}#joy{width:104px;height:104px;bottom:56px}#joy i{left:27px;top:27px}#act{bottom:60px;min-height:52px}#talk{bottom:56px}.bottom{padding:4px}}
+.hb .ic,.pill .ic{width:30px;height:30px;vertical-align:middle}.bottom .hb{display:inline-flex;align-items:center;gap:6px}.bottom .hb .ic{width:36px;height:36px}
+.hb{position:relative}.hb .slash{position:absolute;left:8px;right:8px;top:50%;height:3px;background:#CE1126;transform:rotate(-35deg)}
+.pcard img,.slot img,.vcard img,.orb img{pointer-events:none;-webkit-user-drag:none;user-select:none}
+.plimg{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto}.slot .plimg{width:40px;height:40px}.pcard .plimg{width:44px;height:44px}.dtab .plimg{width:28px;height:28px;display:inline-block;vertical-align:middle;margin:0 0 0 6px}
+.fly{position:fixed;width:72px;height:72px;object-fit:contain;transform:translate(-50%,-50%);z-index:90;pointer-events:none;transition:left .85s cubic-bezier(.5,-.3,.6,1),top .85s cubic-bezier(.5,-.3,.6,1),transform .85s,opacity .85s;filter:drop-shadow(0 0 10px #ffd76a)}
+.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.18)}}
+.zoom{position:fixed;left:10px;z-index:21;display:flex;flex-direction:column;gap:6px;top:186px}.zoom .hb{min-width:40px;min-height:40px;font-size:22px}
+#mini{width:118px;height:138px}#act::before{content:"";display:inline-block;width:28px;height:28px;background:url(../assets/orbits/ic_hand.webp) center/contain no-repeat;margin-inline-end:6px}
+.box h2 .ic{width:34px;height:34px;vertical-align:middle}
+@media (max-width:700px){.ttl,.top .pill[title="المهمات المكتملة"]{display:none}.top{gap:5px;padding:6px}.top .pill[title="المهمة الحالية"]{max-width:62vw;overflow:hidden;white-space:nowrap}#mini,#where{top:118px}.zoom{top:262px}.bottom .hb .ic{width:32px;height:32px}}
+@media (max-height:480px){.zoom{top:132px;flex-direction:row}#mini{width:70px;height:82px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -138,7 +149,8 @@ details.ev{background:#fff;border-radius:12px;padding:6px 10px;margin:6px 0;bord
 <script src="orbits/data.js"></script>
 <script src="orbits/engine.js"></script>
 <script src="orbits/missions.js"></script>
-<script>start();
+<script src="orbits/art.js"></script>
+<script>addEventListener("resize", resize); start();
 window.OG = { S:function(){ return S; }, P:P, ents:function(){ return ents; }, lock:function(){ return inputLock; }, talking:function(){ return talking; },
   tp:function(id){ var e = getEnt(id); P.x = e.x; P.y = e.y + 50; }, use:function(id){ useEnt(getEnt(id)); }, walkable:walkable, roomAt:roomAt };
 </script>
