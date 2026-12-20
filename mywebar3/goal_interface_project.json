@@ -1,0 +1,1427 @@
+{
+ "objects": [
+  {
+   "id": -345932679,
+   "object_list_id": 12,
+   "caption_tooltip": "Color 0xffffff, Intensity 1",
+   "transform_pos_x": 0,
+   "transform_pos_y": 0,
+   "transform_pos_z": 0,
+   "transform_rot_x": 0,
+   "transform_rot_y": 0,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "Color": "0xffffff",
+    "Intensity": "1"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 1,
+   "transform_scale_y": 1,
+   "transform_scale_z": 1,
+   "visible": true,
+   "object_list_version_id": 9,
+   "behaviours": []
+  },
+  {
+   "id": -373417494,
+   "object_list_id": 8,
+   "caption_tooltip": "Color 0xffffff, Intensity 1",
+   "transform_pos_x": 3,
+   "transform_pos_y": 3,
+   "transform_pos_z": 0,
+   "transform_rot_x": 0,
+   "transform_rot_y": 0,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "Color": "0xffffff",
+    "Intensity": "1"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 1,
+   "transform_scale_y": 1,
+   "transform_scale_z": 1,
+   "visible": true,
+   "object_list_version_id": 5,
+   "behaviours": []
+  },
+  {
+   "id": -752398742,
+   "object_list_id": 2,
+   "caption_tooltip": "hall",
+   "transform_pos_x": 0,
+   "transform_pos_y": 1.4,
+   "transform_pos_z": 0,
+   "transform_rot_x": 0,
+   "transform_rot_y": 1.5708,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/hall_sky.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 22,
+   "transform_scale_y": 22,
+   "transform_scale_z": 22,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": []
+  },
+  {
+   "id": -196393728,
+   "object_list_id": 2,
+   "caption_tooltip": "orrery",
+   "transform_pos_x": 0,
+   "transform_pos_y": 0.78,
+   "transform_pos_z": -1.05,
+   "transform_rot_x": 0,
+   "transform_rot_y": 0.0,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/orrery.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.62,
+   "transform_scale_y": 0.62,
+   "transform_scale_z": 0.62,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000001,
+     "behaviour_list_id": 7,
+     "page_object_id": -196393728,
+     "source_page_object_id": -196393728,
+     "vars": {
+      "Index": "0",
+      "Loop": "1",
+      "Stop_animation_on_last_frame": 0,
+      "Delay": "0"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -674872530,
+   "object_list_id": 2,
+   "caption_tooltip": "s00_title",
+   "transform_pos_x": 0.0,
+   "transform_pos_y": 1.6,
+   "transform_pos_z": -1.8,
+   "transform_rot_x": 0,
+   "transform_rot_y": -0.0,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/s00_title.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.95,
+   "transform_scale_y": 0.95,
+   "transform_scale_z": 0.95,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000002,
+     "behaviour_list_id": 13,
+     "page_object_id": -674872530,
+     "source_page_object_id": -674872530,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000003,
+     "behaviour_list_id": 3,
+     "page_object_id": -674872530,
+     "source_page_object_id": -674872530,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -202008323,
+   "object_list_id": 2,
+   "caption_tooltip": "s01_goal",
+   "transform_pos_x": -0.9,
+   "transform_pos_y": 1.5,
+   "transform_pos_z": -1.559,
+   "transform_rot_x": 0,
+   "transform_rot_y": 0.5236,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/s01_goal.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.82,
+   "transform_scale_y": 0.82,
+   "transform_scale_z": 0.82,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000004,
+     "behaviour_list_id": 13,
+     "page_object_id": -202008323,
+     "source_page_object_id": -202008323,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000005,
+     "behaviour_list_id": 3,
+     "page_object_id": -202008323,
+     "source_page_object_id": -202008323,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -411381575,
+   "object_list_id": 2,
+   "caption_tooltip": "s02_activity",
+   "transform_pos_x": -1.559,
+   "transform_pos_y": 1.5,
+   "transform_pos_z": -0.9,
+   "transform_rot_x": 0,
+   "transform_rot_y": 1.0472,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/s02_activity.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.82,
+   "transform_scale_y": 0.82,
+   "transform_scale_z": 0.82,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000006,
+     "behaviour_list_id": 13,
+     "page_object_id": -411381575,
+     "source_page_object_id": -411381575,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000007,
+     "behaviour_list_id": 3,
+     "page_object_id": -411381575,
+     "source_page_object_id": -411381575,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -515438530,
+   "object_list_id": 2,
+   "caption_tooltip": "s03_strategy",
+   "transform_pos_x": -1.8,
+   "transform_pos_y": 1.5,
+   "transform_pos_z": -0.0,
+   "transform_rot_x": 0,
+   "transform_rot_y": 1.5708,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/s03_strategy.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.82,
+   "transform_scale_y": 0.82,
+   "transform_scale_z": 0.82,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000008,
+     "behaviour_list_id": 13,
+     "page_object_id": -515438530,
+     "source_page_object_id": -515438530,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000009,
+     "behaviour_list_id": 3,
+     "page_object_id": -515438530,
+     "source_page_object_id": -515438530,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -697598516,
+   "object_list_id": 2,
+   "caption_tooltip": "s04_steps",
+   "transform_pos_x": -1.559,
+   "transform_pos_y": 1.5,
+   "transform_pos_z": 0.9,
+   "transform_rot_x": 0,
+   "transform_rot_y": 2.0944,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/s04_steps.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.82,
+   "transform_scale_y": 0.82,
+   "transform_scale_z": 0.82,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000010,
+     "behaviour_list_id": 13,
+     "page_object_id": -697598516,
+     "source_page_object_id": -697598516,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000011,
+     "behaviour_list_id": 3,
+     "page_object_id": -697598516,
+     "source_page_object_id": -697598516,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -415500905,
+   "object_list_id": 2,
+   "caption_tooltip": "s05_teacher",
+   "transform_pos_x": -0.9,
+   "transform_pos_y": 1.5,
+   "transform_pos_z": 1.559,
+   "transform_rot_x": 0,
+   "transform_rot_y": 2.618,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/s05_teacher.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.82,
+   "transform_scale_y": 0.82,
+   "transform_scale_z": 0.82,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000012,
+     "behaviour_list_id": 13,
+     "page_object_id": -415500905,
+     "source_page_object_id": -415500905,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000013,
+     "behaviour_list_id": 3,
+     "page_object_id": -415500905,
+     "source_page_object_id": -415500905,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -343103502,
+   "object_list_id": 2,
+   "caption_tooltip": "s06_student",
+   "transform_pos_x": 0.0,
+   "transform_pos_y": 1.5,
+   "transform_pos_z": 1.8,
+   "transform_rot_x": 0,
+   "transform_rot_y": -3.1416,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/s06_student.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.82,
+   "transform_scale_y": 0.82,
+   "transform_scale_z": 0.82,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000014,
+     "behaviour_list_id": 13,
+     "page_object_id": -343103502,
+     "source_page_object_id": -343103502,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000015,
+     "behaviour_list_id": 3,
+     "page_object_id": -343103502,
+     "source_page_object_id": -343103502,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -705169871,
+   "object_list_id": 2,
+   "caption_tooltip": "s07_tech",
+   "transform_pos_x": 0.9,
+   "transform_pos_y": 1.5,
+   "transform_pos_z": 1.559,
+   "transform_rot_x": 0,
+   "transform_rot_y": -2.618,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/s07_tech.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.82,
+   "transform_scale_y": 0.82,
+   "transform_scale_z": 0.82,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000016,
+     "behaviour_list_id": 13,
+     "page_object_id": -705169871,
+     "source_page_object_id": -705169871,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000017,
+     "behaviour_list_id": 3,
+     "page_object_id": -705169871,
+     "source_page_object_id": -705169871,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -479791269,
+   "object_list_id": 2,
+   "caption_tooltip": "s08_assess",
+   "transform_pos_x": 1.559,
+   "transform_pos_y": 1.5,
+   "transform_pos_z": 0.9,
+   "transform_rot_x": 0,
+   "transform_rot_y": -2.0944,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/s08_assess.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.82,
+   "transform_scale_y": 0.82,
+   "transform_scale_z": 0.82,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000018,
+     "behaviour_list_id": 13,
+     "page_object_id": -479791269,
+     "source_page_object_id": -479791269,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000019,
+     "behaviour_list_id": 3,
+     "page_object_id": -479791269,
+     "source_page_object_id": -479791269,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -750121621,
+   "object_list_id": 2,
+   "caption_tooltip": "s09_tpack",
+   "transform_pos_x": 1.8,
+   "transform_pos_y": 1.5,
+   "transform_pos_z": -0.0,
+   "transform_rot_x": 0,
+   "transform_rot_y": -1.5708,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/s09_tpack.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.82,
+   "transform_scale_y": 0.82,
+   "transform_scale_z": 0.82,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000020,
+     "behaviour_list_id": 13,
+     "page_object_id": -750121621,
+     "source_page_object_id": -750121621,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000021,
+     "behaviour_list_id": 3,
+     "page_object_id": -750121621,
+     "source_page_object_id": -750121621,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -116685142,
+   "object_list_id": 2,
+   "caption_tooltip": "s10_paths",
+   "transform_pos_x": 1.559,
+   "transform_pos_y": 1.62,
+   "transform_pos_z": -0.9,
+   "transform_rot_x": 0,
+   "transform_rot_y": -1.0472,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/s10_paths.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.82,
+   "transform_scale_y": 0.82,
+   "transform_scale_z": 0.82,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000022,
+     "behaviour_list_id": 13,
+     "page_object_id": -116685142,
+     "source_page_object_id": -116685142,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000023,
+     "behaviour_list_id": 3,
+     "page_object_id": -116685142,
+     "source_page_object_id": -116685142,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -747490433,
+   "object_list_id": 2,
+   "caption_tooltip": "s11_refs",
+   "transform_pos_x": 0.9,
+   "transform_pos_y": 1.5,
+   "transform_pos_z": -1.559,
+   "transform_rot_x": 0,
+   "transform_rot_y": -0.5236,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/s11_refs.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.82,
+   "transform_scale_y": 0.82,
+   "transform_scale_z": 0.82,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000024,
+     "behaviour_list_id": 13,
+     "page_object_id": -747490433,
+     "source_page_object_id": -747490433,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000025,
+     "behaviour_list_id": 3,
+     "page_object_id": -747490433,
+     "source_page_object_id": -747490433,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -275266539,
+   "object_list_id": 2,
+   "caption_tooltip": "b_scan",
+   "transform_pos_x": 0.656,
+   "transform_pos_y": 0.78,
+   "transform_pos_z": 1.623,
+   "transform_rot_x": 0,
+   "transform_rot_y": -2.7576,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/b_scan.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.42,
+   "transform_scale_y": 0.42,
+   "transform_scale_z": 0.42,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000026,
+     "behaviour_list_id": 13,
+     "page_object_id": -275266539,
+     "source_page_object_id": -275266539,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000027,
+     "behaviour_list_id": 1,
+     "page_object_id": -275266539,
+     "source_page_object_id": -275266539,
+     "vars": {
+      "url": "https://masharyalgdban20-arch.github.io/nokhatha/ar/scan.html",
+      "target": "_blank"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000028,
+     "behaviour_list_id": 3,
+     "page_object_id": -275266539,
+     "source_page_object_id": -275266539,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -682216635,
+   "object_list_id": 2,
+   "caption_tooltip": "b_screen",
+   "transform_pos_x": 1.077,
+   "transform_pos_y": 0.78,
+   "transform_pos_z": 1.379,
+   "transform_rot_x": 0,
+   "transform_rot_y": -2.4784,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/b_screen.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.42,
+   "transform_scale_y": 0.42,
+   "transform_scale_z": 0.42,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000029,
+     "behaviour_list_id": 13,
+     "page_object_id": -682216635,
+     "source_page_object_id": -682216635,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000030,
+     "behaviour_list_id": 1,
+     "page_object_id": -682216635,
+     "source_page_object_id": -682216635,
+     "vars": {
+      "url": "https://masharyalgdban20-arch.github.io/nokhatha/ar/screen.html",
+      "target": "_blank"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000031,
+     "behaviour_list_id": 3,
+     "page_object_id": -682216635,
+     "source_page_object_id": -682216635,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -125955806,
+   "object_list_id": 2,
+   "caption_tooltip": "b_card",
+   "transform_pos_x": 0.875,
+   "transform_pos_y": 0.64,
+   "transform_pos_z": 1.516,
+   "transform_rot_x": 0,
+   "transform_rot_y": -2.618,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/b_card.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.42,
+   "transform_scale_y": 0.42,
+   "transform_scale_z": 0.42,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000032,
+     "behaviour_list_id": 13,
+     "page_object_id": -125955806,
+     "source_page_object_id": -125955806,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000033,
+     "behaviour_list_id": 1,
+     "page_object_id": -125955806,
+     "source_page_object_id": -125955806,
+     "vars": {
+      "url": "https://masharyalgdban20-arch.github.io/nokhatha/ar/nokhatha_map_card_print.pdf",
+      "target": "_blank"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000034,
+     "behaviour_list_id": 3,
+     "page_object_id": -125955806,
+     "source_page_object_id": -125955806,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -881555784,
+   "object_list_id": 2,
+   "caption_tooltip": "b_assess",
+   "transform_pos_x": 1.516,
+   "transform_pos_y": 0.76,
+   "transform_pos_z": 0.875,
+   "transform_rot_x": 0,
+   "transform_rot_y": -2.0944,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/b_assess.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.42,
+   "transform_scale_y": 0.42,
+   "transform_scale_z": 0.42,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000035,
+     "behaviour_list_id": 13,
+     "page_object_id": -881555784,
+     "source_page_object_id": -881555784,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000036,
+     "behaviour_list_id": 1,
+     "page_object_id": -881555784,
+     "source_page_object_id": -881555784,
+     "vars": {
+      "url": "https://masharyalgdban20-arch.github.io/nokhatha/ar/assessment.html",
+      "target": "_blank"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000037,
+     "behaviour_list_id": 3,
+     "page_object_id": -881555784,
+     "source_page_object_id": -881555784,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -431226887,
+   "object_list_id": 2,
+   "caption_tooltip": "b_plan",
+   "transform_pos_x": 0.875,
+   "transform_pos_y": 0.76,
+   "transform_pos_z": -1.516,
+   "transform_rot_x": 0,
+   "transform_rot_y": -0.5236,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/b_plan.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.42,
+   "transform_scale_y": 0.42,
+   "transform_scale_z": 0.42,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000038,
+     "behaviour_list_id": 13,
+     "page_object_id": -431226887,
+     "source_page_object_id": -431226887,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000039,
+     "behaviour_list_id": 1,
+     "page_object_id": -431226887,
+     "source_page_object_id": -431226887,
+     "vars": {
+      "url": "https://masharyalgdban20-arch.github.io/nokhatha/docs/plan_kawakib.pdf",
+      "target": "_blank"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000040,
+     "behaviour_list_id": 3,
+     "page_object_id": -431226887,
+     "source_page_object_id": -431226887,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -352411417,
+   "object_list_id": 2,
+   "caption_tooltip": "b_port",
+   "transform_pos_x": 1.682,
+   "transform_pos_y": 1.18,
+   "transform_pos_z": -0.482,
+   "transform_rot_x": 0,
+   "transform_rot_y": -1.2915,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/b_port.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.4,
+   "transform_scale_y": 0.4,
+   "transform_scale_z": 0.4,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000041,
+     "behaviour_list_id": 13,
+     "page_object_id": -352411417,
+     "source_page_object_id": -352411417,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000042,
+     "behaviour_list_id": 1,
+     "page_object_id": -352411417,
+     "source_page_object_id": -352411417,
+     "vars": {
+      "url": "https://masharyalgdban20-arch.github.io/nokhatha/paths/port.html",
+      "target": "_blank"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000043,
+     "behaviour_list_id": 3,
+     "page_object_id": -352411417,
+     "source_page_object_id": -352411417,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -292912520,
+   "object_list_id": 2,
+   "caption_tooltip": "b_game",
+   "transform_pos_x": 1.516,
+   "transform_pos_y": 1.18,
+   "transform_pos_z": -0.875,
+   "transform_rot_x": 0,
+   "transform_rot_y": -1.0472,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/b_game.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.4,
+   "transform_scale_y": 0.4,
+   "transform_scale_z": 0.4,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000044,
+     "behaviour_list_id": 13,
+     "page_object_id": -292912520,
+     "source_page_object_id": -292912520,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000045,
+     "behaviour_list_id": 1,
+     "page_object_id": -292912520,
+     "source_page_object_id": -292912520,
+     "vars": {
+      "url": "https://masharyalgdban20-arch.github.io/nokhatha/ar/index.html",
+      "target": "_blank"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000046,
+     "behaviour_list_id": 3,
+     "page_object_id": -292912520,
+     "source_page_object_id": -292912520,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -895399600,
+   "object_list_id": 2,
+   "caption_tooltip": "b_mwar",
+   "transform_pos_x": 1.259,
+   "transform_pos_y": 1.18,
+   "transform_pos_z": -1.216,
+   "transform_rot_x": 0,
+   "transform_rot_y": -0.8029,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/b_mwar.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.4,
+   "transform_scale_y": 0.4,
+   "transform_scale_z": 0.4,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000047,
+     "behaviour_list_id": 13,
+     "page_object_id": -895399600,
+     "source_page_object_id": -895399600,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000048,
+     "behaviour_list_id": 1,
+     "page_object_id": -895399600,
+     "source_page_object_id": -895399600,
+     "vars": {
+      "url": "https://mywebar.com/p/Project_2_i8nkhszpy0",
+      "target": "_blank"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000049,
+     "behaviour_list_id": 3,
+     "page_object_id": -895399600,
+     "source_page_object_id": -895399600,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -608779074,
+   "object_list_id": 2,
+   "caption_tooltip": "b_sail",
+   "transform_pos_x": 1.682,
+   "transform_pos_y": 1.03,
+   "transform_pos_z": -0.482,
+   "transform_rot_x": 0,
+   "transform_rot_y": -1.2915,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/b_sail.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.4,
+   "transform_scale_y": 0.4,
+   "transform_scale_z": 0.4,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000050,
+     "behaviour_list_id": 13,
+     "page_object_id": -608779074,
+     "source_page_object_id": -608779074,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000051,
+     "behaviour_list_id": 1,
+     "page_object_id": -608779074,
+     "source_page_object_id": -608779074,
+     "vars": {
+      "url": "https://masharyalgdban20-arch.github.io/nokhatha/paths/sail-challenge.html",
+      "target": "_blank"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000052,
+     "behaviour_list_id": 3,
+     "page_object_id": -608779074,
+     "source_page_object_id": -608779074,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -687548035,
+   "object_list_id": 2,
+   "caption_tooltip": "b_stc",
+   "transform_pos_x": 1.516,
+   "transform_pos_y": 1.03,
+   "transform_pos_z": -0.875,
+   "transform_rot_x": 0,
+   "transform_rot_y": -1.0472,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/b_stc.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.4,
+   "transform_scale_y": 0.4,
+   "transform_scale_z": 0.4,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000053,
+     "behaviour_list_id": 13,
+     "page_object_id": -687548035,
+     "source_page_object_id": -687548035,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000054,
+     "behaviour_list_id": 1,
+     "page_object_id": -687548035,
+     "source_page_object_id": -687548035,
+     "vars": {
+      "url": "https://masharyalgdban20-arch.github.io/nokhatha/paths/station-challenge.html",
+      "target": "_blank"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000055,
+     "behaviour_list_id": 3,
+     "page_object_id": -687548035,
+     "source_page_object_id": -687548035,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  },
+  {
+   "id": -950527674,
+   "object_list_id": 2,
+   "caption_tooltip": "b_site",
+   "transform_pos_x": 1.259,
+   "transform_pos_y": 1.03,
+   "transform_pos_z": -1.216,
+   "transform_rot_x": 0,
+   "transform_rot_y": -0.8029,
+   "transform_rot_z": 0,
+   "transform_rot_w": 0,
+   "transform_scale": 1,
+   "scene_template_transform": "",
+   "vars": {
+    "url": "https://masharyalgdban20-arch.github.io/nokhatha/mywebar3/b_site.glb"
+   },
+   "created_at": "2026-12-20T15:00:00.000000Z",
+   "updated_at": "2026-12-20T15:00:00.000000Z",
+   "transform_scale_x": 0.4,
+   "transform_scale_y": 0.4,
+   "transform_scale_z": 0.4,
+   "visible": true,
+   "object_list_version_id": 524,
+   "behaviours": [
+    {
+     "id": 8000056,
+     "behaviour_list_id": 13,
+     "page_object_id": -950527674,
+     "source_page_object_id": -950527674,
+     "vars": {
+      "Index": 0,
+      "Loop": 0,
+      "Play_by_default": "0",
+      "Stop_animation_on_last_frame": "1"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000057,
+     "behaviour_list_id": 1,
+     "page_object_id": -950527674,
+     "source_page_object_id": -950527674,
+     "vars": {
+      "url": "https://masharyalgdban20-arch.github.io/nokhatha/index.html",
+      "target": "_blank"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    },
+    {
+     "id": 8000058,
+     "behaviour_list_id": 3,
+     "page_object_id": -950527674,
+     "source_page_object_id": -950527674,
+     "vars": {
+      "url": "https://user.cdn.mywebar.com/examples2022/Sound/SFX/Tap_1-1.aac"
+     },
+     "created_at": "2026-12-20T15:00:00.000000Z",
+     "updated_at": "2026-12-20T15:00:00.000000Z"
+    }
+   ]
+  }
+ ],
+ "isMywebarProject": true
+}
