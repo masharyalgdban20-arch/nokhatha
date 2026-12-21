@@ -556,7 +556,7 @@ function endSummary(){
       '<table class="tb"><tr><td>المهمات المنجزة</td><td>' + ar(OD.SEQ.filter(function(k){ return S.done[k]; }).length) + ' من ٧</td></tr><tr><td>الأدلة</td><td>' + ar(Object.keys(S.evidence).length) + ' من ٦</td></tr>' +
       '<tr><td>طاقة المركبة</td><td>' + ar(S.energy) + '٪</td></tr><tr><td>التلميحات التي استفدت منها</td><td>' + ar(hints) + '</td></tr><tr><td>الشارات</td><td>' + S.badges.map(function(b){ return OD.BADGES[b].ic; }).join(" ") + '</td></tr></table>' +
       '<div class="note">«كما عاد أجدادنا من البحر حاملين اللؤلؤ، تعود اليوم حاملًا اكتشافك.» يُمنح «وسام نوخذة الفضاء» بعد اجتياز التقييم النهائي.</div>' +
-      '<div class="row"><a class="btn gold" href="assessment.html">إلى التقييم النهائي: «رحلة البحث عن لؤلؤة المعرفة» ←</a><button class="btn ghost" id="rep">📋 تقرير المعلم</button><button class="btn ghost" id="cl">ارجع إلى المركبة</button></div></div>');
+      '<div class="row"><a class="btn gold" href="../paths/sail-challenge.html">إلى تقييم المسار: «تحدّي الملاحة الفضائية» ←</a><button class="btn ghost" id="rep">📋 تقرير المعلم</button><button class="btn ghost" id="cl">ارجع إلى المركبة</button></div></div>');
     $("rep").onclick = teacherReport; $("cl").onclick = function(){ closeOv(); res(); };
   });
 }
